@@ -1,32 +1,10 @@
-import { getCookie } from "../../../../libs/cookie";
-import Axios from "axios";
 import styled from "styled-components";
+import usePostScoreQuiz from "../../../../libs/apis/Teacher/Quiz/postScoreQuiz";
 const ScoreQuiz = ({ closeModal, evaluateArray }) => {
+  const { scoreQuiz } = usePostScoreQuiz();
   const evaluate = async (score) => {
-    if (evaluateArray.rightAnswer === score) {
-      closeModal();
-    } else
-      try {
-        const accessToken = getCookie("aToken");
-        const url = "https://www.science-match.p-e.kr/teacher/grading/paperTest";
-
-        Axios.post(
-          url,
-          {
-            answerId: evaluateArray.answerId,
-            rightAnswer: score,
-          },
-          {
-            headers: {
-              Authorization: `Bearer ${accessToken}`,
-            },
-          }
-        );
-      } catch (error) {
-        alert("채점 실패");
-      } finally {
-        closeModal();
-      }
+    if (evaluateArray.rightAnswer !== score) scoreQuiz(evaluateArray.answerId, score);
+    closeModal();
   };
   return (
     <EQ.ModalOverlay>

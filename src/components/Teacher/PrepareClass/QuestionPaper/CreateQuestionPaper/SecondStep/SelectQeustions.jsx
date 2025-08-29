@@ -1,20 +1,10 @@
-import { useState, useEffect, useCallback, useRef } from "react";
 import styled from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCaretRight } from "@fortawesome/free-solid-svg-icons";
 import QuesPaperSummary from "./QuesPaperSummary";
 import { motion } from "framer-motion";
-const SelectQuestions = ({
-  selectedQuestions,
-  setSelectedQuestions,
-  setSortOption,
-  numberOfQuestions,
-  setNumberOfQues,
-}) => {
-  const difficultyToSendOption = { 하: "LOW", 중하: "MEDIUM_LOW", 중: "MEDIUM", 중상: "MEDIUM_HARD", 상: "HARD" };
-
+const SelectQuestions = ({ selectedQuestions, setSelectedQuestions, setSortOption, numberOfQuestions }) => {
   const difficultyList = ["하", "중하", "중", "중상", "상"];
-  const [maxLevelNum, setMaxLevelNum] = useState(0);
   const countNumberOfQuestions = ({ cate }) => {
     let num = 0;
     if (cate === "ALL") {
@@ -26,30 +16,6 @@ const SelectQuestions = ({
       return num;
     }
   };
-
-  const updateNumOfQues = (questions) => {
-    const updatedCounts = { ...numberOfQuestions }; // 기존 상태 복사
-    let maxNum = 0;
-    difficultyList.forEach((diff) => {
-      updatedCounts[diff] = 0; // 각 난이도의 카운트를 0으로 초기화
-    });
-
-    difficultyList.forEach((diff) => {
-      questions.forEach((ques) => {
-        if (ques.level === difficultyToSendOption[diff]) {
-          updatedCounts[diff] += 1;
-        }
-      });
-      maxNum = maxNum < updatedCounts[diff] ? updatedCounts[diff] : maxNum;
-    });
-
-    setNumberOfQues(updatedCounts); // 상태 업데이트
-    setMaxLevelNum(maxNum);
-  };
-
-  useEffect(() => {
-    updateNumOfQues(selectedQuestions);
-  }, [selectedQuestions.length]);
 
   return (
     <SQ.Wrapper>
@@ -88,7 +54,7 @@ const SelectQuestions = ({
                   {numberOfQuestions[opt]}개
                 </Stat.NumberLabel>
                 <Stat.Bar
-                  $number={(numberOfQuestions[opt] * 11.5) / maxLevelNum}
+                  $number={(numberOfQuestions[opt] * 11.5) / Math.max(...Object.values(numberOfQuestions))}
                   $index={index}
                   layout
                   initial={{ opacity: 0 }}

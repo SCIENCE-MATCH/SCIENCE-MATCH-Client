@@ -2,8 +2,8 @@ import React, { useState, useEffect } from "react";
 import styled, { css } from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCaretDown, faCaretRight, faCheck, faPlus } from "@fortawesome/free-solid-svg-icons";
-import usePostLookupMock from "../../../libs/apis/Admin/Question/getMockList";
-import usePostAddMock from "../../../libs/apis/Admin/Question/postAddMock";
+import usePostLookupMock from "../../../libs/apis/Admin/Question/Mock/getMockList";
+import usePostAddMock from "../../../libs/apis/Admin/Question/Mock/postAddMock";
 import { faSquare as regularFaSquare } from "@fortawesome/free-regular-svg-icons";
 import { faSquare as solidFaSquare } from "@fortawesome/free-solid-svg-icons";
 

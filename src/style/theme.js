@@ -52,6 +52,7 @@ const colors = {
   LOW: `#4A4A4A`,
   white: `#FFFFFF`,
   black: `#000000`,
+  saturday: `#751DFF`,
 };
 
 const theme = {

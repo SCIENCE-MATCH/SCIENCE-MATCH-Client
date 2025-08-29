@@ -2,9 +2,9 @@ import { faCirclePlus, faPen, faSearch, faXmark } from "@fortawesome/free-solid-
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import styled from "styled-components";
 import { useEffect, useState } from "react";
-import usePatchUpdateBook from "../../../../../libs/apis/Admin/patchUpdateBook";
-import useGetBooks from "../../../../../libs/hooks/Teacher/Management/useGetBooks";
-import usePostAddBook from "../../../../../libs/apis/Admin/postAddBook";
+import usePatchUpdateBook from "../../../../../libs/apis/Admin/Question/TextBook/patchUpdateBook";
+import useGetBooks from "../../../../../libs/apis/Teacher/Question/TextBook/useGetBooks";
+import usePostAddBook from "../../../../../libs/apis/Admin/Question/TextBook/postAddBook";
 
 const BookLookupModal = ({
   closeModal,

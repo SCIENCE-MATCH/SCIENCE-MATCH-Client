@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import styled, { css } from "styled-components";
-import usePostChangePw from "../../../libs/apis/Student/postChangePw";
+import usePostChangePw from "../../../libs/apis/Student/Info/postChangePw";
 import useApiClient from "../../../libs/useApiClient";
 
 const ModalForm = ({ setModalOn }) => {

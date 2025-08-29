@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import PageLayout from "./PageLayout";
 import styled, { css } from "styled-components";
-import useGetCompleteQuestionPaper from "../../../libs/hooks/Student/useGetCompleteQuestionPaper";
+import useGetCompleteQuestionPaper from "../../../libs/apis/Student/QuestionPaper/useGetCompleteQuestionPaper";
 
 const Grading = ({ handleClickedCloseBtn, id, assignStatus }) => {
   const { data } = useGetCompleteQuestionPaper(id);

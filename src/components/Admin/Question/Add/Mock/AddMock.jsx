@@ -2,8 +2,8 @@ import styled from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleExclamation } from "@fortawesome/free-solid-svg-icons";
 import { useEffect, useState } from "react";
-import usePostAddQuestion from "../../../../../libs/apis/Admin/Question/postAddQuestion";
-import usePostGetMockQuestions from "../../../../../libs/apis/Admin/Question/getMockQuestions";
+import usePostAddQuestion from "../../../../../libs/apis/Admin/Question/Normal/postAddQuestion";
+import usePostGetMockQuestions from "../../../../../libs/apis/Admin/Question/Mock/getMockQuestions";
 import NormalChapterForMock from "./NomalChapForMock";
 
 const AddMock = ({ currentMock }) => {

@@ -13,7 +13,7 @@ import "react-datepicker/dist/react-datepicker.css";
 import CreateQuiz from "./CreateQuiz";
 import PreviewQuiz from "./PreviewQuiz";
 import PresentQuiz from "./PresentQuiz";
-import useTeacherGetQuiz from "../../../../libs/apis/Teacher/Prepare/postGetQuizs";
+import useTeacherGetQuiz from "../../../../libs/apis/Teacher/Quiz/postGetQuizs";
 
 const PrepareOneOnOneQuiz = () => {
   const { originalQuizs, getQuizs } = useTeacherGetQuiz();

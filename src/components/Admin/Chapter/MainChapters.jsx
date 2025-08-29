@@ -13,11 +13,11 @@ import {
   faTrash,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
-import useGetChapters from "../../../libs/apis/Admin/postChapterGet";
-import usePostAddChapter from "../../../libs/apis/Admin/postChapterAdd";
-import usePatchUpdateChapter from "../../../libs/apis/Admin/patchChapterUpdate";
-import useDeleteChapter from "../../../libs/apis/Admin/postChapterDelete";
-import usePostUpdateOrder from "../../../libs/apis/Admin/postChapterParentUpdate";
+import useGetChapters from "../../../libs/apis/Admin/Chapter/postChapterGet";
+import usePostAddChapter from "../../../libs/apis/Admin/Chapter/postChapterAdd";
+import usePatchUpdateChapter from "../../../libs/apis/Admin/Chapter/patchChapterUpdate";
+import useDeleteChapter from "../../../libs/apis/Admin/Chapter/postChapterDelete";
+import usePostUpdateOrder from "../../../libs/apis/Admin/Chapter/postChapterParentUpdate";
 import { motion } from "framer-motion";
 import WarningModal from "../Concept/WarningModal";
 const MainChapter = ({ movingChapter, setMovingChapter }) => {

@@ -116,8 +116,9 @@ const PreviewQuestions = ({
               <PQ.QuestionStatus>
                 <PQ.QuestionTag>{diff_Eng_to_Kor[ques.level]}</PQ.QuestionTag>
                 <PQ.QuestionTag>{categorys[ques.category]}</PQ.QuestionTag>
+                {ques?.score > 0 && <PQ.QuestionTag>{ques.score}점</PQ.QuestionTag>}
               </PQ.QuestionStatus>
-              <PQ.QuestionImg src={ques.imageURL} id={ques.questionId} />
+              <PQ.QuestionImg src={ques.imageURL || ques.questionImg || ""} id={ques.questionId} />
               <PQ.QuestionOptionalBox>
                 <PQ.DeleteQuestionBtn
                   onClick={() => {

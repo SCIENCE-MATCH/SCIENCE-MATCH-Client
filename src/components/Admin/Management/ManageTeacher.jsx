@@ -2,10 +2,10 @@ import { useState, useEffect } from "react";
 import styled from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCaretDown, faSearch, faXmark } from "@fortawesome/free-solid-svg-icons";
-import useGetWaiting from "../../../libs/hooks/Admin/useGetWaiting";
-import useGetTeachers from "../../../libs/hooks/Admin/useGetTeachers";
-import usePostApproveTeacher from "../../../libs/apis/Admin/postApproveTeacher";
-import useDeleteTeacher from "../../../libs/hooks/Admin/useDeleteTeacher";
+import useGetWaiting from "../../../libs/apis/Admin/Management/useGetWaiting";
+import useGetTeachers from "../../../libs/apis/Admin/Management/useGetTeachers";
+import usePostApproveTeacher from "../../../libs/apis/Admin/Management/postApproveTeacher";
+import useDeleteTeacher from "../../../libs/apis/Admin/Management/useDeleteTeacher";
 const ManageTeacher = ({}) => {
   // 게시판 컴포넌트 구현
   const { waitings, getWaitng } = useGetWaiting();

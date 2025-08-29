@@ -2,9 +2,9 @@ import React, { useState, useEffect } from "react";
 import styled, { css } from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCaretDown, faCaretRight, faCheck, faXmark } from "@fortawesome/free-solid-svg-icons";
-import useGetChapters from "../../../libs/apis/Admin/postChapterGet";
 import { motion } from "framer-motion";
-import usePostUpdateOrder from "../../../libs/apis/Admin/postChapterParentUpdate";
+import useGetChapters from "../../../libs/apis/Admin/Chapter/postChapterGet";
+import usePostUpdateOrder from "../../../libs/apis/Admin/Chapter/postChapterParentUpdate";
 
 const ChangeParent = ({ movingChapter, setMovingChapter, targetChapter, setTargetChapter }) => {
   const { chapters, getChapters } = useGetChapters();

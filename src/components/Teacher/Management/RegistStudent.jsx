@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
-import { getCookie } from "../../../libs/cookie";
-import Axios from "axios";
 import styled from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
+import usePostRegisterStudent from "../../../libs/apis/Teacher/Management/Student/usePostRegisterStudent";
 
 const RegistStudent = ({ closeModal, setSortOption, setSearchGrade }) => {
+  const { postRegisterStudent } = usePostRegisterStudent();
   const [grade, setGrade] = useState("");
   const [name, setName] = useState("");
   const [parentNum, setParentNum] = useState("");
@@ -21,36 +21,22 @@ const RegistStudent = ({ closeModal, setSortOption, setSearchGrade }) => {
   };
 
   const registerStd = async () => {
-    try {
-      const accessToken = await getCookie("aToken");
-      const url = "https://www.science-match.p-e.kr/teacher/student/create";
-      const data = {
-        grade: grade,
-        name: name,
-        parentNum: parentNum,
-        phoneNum: phoneNum,
-      };
-      await Axios.post(url, data, {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      });
-
-      alert("등록 완료!");
-      {
-        continueRegist || closeModal();
+    const response = await postRegisterStudent(grade, name, parentNum, phoneNum);
+    if (response === 1) {
+      alert("학생 등록이 완료되었습니다.");
+      if (continueRegist) {
+        closeModal();
+        return;
       }
       setName("");
       setParentNum("");
       setPhoneNum("");
       setSortOption("default");
       setSearchGrade("전체");
-    } catch (error) {
-      // API 요청이 실패한 경우
-      console.error("API 요청 실패:", error.response.data.code, error.response.data.message);
-      if (error.response.data.code === "409") {
-        alert("이미 존재하는 학생입니다. 전화번호를 확인하세요.");
-      }
+    } else if (response === 2) {
+      alert("학생 등록에 실패했습니다. 다시 시도해주세요.");
+    } else if (response === 3) {
+      alert("이미 등록된 전화번호입니다.");
     }
   };
 

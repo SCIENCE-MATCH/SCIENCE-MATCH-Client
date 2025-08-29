@@ -1,5 +1,5 @@
 import styled, { css } from "styled-components";
-import usePostQuestionPaper from "../../../libs/apis/Student/postQuestionPaper";
+import usePostQuestionPaper from "../../../libs/apis/Student/QuestionPaper/postQuestionPaper";
 
 const PageLayout = ({ handleClickedCloseBtn, isCompleted, children, id, input, questionNum }) => {
   const { postQuestionPaper } = usePostQuestionPaper();

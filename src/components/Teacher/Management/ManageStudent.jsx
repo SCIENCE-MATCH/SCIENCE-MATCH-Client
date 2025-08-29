@@ -1,13 +1,16 @@
 import { useState, useEffect } from "react";
 import RegistStudent from "./RegistStudent";
 import UpdateStudent from "./UpdateStudent";
-import { getCookie } from "../../../libs/cookie";
-import Axios from "axios";
 import styled from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBan, faCaretDown, faCheck, faMagnifyingGlass, faUser, faXmark } from "@fortawesome/free-solid-svg-icons";
 
+import useGetStudents from "../../../libs/apis/Teacher/Management/useGetStudents";
+import useDeleteStudent from "../../../libs/apis/Teacher/Management/Student/useDeleteStudent";
+
 const ManageStudent = () => {
+  const { receivedStudents, getStudents } = useGetStudents();
+  const { deleteStudent } = useDeleteStudent();
   const [modalOpen, setModalOpen] = useState(false);
   const [updateModalOpen, setUpdateModalOpen] = useState(false);
   const [students, setStudents] = useState([]);
@@ -17,6 +20,23 @@ const ManageStudent = () => {
   const [searchName, setSearchName] = useState("");
   const [selectedStudPhoneNumber, setSelectedStudPhoneNumbers] = useState([]);
 
+  useEffect(() => {
+    getStudents();
+  }, []);
+
+  useEffect(() => {
+    if (receivedStudents.length > 0) {
+      let sortedStudents = [...receivedStudents];
+      sortedStudents.sort((a, b) => b.id - a.id);
+      sortedStudents = sortedStudents.map((student) => ({
+        ...student,
+        selected: false,
+      }));
+      setStudents(sortedStudents);
+      setSelectedStudPhoneNumbers([]);
+    }
+  }, [receivedStudents]);
+
   const schoolOptions = [`전체`, "초", "중", "고"];
   const changeSchool = (e) => {
     setSearchGrade(e.target.value);
@@ -25,50 +45,18 @@ const ManageStudent = () => {
     setModalOpen(true);
   };
 
-  const closeModal = () => {
+  const closeModal = async () => {
     setModalOpen(false);
-    init();
+    await getStudents();
   };
 
   const openUpdate = () => {
     setUpdateModalOpen(true);
   };
-  const closeUpdate = () => {
+  const closeUpdate = async () => {
     setUpdateModalOpen(false);
-    init();
+    await getStudents();
   };
-
-  const init = async () => {
-    try {
-      const accessToken = getCookie("aToken");
-      const url = "https://www.science-match.p-e.kr/teacher/students";
-
-      const response = await Axios.get(url, {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      });
-      let sortedStudents = [...response.data.data];
-      sortedStudents.sort((a, b) => b.id - a.id);
-      sortedStudents = sortedStudents.map((student) => ({
-        ...student,
-        selected: false,
-      }));
-      setStudents(sortedStudents);
-      setSelectedStudPhoneNumbers([]);
-    } catch (error) {
-      // API 요청이 실패한 경우
-      alert("학생 정보를 불러오지 못했습니다.");
-      console.error("API 요청 실패:", error.response.data.code, error.response.data.message);
-      if (error.response.data.message === "만료된 액세스 토큰입니다.") {
-        alert("다시 로그인 해주세요");
-      }
-    }
-  };
-
-  useEffect(() => {
-    init();
-  }, []);
 
   const selectStud = (phoneNum) => {
     let tempStuds = [...students];
@@ -143,21 +131,7 @@ const ManageStudent = () => {
   }, [students, searchDeleted, searchGrade, searchName]);
 
   const deleteStd = async (phoneNum) => {
-    try {
-      const accessTokenForD = await getCookie("aToken");
-      const url = `https://www.science-match.p-e.kr/teacher/student/delete?phoneNum=${phoneNum}`;
-
-      await Axios.delete(url, {
-        headers: {
-          Authorization: `Bearer ${accessTokenForD}`,
-        },
-      });
-
-      closeModal();
-    } catch (error) {
-      // API 요청이 실패한 경우
-      console.error("API 요청 실패:", error.response.data.code, error.response.data.message, "|", error.response);
-    }
+    if (await deleteStudent(phoneNum)) closeModal();
   };
 
   const deselectAll = () => {

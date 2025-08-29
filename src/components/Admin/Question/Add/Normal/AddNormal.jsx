@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleExclamation } from "@fortawesome/free-solid-svg-icons";
 import styled from "styled-components";
-import usePostAddQuestion from "../../../../../libs/apis/Admin/Question/postAddQuestion";
+import usePostAddQuestion from "../../../../../libs/apis/Admin/Question/Normal/postAddQuestion";
 
 const AddNormal = ({ chapToAdd }) => {
   const { postAddQuestion } = usePostAddQuestion();

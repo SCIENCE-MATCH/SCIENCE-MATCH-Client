@@ -3,14 +3,14 @@ import styled, { css } from "styled-components";
 import { faFileImage } from "@fortawesome/free-regular-svg-icons";
 import { faO, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { useEffect, useRef, useState } from "react";
-import usePostGradeQuestion from "../../../../libs/apis/Teacher/Class/postGradeQuestion";
 import jsPDF from "jspdf";
 import Chart from "chart.js/auto";
 import ChartDataLabels from "chartjs-plugin-datalabels";
 import nanum_font from "../../../../style/fonts/nanum/Nanum_Base64";
 import theme from "../../../../style/theme";
-import useGetLogo from "../../../../libs/hooks/Teacher/MyPage/useGetLogo";
-import usePostGetWrong from "../../../../libs/apis/Teacher/Class/postGetWrongs";
+import usePostGradeQuestion from "../../../../libs/apis/Teacher/Question/postGradeQuestion";
+import useGetLogo from "../../../../libs/apis/Teacher/MyPage/useGetLogo";
+import usePostGetWrong from "../../../../libs/apis/Teacher/Question/postGetWrongs";
 
 const ScorePaper = ({ closeModal, paper, studentInfo }) => {
   const { postGradeQuestion } = usePostGradeQuestion();

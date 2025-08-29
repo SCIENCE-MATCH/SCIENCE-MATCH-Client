@@ -1,9 +1,13 @@
 import { useState, useEffect } from "react";
-import { getCookie } from "../../../libs/cookie";
-import Axios from "axios";
 import styled from "styled-components";
+import useDeleteStudent from "../../../libs/apis/Teacher/Management/Student/useDeleteStudent";
+import usePostUpdateStudent from "../../../libs/apis/Teacher/Management/Student/usePostUpdateStudent";
+import usePostPatchStudent from "../../../libs/apis/Teacher/Management/Student/usePatchStudent";
 
 const UpdateStudent = ({ closeModal, thisStd }) => {
+  const { postUpdateStudent } = usePostUpdateStudent();
+  const { postPatchStudent } = usePostPatchStudent();
+  const { deleteStudent } = useDeleteStudent();
   const [grade, setGrade] = useState(thisStd.grade);
   const [name, setName] = useState(thisStd.name);
   const [parentNum, setParentNum] = useState(thisStd.parentNum);
@@ -18,69 +22,23 @@ const UpdateStudent = ({ closeModal, thisStd }) => {
   };
 
   const updateStd = async () => {
-    try {
-      const accessToken = await getCookie("aToken");
-      const url = "https://www.science-match.p-e.kr/teacher/student/update";
-      const data = {
-        grade: grade,
-        name: name,
-        parentNum: parentNum,
-        phoneNum: phoneNum,
-      };
-      await Axios.post(url, data, {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      });
-
+    if (await postUpdateStudent(grade, name, parentNum, phoneNum)) {
       alert("저장 완료!");
-      closeModal();
-    } catch (error) {
-      console.error("API 요청 실패:", error.response.data.code, error.response.data.message);
-      if (error.response.data.code === "409") {
-        alert("이미 존재하는 학생입니다. 전화번호를 확인하세요.");
-      }
     }
+    closeModal();
   };
 
   const deleteStd = async () => {
-    try {
-      const accessToken = await getCookie("aToken");
-      const url = `https://www.science-match.p-e.kr/teacher/student/delete?phoneNum=${phoneNum}`;
-      await Axios.delete(url, {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      });
-      alert("학생이 퇴원처리 되었습니다.");
-      closeModal();
-    } catch (error) {
-      console.error("API 요청 실패:", error.response.data.code, error.response.data.message, "|", error.response);
-      alert("오류가 발생했습니다.");
-      closeModal();
-    }
+    await deleteStudent(phoneNum);
+    closeModal();
   };
   const re_enrollStd = async () => {
-    try {
-      const accessToken = await getCookie("aToken");
-      const url = `https://www.science-match.p-e.kr/teacher/student/re-enroll?studentId=${thisStd.id}`;
-
-      await Axios.patch(
-        url,
-        {},
-        {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        }
-      );
+    if (await postPatchStudent(thisStd.id)) {
       alert("학생을 재등록했습니다.");
-      closeModal();
-    } catch (error) {
-      console.error("API 요청 실패:", error.response.data.code, error.response.data.message, "|", error.response);
-      alert("오류가 발생했습니다.");
-      closeModal();
+    } else {
+      alert("재등록에 실패했습니다. 다시 시도해주세요.");
     }
+    closeModal();
   };
 
   const onNameChange = (event) => {

@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
-//import { useNavigate } from "react-router-dom";
 import styled from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import DatePicker from "react-datepicker";
 import { faArrowRotateLeft, faSliders } from "@fortawesome/free-solid-svg-icons";
 import { ko } from "date-fns/locale/ko";
-import useGetStudentSummary from "../../../libs/apis/Teacher/Class/postGetStudentSummary";
+import useGetStudentSummary from "../../../libs/apis/Teacher/Management/postGetStudentSummary";
 
 const LearningDetail = ({ studentId }) => {
   const { summaryData, getSummary } = useGetStudentSummary();
@@ -505,8 +504,8 @@ const DATEFILTER = {
     position: absolute;
 
     z-index: 5; /* Ensure the dropdown is above other elements */
-    margin-left: 32.5rem;
-    margin-top: 6rem;
+    margin-left: 60.5rem;
+    margin-top: 7rem;
     background: white;
     border: 0.02rem solid ${({ theme }) => theme.colors.brightGray};
     border-radius: 0.5rem;
@@ -517,16 +516,16 @@ const DATEFILTER = {
   Title: styled.div`
     display: flex;
     align-items: center;
+    justify-content: center;
     width: 50rem;
-    height: 5rem;
-    padding-left: 2rem;
+    height: 4rem;
     margin-top: 1rem;
     font-size: 1.75rem;
     font-weight: 600;
   `,
   FilterLine: styled.div`
     width: 50rem;
-    height: 6rem;
+    height: 5.5rem;
     display: flex;
     align-items: center;
     font-size: 1.75rem;

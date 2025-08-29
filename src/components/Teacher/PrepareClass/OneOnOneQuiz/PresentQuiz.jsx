@@ -9,77 +9,18 @@ import {
   faSearch,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
-import useGetTeams from "../../../../libs/hooks/Teacher/Class/useGetTeams";
-import useGetStudents from "../../../../libs/hooks/Teacher/Class/useGetStudents";
-import usePostPresentQuiz from "../../../../libs/apis/Teacher/Class/postPresentQuiz";
+import useGetTeams from "../../../../libs/apis/Teacher/Management/useGetTeams";
+import useGetStudents from "../../../../libs/apis/Teacher/Management/useGetStudents";
+import usePostPresentQuiz from "../../../../libs/apis/Teacher/Quiz/postPresentQuiz";
 
 const PresentQuiz = ({ closeModal, questionText, quizId }) => {
   const { receivedTeams, getTeams } = useGetTeams();
   const { receivedStudents, getStudents } = useGetStudents();
   const { postPresentQuiz } = usePostPresentQuiz();
   const [nameSearchKey, setNameSearchKey] = useState("");
-  const emptyGrades = [
-    {
-      grade: "초1",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "초2",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "초3",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "초4",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "초5",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "초6",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "중1",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "중2",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "중3",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "고1",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "고2",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "고3",
-      students: [],
-      extended: false,
-    },
-  ];
+
+  const gradeArr = ["초1", "초2", "초3", " 초4", "초5", "초6", "중1", "중2", "중3", "고1", "고2", "고3"];
+  const emptyGrades = gradeArr.map((grade) => ({ grade: grade, students: [], extended: false }));
 
   const [grades, setGrades] = useState(emptyGrades.slice());
   const [gradesToRender, setGTR] = useState([]);

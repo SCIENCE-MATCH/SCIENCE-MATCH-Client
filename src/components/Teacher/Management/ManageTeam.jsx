@@ -1,14 +1,16 @@
 import { useState, useEffect } from "react";
-import { getCookie } from "../../../libs/cookie";
-import Axios from "axios";
 import styled from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBars, faCheck, faCirclePlus, faMagnifyingGlass, faTrash, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { faCheck, faCirclePlus, faMagnifyingGlass, faTrash, faXmark } from "@fortawesome/free-solid-svg-icons";
 import UpdateTeam from "./UpdateTeam";
 import CreateTeam from "./CreateTeam";
 import WarningModal from "../../Admin/Concept/WarningModal";
+import useGetTeams from "../../../libs/apis/Teacher/Management/useGetTeams";
+import useDeleteTeam from "../../../libs/apis/Teacher/Management/Team/useDeleteTeam";
 
 const ManageTeam = () => {
+  const { receivedTeams, getTeams } = useGetTeams();
+  const { deleteTeam } = useDeleteTeam();
   const [createModalOpen, setCreateModalOpen] = useState(false);
   const [updateModalOpen, setUpdateModalOpen] = useState(false);
   const [teams, setTeams] = useState([]);
@@ -21,56 +23,25 @@ const ManageTeam = () => {
   };
   const closeCreate = () => {
     setCreateModalOpen(false);
-    init();
+    getTeams();
   };
   const openUpdate = () => {
     setUpdateModalOpen(true);
   };
   const closeUpdate = () => {
     setUpdateModalOpen(false);
-    init();
-  };
-
-  const init = async () => {
-    try {
-      const accessToken = getCookie("aToken");
-      const url = "https://www.science-match.p-e.kr/teacher/team";
-
-      const response = await Axios.get(url, {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      });
-
-      const overallTeams = await Promise.all(
-        response.data.data.map(async (team) => {
-          return { ...team };
-        })
-      );
-      /*let sortedTeams = [...response.data.data];
-      sortedTeams.sort((a, b) => b.id - a.id);
-      sortedTeams = sortedTeams.map((student) => ({
-        ...student,
-        selected: false,
-      }));
-      setTeams(sortedTeams); 시발 이거 뭐더라*/
-
-      setTeams(overallTeams);
-      setTeamsToRender(overallTeams);
-      setSelectedTeams([]);
-    } catch (error) {
-      // API 요청이 실패한 경우
-      alert("학생 정보를 불러오지 못했습니다.");
-      console.error("API 요청 실패:", error.response.data.code, error.response.data.message);
-      if (error.response.data.message === "만료된 액세스 토큰입니다.") {
-        alert("다시 로그인 해주세요");
-      }
-    }
+    getTeams();
   };
 
   useEffect(() => {
-    init();
+    getTeams();
   }, []);
+
+  useEffect(() => {
+    setTeams(receivedTeams);
+    setTeamsToRender(receivedTeams);
+    setSelectedTeams([]);
+  }, [receivedTeams]);
 
   const selectTeam = (teamId) => {
     let tempTeams = [...teams];
@@ -97,21 +68,6 @@ const ManageTeam = () => {
   const [isWarning, setIsWarning] = useState(false);
   const openWarning = () => setIsWarning(true);
   const closeWarning = () => setIsWarning(false);
-  const deleteTeam = async (teamId) => {
-    try {
-      const accessTokenForD = await getCookie("aToken");
-      const url = `https://www.science-match.p-e.kr/teacher/team/${teamId}`;
-
-      await Axios.delete(url, {
-        headers: {
-          Authorization: `Bearer ${accessTokenForD}`,
-        },
-      });
-    } catch (error) {
-      // API 요청이 실패한 경우
-      console.error("API 요청 실패:", error.response.data.code, error.response.data.message, "|", error.response);
-    }
-  };
 
   const deselectAll = () => {
     let tempTeams = [...teams];
@@ -126,7 +82,7 @@ const ManageTeam = () => {
       deleteTeam(tId);
     });
     alert(`반 ${selectedTeams.length}개가 삭제 되었습니다.`);
-    init();
+    getTeams();
   };
 
   const attributes = ["선택", "순서", "반 이름", "반 학생", "담당 선생님", "상세"];

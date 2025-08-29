@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
 import PageLayout from "./PageLayout";
 import handleChangeInput from "../../../utils/handleChangeInput";
-import useGetAnswerStructure from "../../../libs/hooks/Student/useGetAnswerStructure";
+import useGetAnswerStructure from "../../../libs/apis/Student/QuestionPaper/useGetAnswerStructure";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircle } from "@fortawesome/free-solid-svg-icons";
 

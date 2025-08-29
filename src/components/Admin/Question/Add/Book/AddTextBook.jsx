@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleExclamation } from "@fortawesome/free-solid-svg-icons";
 import styled from "styled-components";
 import BookLookupModal from "./BookModal";
-import usePostAddQuestion from "../../../../../libs/apis/Admin/Question/postAddQuestion";
+import usePostAddQuestion from "../../../../../libs/apis/Admin/Question/Normal/postAddQuestion";
 
 const AddTextBook = ({
   chapToAdd,

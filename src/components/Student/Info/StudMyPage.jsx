@@ -1,6 +1,5 @@
-import React from "react";
 import styled, { css } from "styled-components";
-import useGetStudInfo from "../../../libs/hooks/Student/useGetStudInfo";
+import useGetStudInfo from "../../../libs/apis/Student/Info/useGetStudInfo";
 import { removeCookie } from "../../../libs/cookie";
 import { useNavigate } from "react-router";
 

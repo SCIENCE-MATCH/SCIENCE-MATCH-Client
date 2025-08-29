@@ -1,6 +1,9 @@
 import styled from "styled-components";
 import PreviewQuestions from "./PreviewQuestions";
-import React, { useEffect } from "react";
+import { useEffect } from "react";
+import SelectQuestions from "./SelectQeustions";
+import AddMoreQuestions from "./AddMoreQuestions";
+import AddConcept from "./AddConcept";
 
 const SecondStep = ({
   questionMenu,
@@ -10,14 +13,87 @@ const SecondStep = ({
   setCreateStep,
   sortOption,
   setSortOption,
-  QuestionSetModification,
   numberOfQuestions,
+  setNumberOfQues,
   activeMenu,
   selectedChapters,
+  paperDifficulty,
+  quesTypes,
+  mockIncluded,
+  setQuestionTag,
+  simpleChapter,
+  setSelectedConcepts,
+  selectedConceptIds,
+  setSelectedConceptIds,
+  addBlank,
+  setAddBlank,
 }) => {
   useEffect(() => {
     setQuestionMenu("summary");
   }, []);
+
+  const difficultyToSendOption = { 하: "LOW", 중하: "MEDIUM_LOW", 중: "MEDIUM", 중상: "MEDIUM_HARD", 상: "HARD" };
+  const difficultyList = ["하", "중하", "중", "중상", "상"];
+  const updateNumOfQues = (questions) => {
+    const updatedCounts = { ...numberOfQuestions }; // 기존 상태 복사
+    difficultyList.forEach((diff) => {
+      updatedCounts[diff] = 0; // 각 난이도의 카운트를 0으로 초기화
+    });
+
+    difficultyList.forEach((diff) => {
+      questions.forEach((ques) => {
+        if (ques.level === difficultyToSendOption[diff]) {
+          updatedCounts[diff] += 1;
+        }
+      });
+    });
+
+    setNumberOfQues(updatedCounts); // 상태 업데이트
+  };
+
+  useEffect(() => {
+    updateNumOfQues(selectedQuestions);
+  }, [selectedQuestions.length]);
+  const QuestionSetModification = () => {
+    switch (questionMenu) {
+      case "summary":
+        return (
+          <SelectQuestions
+            selectedQuestions={selectedQuestions}
+            setSelectedQuestions={setSelectedQuestions}
+            setSortOption={setSortOption}
+            numberOfQuestions={numberOfQuestions}
+          />
+        );
+      case "addNew":
+        return (
+          <AddMoreQuestions
+            selectedQuestions={selectedQuestions}
+            setSelectedQuestions={setSelectedQuestions}
+            selectedChapters={selectedChapters}
+            paperDifficulty={paperDifficulty}
+            quesTypes={quesTypes}
+            mockIncluded={mockIncluded}
+            setSortOption={setSortOption}
+            setQuestionTag={setQuestionTag}
+          />
+        );
+      case "addConcept":
+        return (
+          <AddConcept
+            selectedChapters={selectedChapters}
+            simpleChapter={simpleChapter}
+            setSelectedConcepts={setSelectedConcepts}
+            selectedConceptIds={selectedConceptIds}
+            setSelectedConceptIds={setSelectedConceptIds}
+            addBlank={addBlank}
+            setAddBlank={setAddBlank}
+          />
+        );
+      default:
+        return <div>오류입니다.</div>;
+    }
+  };
   return (
     <CQP.CreationContianer>
       <CQP.SecondStep_LeftSection>

@@ -1,6 +1,6 @@
 import React from "react";
 import styled, { css } from "styled-components";
-import useGetQuestionPaperList from "../../../libs/hooks/Student/useGetQuestionPaperList";
+import useGetQuestionPaperList from "../../../libs/apis/Student/QuestionPaper/useGetQuestionPaperList";
 
 const QuestionPaperList = ({
   handleSelectedStatus,

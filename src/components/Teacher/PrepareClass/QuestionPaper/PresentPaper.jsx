@@ -9,77 +9,18 @@ import {
   faSearch,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
-import useGetTeams from "../../../../libs/hooks/Teacher/Class/useGetTeams";
-import useGetStudents from "../../../../libs/hooks/Teacher/Class/useGetStudents";
-import usePostPresentPaper from "../../../../libs/apis/Teacher/Class/postPresentPaper";
+import useGetTeams from "../../../../libs/apis/Teacher/Management/useGetTeams";
+import useGetStudents from "../../../../libs/apis/Teacher/Management/useGetStudents";
+import usePostPresentPaper from "../../../../libs/apis/Teacher/QuestionPaper/postPresentPaper";
 
 const PresentPaper = ({ closeModal, paper, paperIds }) => {
   const { receivedTeams, getTeams } = useGetTeams();
   const { receivedStudents, getStudents } = useGetStudents();
   const { postPresentPaper } = usePostPresentPaper();
   const [nameSearchKey, setNameSearchKey] = useState("");
-  const emptyGrades = [
-    {
-      grade: "초1",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "초2",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "초3",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "초4",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "초5",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "초6",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "중1",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "중2",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "중3",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "고1",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "고2",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "고3",
-      students: [],
-      extended: false,
-    },
-  ];
+
+  const gradeArr = ["초1", "초2", "초3", " 초4", "초5", "초6", "중1", "중2", "중3", "고1", "고2", "고3"];
+  const emptyGrades = gradeArr.map((grade) => ({ grade: grade, students: [], extended: false }));
 
   const [grades, setGrades] = useState(emptyGrades.slice());
   const [gradesToRender, setGTR] = useState([]);
@@ -123,6 +64,8 @@ const PresentPaper = ({ closeModal, paper, paperIds }) => {
   }, [receivedTeams]);
 
   const presentPapers = async () => {
+    console.log("selectedStudIds", selectedStudIds);
+    console.log("paperIds", paperIds);
     await postPresentPaper(selectedStudIds, paperIds);
     closeModal();
   };
@@ -578,7 +521,7 @@ const PresentPaper = ({ closeModal, paper, paperIds }) => {
         <CTEAM.BtnLine>
           <CTEAM.CloseBtn onClick={closeModal}>닫기</CTEAM.CloseBtn>
 
-          <CTEAM.SubmitBtn onClick={presentPapers} disabled={selectedStudIds.length == 0}>
+          <CTEAM.SubmitBtn onClick={presentPapers} disabled={selectedStudIds.length === 0}>
             출제하기
           </CTEAM.SubmitBtn>
         </CTEAM.BtnLine>

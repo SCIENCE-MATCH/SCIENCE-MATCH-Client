@@ -3,8 +3,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleExclamation } from "@fortawesome/free-solid-svg-icons";
 import styled from "styled-components";
 import WarningModal from "../../../Concept/WarningModal";
-import useDeleteQuestion from "../../../../../libs/apis/Admin/Question/deleteQuestion";
-import usePostGetQuestion from "../../../../../libs/apis/Admin/Question/getQuestion";
+import useDeleteQuestion from "../../../../../libs/apis/Admin/Question/Normal/deleteQuestion";
+import usePostGetQuestion from "../../../../../libs/apis/Admin/Question/Normal/getQuestion";
 
 const SearchNormal = ({ chapToSearch }) => {
   const { deleteQuestion } = useDeleteQuestion();
@@ -41,7 +41,7 @@ const SearchNormal = ({ chapToSearch }) => {
     if (chapToSearch.id !== null) {
       postGetQuestion(chapToSearch.id, selectedDifficulty, category);
     } else setQuestionSet([]);
-  }, [selectedDifficulty, category, chapToSearch.id]);
+  }, [selectedDifficulty, category, chapToSearch]);
 
   useEffect(() => {
     if (allQuestions) setQuestionSet(allQuestions);

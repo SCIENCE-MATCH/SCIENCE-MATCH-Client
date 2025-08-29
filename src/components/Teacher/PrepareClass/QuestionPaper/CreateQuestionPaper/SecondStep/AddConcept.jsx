@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import theme from "../../../../../../style/theme";
-import usePostGetConcepts from "../../../../../../libs/apis/Teacher/Prepare/postGetConcepts";
+import usePostGetConcepts from "../../../../../../libs/apis/Teacher/Concept/postGetConcepts";
 
 const AddConcept = ({
   selectedChapters,

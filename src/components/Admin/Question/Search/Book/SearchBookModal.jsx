@@ -2,7 +2,7 @@ import { faSearch, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import styled from "styled-components";
 import { useEffect, useState } from "react";
-import useGetBooks from "../../../../../libs/hooks/Teacher/Management/useGetBooks";
+import useGetBooks from "../../../../../libs/apis/Teacher/Question/TextBook/useGetBooks";
 
 const SearchBookModal = ({
   closeModal,

@@ -1,6 +1,4 @@
 import { useState, useEffect } from "react";
-import { getCookie } from "../../../libs/cookie";
-import Axios from "axios";
 import styled from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -12,342 +10,73 @@ import {
   faSearch,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
+import useGetStudents from "../../../libs/apis/Teacher/Management/useGetStudents";
+import useGetTeamMembers from "../../../libs/apis/Teacher/Management/Team/useGetTeamMembers";
+import usePatchTeam from "../../../libs/apis/Teacher/Management/Team/usePatchTeam";
+
+const gradeArr = ["초1", "초2", "초3", "초4", "초5", "초6", "중1", "중2", "중3", "고1", "고2", "고3"];
 
 const UpdateTeam = ({ closeModal, thisTeam }) => {
+  const { receivedStudents, getStudents } = useGetStudents();
+  const { receivedTeamMembers, getTeamMembers } = useGetTeamMembers();
+  const { patchTeam } = usePatchTeam();
+
   const [teamName, setTeamName] = useState(thisTeam.name);
   const [teacherName, setTeacherName] = useState(thisTeam.teacherName);
   const [nameSearchKey, setNameSearchKey] = useState("");
-  const emptyGrades = [
-    {
-      grade: "초1",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "초2",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "초3",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "초4",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "초5",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "초6",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "중1",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "중2",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "중3",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "고1",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "고2",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "고3",
-      students: [],
-      extended: false,
-    },
-  ];
 
-  const [grades, setGrades] = useState(emptyGrades.slice());
-  const [gradesToRender, setGTR] = useState([]);
+  const [students, setStudents] = useState([]);
+  const [selectedIds, setSelectedIds] = useState([]);
+  const [expandedGrades, setExpandedGrades] = useState(new Set()); // 좌/우 독립 확장 상태
 
-  const deepCopiedArray = JSON.parse(JSON.stringify(emptyGrades));
-  const [selectedGrades, setSelectedGrades] = useState(deepCopiedArray);
-  const [selectedStudIds, setSelectedStudIds] = useState([]);
-  const [selectedNumber, setSelectedNum] = useState(0);
-
-  const getDetail = async () => {
-    let allStuds = [];
-    try {
-      const accessToken = getCookie("aToken");
-      const url = `https://www.science-match.p-e.kr/teacher/team/detail?groupId=${thisTeam.teamId}`;
-
-      const response = await Axios.get(url, {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      });
-      allStuds = response.data.data.allStudents;
-    } catch (error) {
-      // API 요청이 실패한 경우
-      alert("학생 정보를 불러오지 못했습니다.");
-      console.error("API 요청 실패:", error.response.data.code, error.response.data.message);
-      if (error.response.data.message === "만료된 액세스 토큰입니다.") {
-        alert("다시 로그인 해주세요");
-      }
-    }
-    return allStuds;
-  };
-
-  const getStudents = async () => {
-    try {
-      const accessToken = getCookie("aToken");
-      const url = "https://www.science-match.p-e.kr/teacher/students";
-
-      const response = await Axios.get(url, {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      });
-      const tempStudents = response.data.data.filter((student) => {
-        return student.deleted === false;
-      });
-      tempStudents.sort((a, b) => (a.name > b.name ? 1 : -1));
-
-      const tempGrades = [...emptyGrades];
-      tempStudents.map((stud) => {
-        for (let i = 0; i < 12; i++) {
-          if (stud.grade === tempGrades[i].grade) {
-            tempGrades[i].students.push({ id: stud.id, name: stud.name });
-            break;
-          }
-        }
-      });
-      setGrades(tempGrades);
-      setSelectedGrades(deepCopiedArray);
-      setSelectedNum(0);
-      setSelectedStudIds([]);
-    } catch (error) {
-      // API 요청이 실패한 경우
-      alert("학생 정보를 불러오지 못했습니다.");
-      console.error("API 요청 실패:", error.response.data.code, error.response.data.message);
-      if (error.response.data.message === "만료된 액세스 토큰입니다.") {
-        alert("다시 로그인 해주세요");
-      }
-    }
-  };
-
-  const initialSelect = async () => {
-    const students = await getDetail();
-    let ids = [];
-    let num = 0;
-    students.forEach((student) => {
-      addStudent(student.grade, { id: student.id, name: student.name });
-      ids.push(student.id);
-      num = num + 1;
-    });
-    setSelectedStudIds(ids);
-    setSelectedNum(num);
-  };
-
+  // 학생 불러오기
   useEffect(() => {
-    const fetchData = async () => {
-      await getStudents();
-      await initialSelect();
-    };
-
-    fetchData();
+    getStudents();
   }, []);
-  const patchTeam = async () => {
-    try {
-      const accessToken = await getCookie("aToken");
-      const url = `https://www.science-match.p-e.kr/teacher/team/update?groupId=${thisTeam.teamId}`;
-      const data = {
-        teamName: teamName,
-        studentIds: selectedStudIds,
-      };
-
-      await Axios.patch(url, data, {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      });
-
-      alert("저장 완료");
-      closeModal();
-    } catch (error) {
-      // API 요청이 실패한 경우
-      console.error("API 요청 실패:", error.response.data.code, error.response.data.message);
-    }
-  };
-
-  const onNameChange = (event) => {
-    const newValue = event.target.value;
-    setTeamName(newValue);
-  };
-  const onTNameChange = (e) => {
-    setTeacherName(e.target.value);
-  };
-  const onKeyChange = (e) => {
-    setNameSearchKey(e.target.value);
-  };
-  const deleteKey = () => {
-    setNameSearchKey("");
-  };
-  const extendGrade = (grade) => {
-    let tempGrades = [...grades];
-    for (let i = 0; i < tempGrades.length; i++) {
-      if (tempGrades[i].grade === grade.grade) {
-        tempGrades[i].extended = !tempGrades[i].extended;
-        break;
-      }
-    }
-    setGrades(tempGrades);
-  };
-  const extendRightGrade = (grade) => {
-    let tempSGrades = [...selectedGrades];
-    for (let i = 0; i < tempSGrades.length; i++) {
-      if (tempSGrades[i].grade === grade.grade) {
-        tempSGrades[i].extended = !tempSGrades[i].extended;
-        break;
-      }
-    }
-    setSelectedGrades(tempSGrades);
-  };
-
-  const addGrade = (grade) => {
-    const tempGrades = [...grades];
-    const tempSelectedGrades = [...selectedGrades];
-    const tempStudIds = [...selectedStudIds];
-    let tempNum = selectedNumber;
-    const tempStuds = [];
-
-    for (let i = 0; i < tempGrades.length; i++) {
-      if (tempGrades[i].grade === grade.grade) {
-        grade.students.forEach((student) => {
-          tempSelectedGrades[i].students.push(student);
-          tempSelectedGrades[i].extended = true;
-
-          tempStuds.push(student);
-
-          tempStudIds.push(student.id);
-          tempNum = tempNum + 1;
-        });
-        tempSelectedGrades[i].students.sort((a, b) => (a.name > b.name ? 1 : -1));
-        tempStuds.forEach((student) => {
-          const index = tempGrades[i].students.indexOf(student);
-          tempGrades[i].students.splice(index, 1);
-        });
-        break;
-      }
-    }
-    setSelectedNum(tempNum);
-    setSelectedStudIds(tempStudIds);
-    setGrades(tempGrades);
-    setSelectedGrades(tempSelectedGrades);
-  };
-
-  const addStudent = (grade, student) => {
-    const tempGrades = [...grades];
-    const tempSelectedGrades = [...selectedGrades];
-    for (let i = 0; i < tempGrades.length; i++) {
-      if (tempGrades[i].grade === grade) {
-        tempSelectedGrades[i].students.push(student);
-        tempSelectedGrades[i].extended = true;
-        tempSelectedGrades[i].students.sort((a, b) => (a.name > b.name ? 1 : -1));
-
-        const index = tempGrades[i].students.indexOf(student);
-        tempGrades[i].students.splice(index, 1);
-
-        setSelectedNum(selectedNumber + 1);
-        setSelectedStudIds([...selectedStudIds, student.id]);
-        break;
-      }
-    }
-    setGrades(tempGrades);
-    setSelectedGrades(tempSelectedGrades);
-  };
-
-  const abstractGrade = (grade) => {
-    const tempGrades = [...grades];
-    const tempSelectedGrades = [...selectedGrades];
-    let updatedArray = selectedStudIds;
-    let tempNum = selectedNumber;
-
-    for (let i = 0; i < tempGrades.length; i++) {
-      if (tempGrades[i].grade === grade.grade) {
-        grade.students.forEach((student) => {
-          tempGrades[i].students.push(student);
-          tempGrades[i].extended = true;
-
-          tempNum = tempNum - 1;
-          updatedArray = updatedArray.filter((item) => item !== student.id);
-        });
-        tempGrades[i].students.sort((a, b) => (a.name > b.name ? 1 : -1));
-        tempSelectedGrades[i].students = [];
-        break;
-      }
-    }
-    setSelectedNum(tempNum);
-    setSelectedStudIds(updatedArray);
-    setGrades(tempGrades);
-    setSelectedGrades(tempSelectedGrades);
-  };
-
-  const abstractStudent = (grade, student) => {
-    const tempGrades = [...grades];
-    const tempSelectedGrades = [...selectedGrades];
-    let updatedArray = selectedStudIds;
-
-    for (let i = 0; i < tempGrades.length; i++) {
-      if (tempGrades[i].grade === grade.grade) {
-        tempGrades[i].students.push(student);
-        tempGrades[i].extended = true;
-        tempGrades[i].students.sort((a, b) => (a.name > b.name ? 1 : -1));
-
-        const index = tempSelectedGrades[i].students.indexOf(student);
-        tempSelectedGrades[i].students.splice(index, 1);
-
-        setSelectedNum(selectedNumber - 1);
-        setSelectedStudIds(updatedArray.filter((item) => item !== student.id));
-        break;
-      }
-    }
-    setGrades(tempGrades);
-    setSelectedGrades(tempSelectedGrades);
-  };
 
   useEffect(() => {
-    if (nameSearchKey === "") {
-      setGTR(grades);
-    } else {
-      const tempGrades = grades
-        .map((grade) => {
-          const filteredStudents = grade.students.filter((student) => student.name.includes(nameSearchKey));
+    const filtered = receivedStudents.filter((s) => !s.deleted).sort((a, b) => a.name.localeCompare(b.name));
+    setStudents(filtered);
+  }, [receivedStudents]);
 
-          if (filteredStudents.length > 0) {
-            return { ...grade, students: filteredStudents, extended: true };
-          } else {
-            return null;
-          }
-        })
-        .filter((grade) => grade !== null);
+  // 팀 멤버 불러오기
+  useEffect(() => {
+    if (receivedStudents.length > 0) getTeamMembers(thisTeam.teamId);
+  }, [receivedStudents]);
 
-      setGTR(tempGrades);
-    }
-  }, [grades, nameSearchKey]);
+  useEffect(() => {
+    setSelectedIds(receivedTeamMembers.map((s) => s.id));
+  }, [receivedTeamMembers]);
+
+  // 학년별 그룹핑
+  const groupByGrade = (list) =>
+    list.reduce((acc, s) => {
+      (acc[s.grade] ||= []).push(s);
+      return acc;
+    }, {});
+
+  // 검색 반영
+  const available = students.filter(
+    (s) => !selectedIds.includes(s.id) && (nameSearchKey === "" || s.name.includes(nameSearchKey))
+  );
+  const selected = students.filter((s) => selectedIds.includes(s.id));
+
+  const availableByGrade = groupByGrade(available);
+  const selectedByGrade = groupByGrade(selected);
+
+  // 학생 추가/제거
+  const addStudent = (id) => setSelectedIds((prev) => [...prev, id]);
+  const removeStudent = (id) => setSelectedIds((prev) => prev.filter((sid) => sid !== id));
+
+  // 학년 토글 (좌/우 구분)
+  const toggleGrade = (side, grade) => {
+    const key = `${side}-${grade}`;
+    setExpandedGrades((prev) => {
+      const copy = new Set(prev);
+      copy.has(key) ? copy.delete(key) : copy.add(key);
+      return copy;
+    });
+  };
 
   return (
     <CTEAM.ModalOverlay>
@@ -355,11 +84,13 @@ const UpdateTeam = ({ closeModal, thisTeam }) => {
         <CTEAM.TitleLine>
           <CTEAM.Title>반 상세 정보</CTEAM.Title>
         </CTEAM.TitleLine>
+
+        {/* 반 이름 */}
         <CTEAM.ContentLine>
           <CTEAM.InputLabel>반 이름</CTEAM.InputLabel>
           <CTEAM.InputBox
             value={teamName}
-            onChange={onNameChange}
+            onChange={(e) => setTeamName(e.target.value)}
             placeholder="반 이름을 입력하세요"
             $isEmpty={teamName === ""}
           />
@@ -370,141 +101,129 @@ const UpdateTeam = ({ closeModal, thisTeam }) => {
             </CTEAM.InputWarning>
           )}
         </CTEAM.ContentLine>
+
+        {/* 선생님 이름 */}
         <CTEAM.ContentLine>
           <CTEAM.InputLabel>선생님 이름</CTEAM.InputLabel>
           <CTEAM.InputBox
             value={teacherName}
-            onChange={onTNameChange}
-            maxLength="15"
+            onChange={(e) => setTeacherName(e.target.value)}
             placeholder="선생님 이름을 입력하세요"
             $isEmpty={teacherName === ""}
           />
-          {teamName === "" && (
+          {teacherName === "" && (
             <CTEAM.InputWarning>
               <FontAwesomeIcon icon={faCircleExclamation} style={{ marginRight: `0.5rem` }} />
               필수 항목입니다.
             </CTEAM.InputWarning>
           )}
         </CTEAM.ContentLine>
+
+        {/* 학생 선택 */}
         <CTEAM.InputLabel>반 학생</CTEAM.InputLabel>
-        <STUDENTSELECT.Wrapper>
-          <STUDENTSELECT.WholeListSection>
-            <STUDENTSELECT.SearchBox>
-              <STUDENTSELECT.SearchIcon>
+        <STUDENT.Wrapper>
+          {/* 왼쪽 리스트 */}
+          <STUDENT.WholeListSection>
+            <STUDENT.SearchBox>
+              <STUDENT.SearchIcon>
                 <FontAwesomeIcon icon={faSearch} />
-              </STUDENTSELECT.SearchIcon>
-              <STUDENTSELECT.SearchInput
+              </STUDENT.SearchIcon>
+              <STUDENT.SearchInput
                 value={nameSearchKey}
-                onChange={onKeyChange}
-                maxLength="10"
+                onChange={(e) => setNameSearchKey(e.target.value)}
                 placeholder="학생 이름 검색"
               />
-              <STUDENTSELECT.XBtn onClick={deleteKey}>
+              <STUDENT.XBtn onClick={() => setNameSearchKey("")}>
                 <FontAwesomeIcon icon={faXmark} />
-              </STUDENTSELECT.XBtn>
-            </STUDENTSELECT.SearchBox>
-            <STUDENTSELECT.WholeList>
-              {gradesToRender.map(
-                (grade, index) =>
-                  grade.students.length > 0 && (
-                    <STUDENTSELECT.GradeContainer key={index}>
-                      <STUDENTSELECT.GradeLine
-                        onClick={() => {
-                          extendGrade(grade);
-                        }}
-                      >
-                        <STUDENTSELECT.ExtendBtn>
-                          <FontAwesomeIcon icon={grade.extended ? faCaretDown : faCaretRight} />
-                        </STUDENTSELECT.ExtendBtn>
-                        <STUDENTSELECT.GradeLabel>{grade.grade}</STUDENTSELECT.GradeLabel>
-                        <STUDENTSELECT.NumberLabel>{grade.students.length}명</STUDENTSELECT.NumberLabel>
-                        <STUDENTSELECT.PlusBtn
-                          onClick={() => {
-                            addGrade(grade);
-                          }}
-                        >
-                          <FontAwesomeIcon icon={faCirclePlus} />
-                        </STUDENTSELECT.PlusBtn>
-                      </STUDENTSELECT.GradeLine>
-                      {grade.extended &&
-                        grade.students.map((stud) => (
-                          <STUDENTSELECT.StudentLine key={stud.id}>
-                            <STUDENTSELECT.GradeLabel>{stud.name}</STUDENTSELECT.GradeLabel>
-                            <STUDENTSELECT.PlusBtn
-                              onClick={() => {
-                                addStudent(grade.grade, stud);
-                              }}
-                            >
-                              <FontAwesomeIcon icon={faCirclePlus} />
-                            </STUDENTSELECT.PlusBtn>
-                          </STUDENTSELECT.StudentLine>
-                        ))}
-                    </STUDENTSELECT.GradeContainer>
-                  )
-              )}
-            </STUDENTSELECT.WholeList>
-          </STUDENTSELECT.WholeListSection>
-          <STUDENTSELECT.SelectedListSection>
-            <STUDENTSELECT.LabelLine>
-              <STUDENTSELECT.GradeLabel>선택된 학생</STUDENTSELECT.GradeLabel>
-              <STUDENTSELECT.NumberLabel>{`${selectedNumber}명`}</STUDENTSELECT.NumberLabel>
-            </STUDENTSELECT.LabelLine>
-            <STUDENTSELECT.SelectedList>
-              {selectedNumber === 0 ? (
-                <STUDENTSELECT.EmptyNotice>
-                  <STUDENTSELECT.NumberLabel>왼쪽 목록에서</STUDENTSELECT.NumberLabel>
+              </STUDENT.XBtn>
+            </STUDENT.SearchBox>
+
+            <STUDENT.WholeList>
+              {gradeArr.map((grade) => {
+                const studs = availableByGrade[grade] || [];
+                if (studs.length === 0) return null;
+                const key = `left-${grade}`;
+                return (
+                  <STUDENT.GradeContainer key={grade}>
+                    <STUDENT.GradeLine onClick={() => toggleGrade("left", grade)}>
+                      <STUDENT.ExtendBtn>
+                        <FontAwesomeIcon icon={expandedGrades.has(key) ? faCaretDown : faCaretRight} />
+                      </STUDENT.ExtendBtn>
+                      <STUDENT.GradeLabel>{grade}</STUDENT.GradeLabel>
+                      <STUDENT.NumberLabel>{studs.length}명</STUDENT.NumberLabel>
+                    </STUDENT.GradeLine>
+                    {expandedGrades.has(key) &&
+                      studs.map((s) => (
+                        <STUDENT.StudentLine key={s.id}>
+                          <STUDENT.GradeLabel>{s.name}</STUDENT.GradeLabel>
+                          <STUDENT.PlusBtn onClick={() => addStudent(s.id)}>
+                            <FontAwesomeIcon icon={faCirclePlus} />
+                          </STUDENT.PlusBtn>
+                        </STUDENT.StudentLine>
+                      ))}
+                  </STUDENT.GradeContainer>
+                );
+              })}
+            </STUDENT.WholeList>
+          </STUDENT.WholeListSection>
+
+          {/* 오른쪽 리스트 */}
+          <STUDENT.SelectedListSection>
+            <STUDENT.LabelLine>
+              <STUDENT.GradeLabel>선택된 학생</STUDENT.GradeLabel>
+              <STUDENT.NumberLabel>{selectedIds.length}명</STUDENT.NumberLabel>
+            </STUDENT.LabelLine>
+
+            <STUDENT.SelectedList>
+              {selectedIds.length === 0 ? (
+                <STUDENT.EmptyNotice>
+                  <STUDENT.NumberLabel>왼쪽 목록에서</STUDENT.NumberLabel>
                   <div style={{ height: `0.5rem` }} />
-                  <STUDENTSELECT.NumberLabel>
+                  <STUDENT.NumberLabel>
                     <FontAwesomeIcon icon={faCirclePlus} />를 눌러 선택하세요.
-                  </STUDENTSELECT.NumberLabel>
-                </STUDENTSELECT.EmptyNotice>
+                  </STUDENT.NumberLabel>
+                </STUDENT.EmptyNotice>
               ) : (
-                selectedGrades.map(
-                  (grade, index) =>
-                    grade.students.length > 0 && (
-                      <STUDENTSELECT.GradeContainer key={index}>
-                        <STUDENTSELECT.GradeLine
-                          onClick={() => {
-                            extendRightGrade(grade);
-                          }}
-                        >
-                          <STUDENTSELECT.ExtendBtn>
-                            <FontAwesomeIcon icon={grade.extended ? faCaretDown : faCaretRight} />
-                          </STUDENTSELECT.ExtendBtn>
-                          <STUDENTSELECT.GradeLabel>{grade.grade}</STUDENTSELECT.GradeLabel>
-                          <STUDENTSELECT.NumberLabel>{grade.students.length}명</STUDENTSELECT.NumberLabel>
-                          <STUDENTSELECT.MinusBtn
-                            onClick={() => {
-                              abstractGrade(grade);
-                            }}
-                          >
-                            <FontAwesomeIcon icon={faCircleMinus} />
-                          </STUDENTSELECT.MinusBtn>
-                        </STUDENTSELECT.GradeLine>
-                        {grade.extended &&
-                          grade.students.map((stud) => (
-                            <STUDENTSELECT.StudentLine key={stud.id}>
-                              <STUDENTSELECT.GradeLabel>{stud.name}</STUDENTSELECT.GradeLabel>
-                              <STUDENTSELECT.MinusBtn
-                                onClick={() => {
-                                  abstractStudent(grade, stud);
-                                }}
-                              >
-                                <FontAwesomeIcon icon={faCircleMinus} />
-                              </STUDENTSELECT.MinusBtn>
-                            </STUDENTSELECT.StudentLine>
-                          ))}
-                      </STUDENTSELECT.GradeContainer>
-                    )
-                )
+                gradeArr.map((grade) => {
+                  const studs = selectedByGrade[grade] || [];
+                  if (studs.length === 0) return null;
+                  const key = `right-${grade}`;
+                  return (
+                    <STUDENT.GradeContainer key={grade}>
+                      <STUDENT.GradeLine onClick={() => toggleGrade("right", grade)}>
+                        <STUDENT.ExtendBtn>
+                          <FontAwesomeIcon icon={expandedGrades.has(key) ? faCaretDown : faCaretRight} />
+                        </STUDENT.ExtendBtn>
+                        <STUDENT.GradeLabel>{grade}</STUDENT.GradeLabel>
+                        <STUDENT.NumberLabel>{studs.length}명</STUDENT.NumberLabel>
+                      </STUDENT.GradeLine>
+                      {expandedGrades.has(key) &&
+                        studs.map((s) => (
+                          <STUDENT.StudentLine key={s.id}>
+                            <STUDENT.GradeLabel>{s.name}</STUDENT.GradeLabel>
+                            <STUDENT.MinusBtn onClick={() => removeStudent(s.id)}>
+                              <FontAwesomeIcon icon={faCircleMinus} />
+                            </STUDENT.MinusBtn>
+                          </STUDENT.StudentLine>
+                        ))}
+                    </STUDENT.GradeContainer>
+                  );
+                })
               )}
-            </STUDENTSELECT.SelectedList>
-          </STUDENTSELECT.SelectedListSection>
-        </STUDENTSELECT.Wrapper>
+            </STUDENT.SelectedList>
+          </STUDENT.SelectedListSection>
+        </STUDENT.Wrapper>
+
+        {/* 버튼 */}
         <CTEAM.BtnLine>
           <CTEAM.CloseBtn onClick={closeModal}>닫기</CTEAM.CloseBtn>
-
-          <CTEAM.SubmitBtn onClick={patchTeam} disabled={teamName === ""}>
+          <CTEAM.SubmitBtn
+            onClick={async () => {
+              await patchTeam(thisTeam.teamId, teamName, teacherName, selectedIds);
+              closeModal();
+            }}
+            disabled={teamName === "" || teacherName === ""}
+          >
             저장하기
           </CTEAM.SubmitBtn>
         </CTEAM.BtnLine>
@@ -621,7 +340,7 @@ const CTEAM = {
   `,
 };
 
-const STUDENTSELECT = {
+const STUDENT = {
   Wrapper: styled.div`
     display: flex;
     flex-direction: row;

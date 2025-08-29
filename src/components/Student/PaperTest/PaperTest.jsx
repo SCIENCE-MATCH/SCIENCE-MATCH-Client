@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import styled from "styled-components";
 import handleChangeInput from "../../../utils/handleChangeInput";
-import useGetPaperTest from "../../../libs/hooks/Student/useGetPaperTest";
-import usePostPaperTest from "../../../libs/apis/Student/postPaperTest";
+import useGetPaperTest from "../../../libs/apis/Student/Quiz/useGetPaperTest";
+import usePostPaperTest from "../../../libs/apis/Student/Quiz/postPaperTest";
 
 const PaperTest = () => {
   const { postPaperTest } = usePostPaperTest();

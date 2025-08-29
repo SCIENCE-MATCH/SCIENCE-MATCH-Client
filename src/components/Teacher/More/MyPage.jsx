@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import styled from "styled-components";
-import changeTeacherPw from "../../../libs/hooks/Teacher/MyPage/useChangeTPw";
-import useGetTeacherInfo from "../../../libs/hooks/Teacher/MyPage/useGetMyPage";
-import useUpdateLogo from "../../../libs/hooks/Teacher/MyPage/useUpdateLogo";
-import useLogOut from "../../../libs/hooks/Teacher/MyPage/useLogOut";
+import changeTeacherPw from "../../../libs/apis/Teacher/MyPage/useChangeTPw";
+import useGetTeacherInfo from "../../../libs/apis/Teacher/MyPage/useGetMyPage";
+import useUpdateLogo from "../../../libs/apis/Teacher/MyPage/useUpdateLogo";
+import useLogOut from "../../../libs/apis/Teacher/MyPage/useLogOut";
 
 const MyPage = () => {
   const { submitPwChange } = changeTeacherPw();
@@ -585,99 +585,5 @@ const MODAL = {
     font-weight: 600;
     background: ${({ theme }) => theme.colors.gray05};
     color: ${({ theme }) => theme.colors.gray60};
-  `,
-};
-const MYMODAL = {
-  Modal: styled.div`
-    background: white;
-    border-radius: 5px;
-    box-shadow: 0 0 1rem rgba(0, 0, 0, 0.3);
-    position: relative;
-    width: 69rem;
-    height: 78.5rem;
-    display: flex;
-    flex-direction: column;
-  `,
-
-  /* 모달 내용 스타일 */
-  TitleLine: styled.div`
-    height: 7rem;
-    width: 100%;
-    padding-inline: 3rem;
-    display: flex;
-    align-items: center;
-    border-bottom: 0.1rem solid ${({ theme }) => theme.colors.gray30};
-    margin-bottom: 1rem;
-  `,
-  Title: styled.div`
-    font-size: 1.8rem;
-    font-weight: 700;
-  `,
-  ContentLine: styled.div`
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    height: 6rem;
-  `,
-  ContentBox: styled.div`
-    display: flex;
-    flex-direction: column;
-    margin-right: 2rem;
-  `,
-  InputLabel: styled.div`
-    height: 6rem;
-    width: 10rem;
-    font-size: 1.6rem;
-    font-weight: 700;
-    margin-left: 3rem;
-    margin-right: 2rem;
-    display: flex;
-    align-items: center;
-  `,
-  InputBox: styled.input`
-    width: 22.5rem;
-    height: 4rem;
-    border-radius: 0.6rem;
-    padding-left: 1rem;
-    font-size: 1.5rem;
-    font-weight: 500;
-    border: 0.1rem solid ${({ $isEmpty, theme }) => ($isEmpty ? theme.colors.warning : theme.colors.unselected)};
-  `,
-  InputWarning: styled.div`
-    color: ${({ theme }) => theme.colors.warning};
-    font-size: 1.3rem;
-    font-weight: 500;
-    margin-left: 1rem;
-  `,
-
-  BtnLine: styled.div`
-    display: flex;
-    align-items: center;
-    justify-items: center;
-    width: 100%;
-    margin-top: auto;
-    padding-inline: 3rem;
-    padding-block: 1.5rem;
-    border-top: 0.1rem solid ${({ theme }) => theme.colors.gray30};
-  `,
-
-  CloseBtn: styled.button`
-    width: 10rem;
-    height: 4rem;
-    border-radius: 0.6rem;
-    font-size: 1.6rem;
-    font-weight: 700;
-    border: 0.1rem solid ${({ theme }) => theme.colors.unselected};
-  `,
-  SubmitBtn: styled.button`
-    margin-left: 1rem;
-    width: 13rem;
-    height: 4rem;
-    border-radius: 0.6rem;
-    font-size: 1.6rem;
-    font-weight: 700;
-    background-color: ${({ theme }) => theme.colors.mainColor};
-    color: white;
-    margin-left: auto;
   `,
 };

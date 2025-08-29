@@ -53,7 +53,7 @@ const Admin = () => {
     setCurrentChapter({ id: null, description: null, school: school });
     //setSelectedBook({ bookId: null, title: null });
     setCurrentPage(null);
-  }, [activeMainTab, activeSubTab, questionCategory]);
+  }, [activeMainTab, questionCategory]);
   const handleReturnCom = () => {
     switch (activeSubTab) {
       case "선생님":

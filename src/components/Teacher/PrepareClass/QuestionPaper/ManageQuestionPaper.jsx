@@ -21,8 +21,8 @@ import { ko } from "date-fns/locale/ko";
 import PresentPaper from "./PresentPaper";
 import PDFViewer from "./PreviewPdf";
 import WarningModal from "../../../Admin/Concept/WarningModal";
-import useDeletePaper from "../../../../libs/apis/Teacher/Prepare/deletePaper";
-import usePostGetPapers from "../../../../libs/apis/Teacher/Prepare/postGetPapers";
+import useDeletePaper from "../../../../libs/apis/Teacher/QuestionPaper/deletePaper";
+import usePostGetPapers from "../../../../libs/apis/Teacher/QuestionPaper/postGetPapers";
 import DownloadModal from "./DownloadModal";
 
 const ManageQuestionPaper = () => {
@@ -111,8 +111,8 @@ const ManageQuestionPaper = () => {
   const changeSchool = (e) => {
     setSchool(e.target.value);
   };
-
-  const [questionTagSet, setQuestionTagSet] = useState(["단원유형별", "시중교재", "모의고사"]);
+  const fullTags = ["단원유형별", "시중교재", "모의고사", "오답"];
+  const [questionTagSet, setQuestionTagSet] = useState([...fullTags]);
   const selectTag = (e) => {
     const gotValue = e.target.value;
     let tempSet = [...questionTagSet];
@@ -210,7 +210,7 @@ const ManageQuestionPaper = () => {
   };
   const deleteAll = async () => {
     try {
-      const deletePromises = selectedPaperIds.map((qId) => deletePaper(qId));
+      const deletePromises = selectedPaperIds.map((qId) => deletePaper(qId.id));
 
       await Promise.all(deletePromises);
 
@@ -292,7 +292,7 @@ const ManageQuestionPaper = () => {
   };
 
   useEffect(() => {
-    getPapers(questionTagSet, school, dateFrom, dateTo);
+    getPapers(dateFrom, dateTo);
   }, [createModalOpen]);
 
   const attributes = ["선택", "학년", "유형", "학습지명", "생성일", "출제자", "미리보기", "출제", "더보기"];
@@ -303,7 +303,7 @@ const ManageQuestionPaper = () => {
         <WarningModal
           deleteFunc={async () => {
             await deletePaper(paperToDelete);
-            getPapers(questionTagSet, school, dateFrom, dateTo);
+            getPapers(dateFrom, dateTo);
             setLookMoreIndex(-1);
           }}
           closeModal={closeWarning}
@@ -314,7 +314,7 @@ const ManageQuestionPaper = () => {
         <WarningModal
           deleteFunc={async () => {
             await deleteAll();
-            getPapers(questionTagSet, school, dateFrom, dateTo);
+            getPapers(dateFrom, dateTo);
             setLookMoreIndex(-1);
           }}
           closeModal={closeWarningBatch}
@@ -416,27 +416,16 @@ const ManageQuestionPaper = () => {
             <FILTER.FilterLine>
               <FILTER.Label>학습지 유형</FILTER.Label>
               <FILTER.ButtonContainer>
-                <FILTER.CategoryBtn
-                  value={"단원유형별"}
-                  onClick={selectTag}
-                  $isSelected={questionTagSet.includes("단원유형별")}
-                >
-                  단원유형별
-                </FILTER.CategoryBtn>
-                <FILTER.CategoryBtn
-                  value={"시중교재"}
-                  onClick={selectTag}
-                  $isSelected={questionTagSet.includes("시중교재")}
-                >
-                  시중교재
-                </FILTER.CategoryBtn>
-                <FILTER.CategoryBtn
-                  value={"모의고사"}
-                  onClick={selectTag}
-                  $isSelected={questionTagSet.includes("모의고사")}
-                >
-                  모의고사
-                </FILTER.CategoryBtn>
+                {fullTags.map((tag) => (
+                  <FILTER.CategoryBtn
+                    key={`tag_${tag}`}
+                    value={tag}
+                    onClick={selectTag}
+                    $isSelected={questionTagSet.includes(tag)}
+                  >
+                    {tag}
+                  </FILTER.CategoryBtn>
+                ))}
               </FILTER.ButtonContainer>
             </FILTER.FilterLine>
             <FILTER.SetContainer>
@@ -450,7 +439,7 @@ const ManageQuestionPaper = () => {
               <FILTER.ResetBtn
                 onClick={() => {
                   setFiveYears();
-                  setQuestionTagSet(["단원유형별", "시중교재", "모의고사"]);
+                  setQuestionTagSet([...fullTags]);
                 }}
               >
                 <FontAwesomeIcon icon={faArrowRotateLeft} />
@@ -511,6 +500,7 @@ const ManageQuestionPaper = () => {
                 <MQP.InnerBtn
                   $width={10}
                   onClick={() => {
+                    console.log(paper);
                     openPresent(paper, paper.id);
                   }}
                 >
@@ -775,7 +765,13 @@ const MQP = {
     height: 3rem;
     border-radius: 0.6rem;
     background-color: ${({ $tag, theme }) =>
-      $tag === "모의고사" ? theme.colors.warning : $tag === "시중교재" ? theme.colors.mainColor : theme.colors.gray40};
+      $tag === "오답"
+        ? theme.colors.warning
+        : $tag === "모의고사"
+        ? theme.colors.purple
+        : $tag === "시중교재"
+        ? theme.colors.mainColor
+        : theme.colors.gray40};
     color: white;
     font-size: 1.5rem;
     font-weight: 700;

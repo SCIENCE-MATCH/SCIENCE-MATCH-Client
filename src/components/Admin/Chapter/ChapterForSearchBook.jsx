@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import styled, { css } from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCaretDown, faCaretRight, faCheck, faExclamationCircle } from "@fortawesome/free-solid-svg-icons";
-import useGetBookChaper from "../../../libs/hooks/Teacher/Management/useGetBookChapter";
+import useGetBookChaper from "../../../libs/apis/Teacher/Question/TextBook/useGetBookChapter";
 
 const ChapterForSearchBook = ({
   selectedBook,

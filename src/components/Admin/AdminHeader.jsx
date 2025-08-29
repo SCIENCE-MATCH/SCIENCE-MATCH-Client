@@ -1,6 +1,5 @@
-import React from "react";
 import styled from "styled-components";
-import useLogOut from "../../libs/hooks/Teacher/MyPage/useLogOut";
+import useLogOut from "../../libs/apis/Teacher/MyPage/useLogOut";
 
 const AdminHeader = ({ activeTab, setActiveTab, activeSubTab, setActiveSubTab }) => {
   const { logOut } = useLogOut();

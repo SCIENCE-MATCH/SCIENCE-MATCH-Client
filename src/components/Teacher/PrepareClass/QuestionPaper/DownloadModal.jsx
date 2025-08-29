@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { jsPDF } from "jspdf";
 import { PDFDocument } from "pdf-lib";
 import { saveAs } from "file-saver";
-import useGetQuestionPaperDownload from "../../../../libs/hooks/Teacher/Prepare/useGetQuestionPaperDownload";
+import useGetQuestionPaperDownload from "../../../../libs/apis/Teacher/QuestionPaper/useGetQuestionPaperDownload";
 import nanum_font from "../../../../style/fonts/nanum/Nanum_Base64";
 import theme from "../../../../style/theme";
 

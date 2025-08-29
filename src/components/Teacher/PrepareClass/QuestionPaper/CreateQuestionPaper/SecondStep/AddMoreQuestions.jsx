@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import styled from "styled-components";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
-import usePostGetQuestions from "../../../../../../libs/apis/Teacher/Prepare/postGetQuestions";
+import usePostGetQuestions from "../../../../../../libs/apis/Teacher/Question/postGetQuestions";
 
 const AddMoreQuestions = ({
   selectedQuestions,

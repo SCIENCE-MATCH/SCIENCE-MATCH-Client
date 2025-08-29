@@ -3,8 +3,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleExclamation } from "@fortawesome/free-solid-svg-icons";
 import SearchBookModal from "./SearchBookModal";
 import { useEffect, useState } from "react";
-import useGetBookQuestion from "../../../../../libs/hooks/Teacher/Management/useGetBookQuestion";
-import useDeleteQuestion from "../../../../../libs/apis/Admin/deleteQuestion";
+import useGetBookQuestion from "../../../../../libs/apis/Teacher/Question/TextBook/useGetBookQuestion";
+import useDeleteQuestion from "../../../../../libs/apis/Admin/Question/Normal/deleteQuestion";
 import WarningModal from "../../../Concept/WarningModal";
 
 const SearchTextBook = ({
