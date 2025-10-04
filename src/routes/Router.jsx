@@ -5,7 +5,6 @@ import Admin from "../pages/Admin";
 import Teacher from "../pages/Teacher";
 import LogIn from "./LogIn";
 import Student from "../pages/Student";
-import TestPage from "../pages/TestPage";
 
 const Router = () => {
   return (
@@ -16,7 +15,6 @@ const Router = () => {
         <Route path={`${process.env.PUBLIC_URL}/teacher`} element={<Teacher />} />
         <Route path={`${process.env.PUBLIC_URL}/student`} element={<Student />} />
         <Route path={`${process.env.PUBLIC_URL}/`} element={<LogIn />} />
-        <Route path={`${process.env.PUBLIC_URL}/test`} element={<TestPage />} />
       </Routes>
     </BrowserRouter>
   );
