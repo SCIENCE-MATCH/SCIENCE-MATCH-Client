@@ -7,7 +7,7 @@ import MyPage from "../components/Teacher/More/MyPage";
 import PrepareOneOnOneQuiz from "../components/Teacher/PrepareClass/OneOnOneQuiz/OneOnOneQuiz.jsx";
 import LearningDetail from "../components/Teacher/Class/LearningDetail.jsx";
 import OneOnOneQuiz from "../components/Teacher/Class/1-1Quiz/OneOnOneQuiz.jsx";
-import ReportPage from "../components/Teacher/Class/ReportPage.jsx";
+import ReportPage from "../components/Teacher/Class/Reports/ReportPage.jsx";
 import ManageTeam from "../components/Teacher/Management/ManageTeam.jsx";
 import StudentsAndTeams from "../components/Teacher/Class/StudentsAndTeams.jsx";
 import ClassQuestionPaper from "../components/Teacher/Class/QuesPaper/QuestionPaper.jsx";
@@ -66,7 +66,7 @@ const Teacher = () => {
             return (
               <Te.RenderSection>
                 <StudentsAndTeams setStudentInfo={setStudentInfo} setCurrentStudentId={setCurrentStudentId} />
-                <ReportPage studentId={currentStudentId} />
+                <ReportPage studentInfo={studentInfo} />
               </Te.RenderSection>
             );
           default:

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import styled, { css } from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCaretDown, faCaretRight, faCheck } from "@fortawesome/free-solid-svg-icons";
-import useGetChapters from "../../../libs/apis/Admin/postChapterGet";
+import useGetChapters from "../../../libs/apis/Admin/Chapter/postChapterGet";
 
 const ChapterForConcept = ({
   currentChapter,
@@ -69,6 +69,7 @@ const ChapterForConcept = ({
 
     setCurrentChapter({ id: null, description: null, school: school, semester: sem, subject: sub });
     getChapters(schoolToSend[school], sem, sub);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [school, grade, semester]);
 
   /**simplifyChapter*/
@@ -281,7 +282,7 @@ const CHAPTERSCOPE = {
     margin-bottom: 1rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;

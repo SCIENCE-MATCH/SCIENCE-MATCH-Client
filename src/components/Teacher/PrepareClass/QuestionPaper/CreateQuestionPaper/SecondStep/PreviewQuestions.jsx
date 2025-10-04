@@ -53,7 +53,7 @@ const PreviewQuestions = ({
       default:
         break;
     }
-    setSelectedQuestions(sortedQuestions);
+    setSelectedQuestions(sortedQuestions); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sortOption]);
   const diffSum = difficultyList
     .map((opt, index) => (numberOfQuestions[opt] > 0 ? opt + numberOfQuestions[opt] + " · " : ""))
@@ -116,8 +116,9 @@ const PreviewQuestions = ({
               <PQ.QuestionStatus>
                 <PQ.QuestionTag>{diff_Eng_to_Kor[ques.level]}</PQ.QuestionTag>
                 <PQ.QuestionTag>{categorys[ques.category]}</PQ.QuestionTag>
+                {ques?.score > 0 && <PQ.QuestionTag>{ques.score}점</PQ.QuestionTag>}
               </PQ.QuestionStatus>
-              <PQ.QuestionImg src={ques.imageURL} id={ques.questionId} />
+              <PQ.QuestionImg src={ques.imageURL || ques.questionImg || ""} id={ques.questionId} />
               <PQ.QuestionOptionalBox>
                 <PQ.DeleteQuestionBtn
                   onClick={() => {
@@ -236,7 +237,7 @@ const PQ = {
     border-radius: 0.25rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem; /* 세로 스크롤바의 너비 */

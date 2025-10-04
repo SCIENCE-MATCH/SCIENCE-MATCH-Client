@@ -3,12 +3,12 @@ import styled from "styled-components";
 import HorizontalBarChart from "./HorizontalBarChart";
 // import MonthlyPieChart from "./MonthlyPieChart";
 
-const MonthlyReport = () => {
+const MonthlyReport = ({ data }) => {
   return (
     <St.Wrapper>
       <St.CorrectRateWrapper>
         <St.Title>이번달 문제 난이도별 정답률</St.Title>
-        <HorizontalBarChart />
+        <HorizontalBarChart data={data} />
       </St.CorrectRateWrapper>
 
       <St.MonthlyReportWrapper>
@@ -54,7 +54,7 @@ const St = {
 
   Title: styled.p`
     font-weight: 600;
-    font-size: 3.2rem;
+    font-size: 2.5rem;
     line-height: 3.873rem;
   `,
 

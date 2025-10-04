@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import styled, { css } from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCaretDown, faCaretRight, faCheck, faPlus } from "@fortawesome/free-solid-svg-icons";
-import usePostLookupMock from "../../../libs/apis/Admin/Question/getMockList";
-import usePostAddMock from "../../../libs/apis/Admin/Question/postAddMock";
+import { faCaretDown } from "@fortawesome/free-solid-svg-icons";
+import usePostLookupMock from "../../../libs/apis/Admin/Question/Mock/getMockList";
+import usePostAddMock from "../../../libs/apis/Admin/Question/Mock/postAddMock";
 import { faSquare as regularFaSquare } from "@fortawesome/free-regular-svg-icons";
 import { faSquare as solidFaSquare } from "@fortawesome/free-solid-svg-icons";
 
@@ -11,7 +11,7 @@ const MockList = ({ currentMock, setCurrentMock, setQuestionCategory }) => {
   const { searchedMockList, postLookupMock } = usePostLookupMock();
   const { postAddMock } = usePostAddMock();
 
-  const [selectedMock, setSelectedMock] = useState(null); //현재 보고 있는 모의고사 저장 변수
+  //const [selectedMock, setSelectedMock] = useState(null); //현재 보고 있는 모의고사 저장 변수
 
   const initialPublishers = [
     { name: "평가원", selected: false },
@@ -67,11 +67,11 @@ const MockList = ({ currentMock, setCurrentMock, setQuestionCategory }) => {
     );
   };
 
-  const numToEng = ["FIRST1", "SECOND1"];
   const koToEng = { 고1: "SCIENCE", 물리: "PHYSICS", 화학: "CHEMISTRY", 생명: "BIOLOGY", 지구: "EARTH_SCIENCE" };
   useEffect(() => {
     setCurrentMock({ csatId: null, publisher: null });
     postLookupMock(koToEng[grade], year, month);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [grade, year, month]);
 
   /**simplifyChapter*/
@@ -95,15 +95,13 @@ const MockList = ({ currentMock, setCurrentMock, setQuestionCategory }) => {
       setSimpleChapters([]);
       setPublishers(initialPublishers);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchedMockList, semester]);
 
   const onChapterClick = (thisMock) => {
     if (currentMock.csatId === thisMock.csatId) {
       setCurrentMock({ csatId: null, publisher: null });
     } else {
-      let sem = `${numToEng[semester - 1]}1`;
-      let sub = koToEng[grade];
-
       setCurrentMock({
         csatId: thisMock.csatId,
         publisher: thisMock.publisher,
@@ -382,7 +380,7 @@ const CHAPTERSCOPE = {
     margin-bottom: 1rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;

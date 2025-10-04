@@ -20,6 +20,7 @@ const SearchQuiz = ({ chapToSearch, school, grade, semester }) => {
 
   useEffect(() => {
     getQuizs(school);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [school]);
 
   const deleteQuizFunc = async () => {
@@ -67,6 +68,7 @@ const SearchQuiz = ({ chapToSearch, school, grade, semester }) => {
       );
     });
     setQuizsToRender(filteredArr);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [originalQuizs, school, chapToSearch]);
 
   const attributes = ["질문 내용", "제작자", "상세보기", "더보기"];
@@ -272,7 +274,7 @@ const SQ = {
     padding-right: 0rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;
@@ -321,7 +323,7 @@ const SQ = {
     padding-right: 0rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;
@@ -390,7 +392,7 @@ const LI = {
     height: ${({ $shorten }) => (!$shorten ? `68.5rem` : `60.5rem`)};
     overflow-y: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;
@@ -414,7 +416,7 @@ const LI = {
     display: flex;
     flex-direction: row;
     align-items: center;
-    border-block: 0.005rem solid ${({ theme }) => theme.colors.gray10};
+    border-bottom: 0.005rem solid ${({ theme }) => theme.colors.gray10};
   `,
   CellBox: styled.div`
     width: ${({ $width }) => `${$width}rem`};

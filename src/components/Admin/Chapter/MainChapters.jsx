@@ -13,11 +13,11 @@ import {
   faTrash,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
-import useGetChapters from "../../../libs/apis/Admin/postChapterGet";
-import usePostAddChapter from "../../../libs/apis/Admin/postChapterAdd";
-import usePatchUpdateChapter from "../../../libs/apis/Admin/patchChapterUpdate";
-import useDeleteChapter from "../../../libs/apis/Admin/postChapterDelete";
-import usePostUpdateOrder from "../../../libs/apis/Admin/postChapterParentUpdate";
+import useGetChapters from "../../../libs/apis/Admin/Chapter/postChapterGet";
+import usePostAddChapter from "../../../libs/apis/Admin/Chapter/postChapterAdd";
+import usePatchUpdateChapter from "../../../libs/apis/Admin/Chapter/patchChapterUpdate";
+import useDeleteChapter from "../../../libs/apis/Admin/Chapter/postChapterDelete";
+import usePostUpdateOrder from "../../../libs/apis/Admin/Chapter/postChapterParentUpdate";
 import { motion } from "framer-motion";
 import WarningModal from "../Concept/WarningModal";
 const MainChapter = ({ movingChapter, setMovingChapter }) => {
@@ -86,6 +86,7 @@ const MainChapter = ({ movingChapter, setMovingChapter }) => {
     }
     setMovingChapter({ id: null, description: null, parentId: null, moved: false });
     setEditMode({});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [school, grade, semester]);
   useEffect(() => {
     if (movingChapter.moved) {
@@ -106,6 +107,7 @@ const MainChapter = ({ movingChapter, setMovingChapter }) => {
       setMovingChapter({ id: null, description: null, parentId: null, moved: false });
       setEditMode({});
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [movingChapter]);
 
   /**simplifyChapter*/
@@ -225,6 +227,7 @@ const MainChapter = ({ movingChapter, setMovingChapter }) => {
 
     const updatedSimpleChapter = updateChapterIds(simpleChapter, newId);
     setSimpleChapters(updatedSimpleChapter);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [newId]);
 
   const [deleteTargetId, setDeleteTargetId] = useState(null);
@@ -702,7 +705,7 @@ const CHAPTERSCOPE = {
     margin-bottom: 1rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     /* 스크롤바 전체 너비 설정 */
     &::-webkit-scrollbar {
@@ -861,98 +864,5 @@ const CHAPTERSCOPE = {
     &:hover {
       color: ${({ theme }) => theme.colors.warning};
     }
-  `,
-};
-
-const CONFIRMMODAL = {
-  ModalOverlay: styled.div`
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.5); /* 50% 불투명도 설정 */
-    display: flex;
-    justify-content: center;
-    z-index: 10;
-    align-items: center;
-  `,
-  Modal: styled.div`
-    background: white;
-    border-radius: 5px;
-    box-shadow: 0 0 1rem rgba(0, 0, 0, 0.3);
-    position: relative;
-    width: 70rem;
-    min-height: 20rem;
-    display: flex;
-    flex-direction: column;
-  `,
-
-  /* 모달 내용 스타일 */
-  TitleLine: styled.div`
-    height: 7rem;
-    width: 100%;
-    padding-inline: 3rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 1rem;
-  `,
-  Title: styled.div`
-    font-size: 3rem;
-    font-weight: 700;
-    margin-top: 2rem;
-    color: ${({ theme }) => theme.colors.warning};
-  `,
-  ContentLine: styled.div`
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: row;
-    padding-inline: 3rem;
-    font-size: 2rem;
-    font-weight: 600;
-    line-height: 3rem;
-  `,
-  WarningLine: styled.div`
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: row;
-    padding-inline: 3rem;
-    font-size: 2rem;
-    font-weight: 600;
-    line-height: 3rem;
-    color: ${({ theme }) => theme.colors.warning};
-  `,
-
-  BtnLine: styled.div`
-    display: flex;
-    align-items: center;
-    justify-items: center;
-    width: 100%;
-    padding-inline: 3rem;
-    padding-block: 1.5rem;
-  `,
-
-  CloseBtn: styled.button`
-    width: 10rem;
-    height: 4rem;
-    border-radius: 0.6rem;
-    font-size: 1.75rem;
-    font-weight: 700;
-    border: 0.1rem solid ${({ theme }) => theme.colors.unselected};
-    margin-left: auto;
-  `,
-  WrognBtn: styled.button`
-    width: 12rem;
-    height: 4rem;
-    border-radius: 0.6rem;
-    font-size: 1.75rem;
-    font-weight: 700;
-    background-color: ${({ theme }) => theme.colors.warning};
-    color: white;
-    margin-left: 6rem;
-    margin-right: auto;
   `,
 };

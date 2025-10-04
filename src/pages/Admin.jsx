@@ -40,7 +40,6 @@ const Admin = () => {
     grade: null,
     year: null,
     month: null,
-    publisher: null,
   });
   const [questionCategory, setQuestionCategory] = useState(0);
 
@@ -52,8 +51,8 @@ const Admin = () => {
   useEffect(() => {
     setCurrentChapter({ id: null, description: null, school: school });
     //setSelectedBook({ bookId: null, title: null });
-    setCurrentPage(null);
-  }, [activeMainTab, activeSubTab, questionCategory]);
+    setCurrentPage(null); // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeMainTab, questionCategory]);
   const handleReturnCom = () => {
     switch (activeSubTab) {
       case "선생님":
@@ -247,6 +246,7 @@ const Admin = () => {
       case 2:
         alert("모의고사 검색은 [추가]탭에서 가능합니다.");
         setActiveSubTab("추가");
+        break;
       default:
         return <RQ.ErrorDiv>에러 발생</RQ.ErrorDiv>;
     }

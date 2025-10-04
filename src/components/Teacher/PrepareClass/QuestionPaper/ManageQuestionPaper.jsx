@@ -21,13 +21,13 @@ import { ko } from "date-fns/locale/ko";
 import PresentPaper from "./PresentPaper";
 import PDFViewer from "./PreviewPdf";
 import WarningModal from "../../../Admin/Concept/WarningModal";
-import useDeletePaper from "../../../../libs/apis/Teacher/Prepare/deletePaper";
-import usePostGetPapers from "../../../../libs/apis/Teacher/Prepare/postGetPapers";
+import useDeletePaper from "../../../../libs/apis/Teacher/QuestionPaper/deletePaper";
+import usePostGetPapers from "../../../../libs/apis/Teacher/QuestionPaper/postGetPapers";
 import DownloadModal from "./DownloadModal";
 
 const ManageQuestionPaper = () => {
   const { deletePaper } = useDeletePaper();
-  const { paperData, getPapers } = usePostGetPapers();
+  const { isLoading, paperData, getPapers } = usePostGetPapers();
 
   const modifyDateToStartOfDay = (date) => {
     const newDate = new Date(date);
@@ -51,7 +51,7 @@ const ManageQuestionPaper = () => {
   const [receivedPapers, setReceivedPapers] = useState([]);
   const [lookMoreIndex, setLookMoreIndex] = useState(-1);
   const onLookMore = (index) => {
-    if (lookMoreIndex == index) setLookMoreIndex(-1);
+    if (lookMoreIndex === index) setLookMoreIndex(-1);
     else setLookMoreIndex(index);
   };
   const [searchName, setSearchName] = useState("");
@@ -111,8 +111,8 @@ const ManageQuestionPaper = () => {
   const changeSchool = (e) => {
     setSchool(e.target.value);
   };
-
-  const [questionTagSet, setQuestionTagSet] = useState(["단원유형별", "시중교재", "모의고사"]);
+  const fullTags = ["단원유형별", "시중교재", "모의고사", "오답"];
+  const [questionTagSet, setQuestionTagSet] = useState([...fullTags]);
   const selectTag = (e) => {
     const gotValue = e.target.value;
     let tempSet = [...questionTagSet];
@@ -202,7 +202,7 @@ const ManageQuestionPaper = () => {
 
   const deselectAll = () => {
     let tempPapers = [...receivedPapers];
-    tempPapers.map((paper) => {
+    tempPapers.forEach((paper) => {
       paper.selected = false;
     });
     setReceivedPapers(tempPapers);
@@ -210,7 +210,7 @@ const ManageQuestionPaper = () => {
   };
   const deleteAll = async () => {
     try {
-      const deletePromises = selectedPaperIds.map((qId) => deletePaper(qId));
+      const deletePromises = selectedPaperIds.map((qId) => deletePaper(qId.id));
 
       await Promise.all(deletePromises);
 
@@ -275,7 +275,7 @@ const ManageQuestionPaper = () => {
         paperDate < dateTo
       );
     });
-    setPapersToRender(filteredArr);
+    setPapersToRender(filteredArr); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [receivedPapers, school, searchName, questionTagSet, dateFrom, dateTo]);
 
   const [isWarningBatch, setIsWarningBatch] = useState(false);
@@ -292,7 +292,7 @@ const ManageQuestionPaper = () => {
   };
 
   useEffect(() => {
-    getPapers(questionTagSet, school, dateFrom, dateTo);
+    getPapers(dateFrom, dateTo); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [createModalOpen]);
 
   const attributes = ["선택", "학년", "유형", "학습지명", "생성일", "출제자", "미리보기", "출제", "더보기"];
@@ -303,7 +303,7 @@ const ManageQuestionPaper = () => {
         <WarningModal
           deleteFunc={async () => {
             await deletePaper(paperToDelete);
-            getPapers(questionTagSet, school, dateFrom, dateTo);
+            getPapers(dateFrom, dateTo);
             setLookMoreIndex(-1);
           }}
           closeModal={closeWarning}
@@ -314,7 +314,7 @@ const ManageQuestionPaper = () => {
         <WarningModal
           deleteFunc={async () => {
             await deleteAll();
-            getPapers(questionTagSet, school, dateFrom, dateTo);
+            getPapers(dateFrom, dateTo);
             setLookMoreIndex(-1);
           }}
           closeModal={closeWarningBatch}
@@ -416,27 +416,16 @@ const ManageQuestionPaper = () => {
             <FILTER.FilterLine>
               <FILTER.Label>학습지 유형</FILTER.Label>
               <FILTER.ButtonContainer>
-                <FILTER.CategoryBtn
-                  value={"단원유형별"}
-                  onClick={selectTag}
-                  $isSelected={questionTagSet.includes("단원유형별")}
-                >
-                  단원유형별
-                </FILTER.CategoryBtn>
-                <FILTER.CategoryBtn
-                  value={"시중교재"}
-                  onClick={selectTag}
-                  $isSelected={questionTagSet.includes("시중교재")}
-                >
-                  시중교재
-                </FILTER.CategoryBtn>
-                <FILTER.CategoryBtn
-                  value={"모의고사"}
-                  onClick={selectTag}
-                  $isSelected={questionTagSet.includes("모의고사")}
-                >
-                  모의고사
-                </FILTER.CategoryBtn>
+                {fullTags.map((tag) => (
+                  <FILTER.CategoryBtn
+                    key={`tag_${tag}`}
+                    value={tag}
+                    onClick={selectTag}
+                    $isSelected={questionTagSet.includes(tag)}
+                  >
+                    {tag}
+                  </FILTER.CategoryBtn>
+                ))}
               </FILTER.ButtonContainer>
             </FILTER.FilterLine>
             <FILTER.SetContainer>
@@ -450,7 +439,7 @@ const ManageQuestionPaper = () => {
               <FILTER.ResetBtn
                 onClick={() => {
                   setFiveYears();
-                  setQuestionTagSet(["단원유형별", "시중교재", "모의고사"]);
+                  setQuestionTagSet([...fullTags]);
                 }}
               >
                 <FontAwesomeIcon icon={faArrowRotateLeft} />
@@ -467,87 +456,102 @@ const ManageQuestionPaper = () => {
           ))}
         </MQP.ListHeader>
         <MQP.ListContainer $shorten={selectedPaperIds.length > 0}>
-          {papersToRender.map((paper, index) => (
-            <MQP.QuestionPaperLine key={`paper_${index}`}>
-              <MQP.CellBox
-                $width={widths[0]}
-                style={{ height: `6rem`, cursor: `pointer` }}
-                onClick={() => {
-                  selectPaper(paper);
-                }}
-              >
-                <MQP.CheckBox $isChecked={paper.selected}>
-                  {1 === 1 ? <FontAwesomeIcon icon={faCheck} /> : ""}
-                </MQP.CheckBox>
-              </MQP.CellBox>
-              <MQP.CellBox $width={widths[1]}>
-                {getKoreanGrade(paper.school, paper.subject, paper.semester)}
-              </MQP.CellBox>
-              <MQP.CellBox $width={widths[2]}>
-                <MQP.TagBox $tag={paper.questionTag}>{paper.questionTag.slice(0, 4)}</MQP.TagBox>
-              </MQP.CellBox>
-              <MQP.CellBox $width={widths[3]} $isTitle={true}>
-                <MQP.PaperTitleLine>
-                  {cutLongText(paper.title, 30)}
-                  {paper.category === "MULTIPLE" && <MQP.AutoEvaluateBox>자동채점</MQP.AutoEvaluateBox>}
-                </MQP.PaperTitleLine>
-                <MQP.DescriptionText>{`${paper.questionNum}문제 | ${levelToKorean[paper.level]} | ${
-                  paper.boundary
-                }`}</MQP.DescriptionText>
-              </MQP.CellBox>
-              <MQP.CellBox $width={widths[4]}>{formatDate(paper.createdAt)}</MQP.CellBox>
-              <MQP.CellBox $width={widths[5]}>{paper.makerName}</MQP.CellBox>
-              <MQP.CellBox $width={widths[6]}>
-                <MQP.InnerBtn
-                  $width={4}
-                  onClick={() => {
-                    openPreview(paper);
-                  }}
-                >
-                  <FontAwesomeIcon icon={faFilePdf} />
-                </MQP.InnerBtn>
-              </MQP.CellBox>
-              <MQP.CellBox $width={widths[7]}>
-                <MQP.InnerBtn
-                  $width={10}
-                  onClick={() => {
-                    openPresent(paper, paper.id);
-                  }}
-                >
-                  출제하기
-                </MQP.InnerBtn>
-              </MQP.CellBox>
-              <MQP.CellBox $width={widths[8]}>
-                <MQP.MoreInfoBtn
-                  onClick={() => {
-                    onLookMore(index);
-                  }}
-                >
-                  <FontAwesomeIcon icon={faEllipsisVertical} />
-                </MQP.MoreInfoBtn>
-                {index == lookMoreIndex && (
-                  <MQP.MoreInfo>
-                    <MQP.MoreBtn
-                      onClick={() => {
-                        setPaperToDelete(paper.id);
-                        setIsWarning(true);
-                      }}
-                    >
-                      삭제
-                    </MQP.MoreBtn>
-                    <MQP.MoreBtn
-                      onClick={() => {
-                        setPaperToDownload(paper);
-                        setIsDownloading(true);
-                      }}
-                    >
-                      다운로드
-                    </MQP.MoreBtn>
-                  </MQP.MoreInfo>
-                )}
+          {isLoading ? (
+            <MQP.QuestionPaperLine>
+              <MQP.CellBox $width={135}>
+                <MQP.PaperTitleLine>조회 중 입니다...</MQP.PaperTitleLine>
               </MQP.CellBox>
             </MQP.QuestionPaperLine>
-          ))}
+          ) : papersToRender.length > 0 ? (
+            papersToRender.map((paper, index) => (
+              <MQP.QuestionPaperLine key={`paper_${index}`}>
+                <MQP.CellBox
+                  $width={widths[0]}
+                  style={{ height: `6rem`, cursor: `pointer` }}
+                  onClick={() => {
+                    selectPaper(paper);
+                  }}
+                >
+                  <MQP.CheckBox $isChecked={paper.selected}>
+                    <FontAwesomeIcon icon={faCheck} />
+                  </MQP.CheckBox>
+                </MQP.CellBox>
+                <MQP.CellBox $width={widths[1]}>
+                  {getKoreanGrade(paper.school, paper.subject, paper.semester)}
+                </MQP.CellBox>
+                <MQP.CellBox $width={widths[2]}>
+                  <MQP.TagBox $tag={paper.questionTag}>{paper.questionTag.slice(0, 4)}</MQP.TagBox>
+                </MQP.CellBox>
+                <MQP.CellBox $width={widths[3]} $isTitle={true}>
+                  <MQP.PaperTitleLine>
+                    {cutLongText(paper.title, 30)}
+                    {paper.category === "MULTIPLE" && <MQP.AutoEvaluateBox>자동채점</MQP.AutoEvaluateBox>}
+                  </MQP.PaperTitleLine>
+                  <MQP.DescriptionText>{`${paper.questionNum}문제 | ${levelToKorean[paper.level]} | ${
+                    paper.boundary
+                  }`}</MQP.DescriptionText>
+                </MQP.CellBox>
+                <MQP.CellBox $width={widths[4]}>{formatDate(paper.createdAt)}</MQP.CellBox>
+                <MQP.CellBox $width={widths[5]}>{paper.makerName}</MQP.CellBox>
+                <MQP.CellBox $width={widths[6]}>
+                  <MQP.InnerBtn
+                    $width={4}
+                    onClick={() => {
+                      openPreview(paper);
+                    }}
+                  >
+                    <FontAwesomeIcon icon={faFilePdf} />
+                  </MQP.InnerBtn>
+                </MQP.CellBox>
+                <MQP.CellBox $width={widths[7]}>
+                  <MQP.InnerBtn
+                    $width={10}
+                    onClick={() => {
+                      console.log(paper);
+                      openPresent(paper, paper.id);
+                    }}
+                  >
+                    출제하기
+                  </MQP.InnerBtn>
+                </MQP.CellBox>
+                <MQP.CellBox $width={widths[8]}>
+                  <MQP.MoreInfoBtn
+                    onClick={() => {
+                      onLookMore(index);
+                    }}
+                  >
+                    <FontAwesomeIcon icon={faEllipsisVertical} />
+                  </MQP.MoreInfoBtn>
+                  {index === lookMoreIndex && (
+                    <MQP.MoreInfo>
+                      <MQP.MoreBtn
+                        onClick={() => {
+                          setPaperToDelete(paper.id);
+                          setIsWarning(true);
+                        }}
+                      >
+                        삭제
+                      </MQP.MoreBtn>
+                      <MQP.MoreBtn
+                        onClick={() => {
+                          setPaperToDownload(paper);
+                          setIsDownloading(true);
+                        }}
+                      >
+                        다운로드
+                      </MQP.MoreBtn>
+                    </MQP.MoreInfo>
+                  )}
+                </MQP.CellBox>
+              </MQP.QuestionPaperLine>
+            ))
+          ) : (
+            <MQP.QuestionPaperLine>
+              <MQP.CellBox $width={135}>
+                <MQP.PaperTitleLine>조회된 문제지가 없습니다.</MQP.PaperTitleLine>
+              </MQP.CellBox>
+            </MQP.QuestionPaperLine>
+          )}
         </MQP.ListContainer>
 
         {selectedPaperIds.length > 0 ? (
@@ -689,7 +693,7 @@ const MQP = {
     height: ${({ $shorten }) => (!$shorten ? `68.5rem` : `60.5rem`)};
     overflow-y: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;
@@ -713,7 +717,7 @@ const MQP = {
     display: flex;
     flex-direction: row;
     align-items: center;
-    border-block: 0.005rem solid ${({ theme }) => theme.colors.gray10};
+    border-bottom: 0.005rem solid ${({ theme }) => theme.colors.gray10};
   `,
   CellBox: styled.div`
     width: ${({ $width }) => `${$width}rem`};
@@ -775,7 +779,13 @@ const MQP = {
     height: 3rem;
     border-radius: 0.6rem;
     background-color: ${({ $tag, theme }) =>
-      $tag === "모의고사" ? theme.colors.warning : $tag === "시중교재" ? theme.colors.mainColor : theme.colors.gray40};
+      $tag === "오답"
+        ? theme.colors.warning
+        : $tag === "모의고사"
+        ? theme.colors.purple
+        : $tag === "시중교재"
+        ? theme.colors.mainColor
+        : theme.colors.gray40};
     color: white;
     font-size: 1.5rem;
     font-weight: 700;

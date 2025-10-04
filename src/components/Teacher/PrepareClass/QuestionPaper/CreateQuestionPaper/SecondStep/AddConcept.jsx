@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import theme from "../../../../../../style/theme";
-import usePostGetConcepts from "../../../../../../libs/apis/Teacher/Prepare/postGetConcepts";
+import usePostGetConcepts from "../../../../../../libs/apis/Teacher/Concept/postGetConcepts";
 
 const AddConcept = ({
   selectedChapters,
@@ -74,7 +74,7 @@ const AddConcept = ({
 
       setGroupedConcepts([]);
       setConcepts(result2);
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
     if (conceptData.length > 0) {
@@ -106,7 +106,7 @@ const AddConcept = ({
       setGroupedConcepts(updatedGroupedConcepts);
       setConcepts(updatedConcepts);
       setSelectedConceptIds(selectedConceptIds_temp);
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [conceptData]);
 
   useEffect(() => {
@@ -126,7 +126,7 @@ const AddConcept = ({
 
       setConcepts(updatedConcepts);
       setGroupedConcepts(updatedGroupedConcepts);
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedConceptIds]);
 
   const onChapterSelect = (id) => {
@@ -182,6 +182,7 @@ const AddConcept = ({
   useEffect(() => {
     if (conceptData.length > 0)
       setSelectedConcepts(conceptData.filter((concept) => selectedConceptIds.includes(concept.chapterId)));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedConceptIds]);
   return (
     <AC.Wrapper>
@@ -393,7 +394,7 @@ const AC = {
     width: 60rem;
     height: 59.5rem;
     overflow-x: hidden;
-    overflow-y: scroll;
+    overflow-y: auto;
     &::-webkit-scrollbar {
       width: 0rem; /* 세로 스크롤바의 너비 */
     }

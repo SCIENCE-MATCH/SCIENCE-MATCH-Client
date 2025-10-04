@@ -121,7 +121,7 @@ const QuesPaperSummary = ({ selectedQuestions, setSelectedQuestions, setSortOpti
       updatedItems.splice(hoverIndex, 0, draggedItem);
       setSelectedQuestions(updatedItems);
       setSortOption("custom");
-    },
+    }, // eslint-disable-next-line react-hooks/exhaustive-deps
     [selectedQuestions]
   );
 
@@ -156,7 +156,7 @@ const SQ = {
     height: 41rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem; /* 세로 스크롤바의 너비 */

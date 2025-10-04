@@ -1,7 +1,4 @@
 import { useEffect, useState } from "react";
-//import { useNavigate } from "react-router-dom";
-import { getCookie } from "../../../../libs/cookie";
-import Axios from "axios";
 import styled from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -17,10 +14,27 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { ko } from "date-fns/locale/ko";
 import ScoreQuiz from "./ScoreQuiz";
-import useDeleteAssignQuiz from "../../../../libs/apis/Teacher/Class/deleteAssignQuiz";
+import useDeleteAssignQuiz from "../../../../libs/apis/Teacher/Quiz/deleteAssignQuiz";
+import useGetQuizOfOne from "../../../../libs/apis/Teacher/Quiz/useGetQuizsOfAStudent";
+import useGetCompleteQuiz from "../../../../libs/apis/Teacher/Quiz/getCompleteQuiz";
 
 const OneOnOneQuiz = ({ studentId }) => {
+  const { originalQuizs, loadingQuizs, getQuizsOfOne } = useGetQuizOfOne();
+  const { completeQuizs, loadingCompleteQuizs, getCompleteQuiz } = useGetCompleteQuiz();
   const { deleteAssignQuiz } = useDeleteAssignQuiz();
+
+  useEffect(() => {
+    if (studentId) getQuizsOfOne(studentId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [studentId]);
+
+  useEffect(() => {
+    setLookMoreIndex(-1);
+    getCompleteQuiz(originalQuizs);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [originalQuizs]);
+  useEffect(() => setQuizsWithAnswer(completeQuizs), [completeQuizs]);
+
   const modifyDateToStartOfDay = (date) => {
     const newDate = new Date(date);
     newDate.setHours(0, 0, 0, 0); // 시간을 00:00:00:000로 설정
@@ -39,11 +53,10 @@ const OneOnOneQuiz = ({ studentId }) => {
 
   const [isFilterModalOn, setIsFilterModalOn] = useState(false);
 
-  const [receivedQuizs, setReceivedQuizs] = useState([]);
   const [quizsWithAnswer, setQuizsWithAnswer] = useState([]);
   const [lookMoreIndex, setLookMoreIndex] = useState(-1);
   const onLookMore = (index) => {
-    if (lookMoreIndex == index) setLookMoreIndex(-1);
+    if (lookMoreIndex === index) setLookMoreIndex(-1);
     else setLookMoreIndex(index);
   };
   const [searchName, setSearchName] = useState("");
@@ -82,93 +95,8 @@ const OneOnOneQuiz = ({ studentId }) => {
       solution: "",
       rightAnswer: false,
     });
-    if (studentId) getQuizs();
+    if (studentId) getQuizsOfOne(studentId);
   };
-
-  const getQuizs = async () => {
-    try {
-      const accessToken = getCookie("aToken");
-      const url = `https://www.science-match.p-e.kr/teacher/assign-paper-test/${studentId}`;
-
-      const response = await Axios.get(url, {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      });
-
-      const tempQuizs = response.data.data;
-      tempQuizs.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
-
-      setReceivedQuizs(response.data.data);
-    } catch (error) {
-      alert("학생 정보를 불러오지 못했습니다.");
-      console.error("API 요청 실패:", error.response?.data?.code, error.response?.data?.message);
-      if (error.response?.data?.message === "만료된 액세스 토큰입니다.") {
-        alert("다시 로그인 해주세요");
-      }
-    }
-    setLookMoreIndex(-1);
-  };
-  useEffect(() => {
-    if (studentId) getQuizs();
-  }, [studentId]);
-
-  const getAnswerForOne = async () => {
-    const accessToken = getCookie("aToken");
-
-    // "COMPLETE" 상태가 아닌 퀴즈들을 미리 null 값으로 설정
-    const updatedQuizs = receivedQuizs.map((quiz) => {
-      if (quiz.assignStatus !== "COMPLETE") {
-        return {
-          ...quiz,
-          answerId: null,
-          submitAnswer: null,
-          solution: null,
-          rightAnswer: null,
-          selected: false,
-        };
-      }
-      return quiz;
-    });
-
-    // "COMPLETE" 상태인 퀴즈들만 필터링하여 요청 생성
-    const promises = updatedQuizs.map((quiz) => {
-      if (quiz.assignStatus === "COMPLETE") {
-        return Axios.get(`https://www.science-match.p-e.kr/teacher/assign-paper-test/${quiz.id}/complete`, {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        })
-          .then((response) => ({
-            ...quiz,
-            answerId: response.data.data.id,
-            submitAnswer: response.data.data.submitAnswer,
-            solution: response.data.data.solution,
-            rightAnswer: response.data.data.rightAnswer,
-            selected: false,
-          }))
-          .catch((error) => {
-            console.error(`Error fetching data for quiz ${quiz.id}`, error);
-            throw error; // 다른 종류의 에러는 다시 던짐
-          });
-      } else {
-        // "COMPLETE" 상태가 아닌 퀴즈는 이미 null 값이 설정되어 있으므로 그냥 반환
-        return Promise.resolve(quiz);
-      }
-    });
-
-    try {
-      const results = await Promise.all(promises);
-      setQuizsWithAnswer(results);
-    } catch (error) {
-      console.error("Failed to fetch quiz answers:", error);
-      setQuizsWithAnswer(updatedQuizs); // 에러 발생 시 원본 리스트 반환
-    }
-  };
-
-  useEffect(() => {
-    getAnswerForOne();
-  }, [receivedQuizs]);
 
   const deleteQuiz = async (quizId) => {
     await deleteAssignQuiz(quizId);
@@ -177,7 +105,7 @@ const OneOnOneQuiz = ({ studentId }) => {
   const [selectedQuizIds, setSelectedQuizIds] = useState([]);
   const selectQuiz = (id) => {
     let tempQuizs = [...quizsWithAnswer];
-    tempQuizs.map((quiz) => {
+    tempQuizs.forEach((quiz) => {
       if (quiz.id === id) quiz.selected = !quiz.selected;
     });
     setQuizsWithAnswer(tempQuizs);
@@ -196,19 +124,19 @@ const OneOnOneQuiz = ({ studentId }) => {
   };
   const deselectAll = () => {
     let tempQuizs = [...quizsWithAnswer];
-    tempQuizs.map((quiz) => {
+    tempQuizs.forEach((quiz) => {
       quiz.selected = false;
     });
     setQuizsWithAnswer(tempQuizs);
     setSelectedQuizIds([]);
   };
   const deleteAll = async () => {
-    await selectedQuizIds.map((qId) => {
-      deleteQuiz(qId);
+    selectedQuizIds.map(async (qId) => {
+      await deleteQuiz(qId);
     });
     alert(`질문 ${selectedQuizIds.length}개가 삭제 되었습니다.`);
     deselectAll();
-    getQuizs();
+    getQuizsOfOne(studentId);
   };
 
   const cutLongText = (text, cutLength) => {
@@ -394,69 +322,81 @@ const OneOnOneQuiz = ({ studentId }) => {
         ))}
       </OO.ListHeader>
       <OO.ListContainer $shorten={selectedQuizIds.length > 0}>
-        {quizsToRender.map((quiz, index) => (
-          <OO.QuestionPaperLine key={index}>
-            <OO.CellBox
-              $width={widths[0]}
-              style={{ height: `6rem`, cursor: `pointer` }}
-              onClick={() => {
-                selectQuiz(quiz.id);
-              }}
-            >
-              <OO.CheckBox $isChecked={quiz.selected}>{1 === 1 ? <FontAwesomeIcon icon={faCheck} /> : ""}</OO.CheckBox>
-            </OO.CellBox>
-            <OO.CellBox $width={widths[1]} $isTitle={true}>
-              {cutLongText(quiz.question, 35)}
-              <OO.AnswerLine>
-                <OO.AnswerLabel>응답 | </OO.AnswerLabel>
-                <OO.AnswerText>{quiz.submitAnswer}</OO.AnswerText>
-              </OO.AnswerLine>{" "}
-            </OO.CellBox>
-            <OO.CellBox $width={widths[2]}>{formatDate(quiz.createdAt)}</OO.CellBox>
-            <OO.CellBox $width={widths[3]}>
-              {quiz.assignStatus === "COMPLETE" ? (
-                <OO.OXbox $isCorrect={quiz.rightAnswer}>
-                  {quiz.rightAnswer ? <FontAwesomeIcon icon={faO} /> : <FontAwesomeIcon icon={faXmark} />}
-                </OO.OXbox>
-              ) : (
-                `미제출`
-              )}
-            </OO.CellBox>
-            <OO.CellBox $width={widths[4]}>
-              {quiz.assignStatus === "COMPLETE" ? (
-                <OO.InnerBtn
-                  $width={10}
-                  onClick={() => {
-                    openPreview(quiz);
-                  }}
-                >
-                  다시 채점
-                </OO.InnerBtn>
-              ) : null}
-            </OO.CellBox>
-            <OO.CellBox $width={widths[5]}>
-              <OO.MoreInfoBtn
+        {loadingCompleteQuizs | loadingQuizs ? (
+          <OO.QuestionPaperLine style={{ border: "none" }}>
+            <OO.CellBox $width={113.5}>조회중 입니다...</OO.CellBox>
+          </OO.QuestionPaperLine>
+        ) : quizsToRender.length === 0 ? (
+          <OO.QuestionPaperLine style={{ border: "none" }}>
+            <OO.CellBox $width={113.5}>조회된 질문이 없습니다.</OO.CellBox>
+          </OO.QuestionPaperLine>
+        ) : (
+          quizsToRender.map((quiz, index) => (
+            <OO.QuestionPaperLine key={index}>
+              <OO.CellBox
+                $width={widths[0]}
+                style={{ height: `6rem`, cursor: `pointer` }}
                 onClick={() => {
-                  onLookMore(index);
+                  selectQuiz(quiz.id);
                 }}
               >
-                <FontAwesomeIcon icon={faEllipsisVertical} />
-              </OO.MoreInfoBtn>
-              {index == lookMoreIndex && (
-                <OO.MoreInfo>
-                  <OO.MoreBtn
-                    onClick={async () => {
-                      await deleteQuiz(quiz.id);
-                      getQuizs();
+                <OO.CheckBox $isChecked={quiz.selected}>
+                  <FontAwesomeIcon icon={faCheck} />
+                </OO.CheckBox>
+              </OO.CellBox>
+              <OO.CellBox $width={widths[1]} $isTitle={true}>
+                {cutLongText(quiz.question, 35)}
+                <OO.AnswerLine>
+                  <OO.AnswerLabel>응답 | </OO.AnswerLabel>
+                  <OO.AnswerText>{quiz.submitAnswer}</OO.AnswerText>
+                </OO.AnswerLine>{" "}
+              </OO.CellBox>
+              <OO.CellBox $width={widths[2]}>{formatDate(quiz.createdAt)}</OO.CellBox>
+              <OO.CellBox $width={widths[3]}>
+                {quiz.assignStatus === "COMPLETE" ? (
+                  <OO.OXbox $isCorrect={quiz.rightAnswer}>
+                    {quiz.rightAnswer ? <FontAwesomeIcon icon={faO} /> : <FontAwesomeIcon icon={faXmark} />}
+                  </OO.OXbox>
+                ) : (
+                  `미제출`
+                )}
+              </OO.CellBox>
+              <OO.CellBox $width={widths[4]}>
+                {quiz.assignStatus === "COMPLETE" ? (
+                  <OO.InnerBtn
+                    $width={10}
+                    onClick={() => {
+                      openPreview(quiz);
                     }}
                   >
-                    삭제
-                  </OO.MoreBtn>
-                </OO.MoreInfo>
-              )}
-            </OO.CellBox>
-          </OO.QuestionPaperLine>
-        ))}
+                    다시 채점
+                  </OO.InnerBtn>
+                ) : null}
+              </OO.CellBox>
+              <OO.CellBox $width={widths[5]}>
+                <OO.MoreInfoBtn
+                  onClick={() => {
+                    onLookMore(index);
+                  }}
+                >
+                  <FontAwesomeIcon icon={faEllipsisVertical} />
+                </OO.MoreInfoBtn>
+                {index === lookMoreIndex && (
+                  <OO.MoreInfo>
+                    <OO.MoreBtn
+                      onClick={async () => {
+                        await deleteQuiz(quiz.id);
+                        getQuizsOfOne(studentId);
+                      }}
+                    >
+                      삭제
+                    </OO.MoreBtn>
+                  </OO.MoreInfo>
+                )}
+              </OO.CellBox>
+            </OO.QuestionPaperLine>
+          ))
+        )}
       </OO.ListContainer>
       {selectedQuizIds.length > 0 ? (
         <OO.BottomLine>
@@ -578,7 +518,7 @@ const OO = {
     height: ${({ $shorten }) => (!$shorten ? `68.5rem` : `60.5rem`)};
     overflow-y: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;
@@ -602,7 +542,7 @@ const OO = {
     display: flex;
     flex-direction: row;
     align-items: center;
-    border-block: 0.005rem solid ${({ theme }) => theme.colors.gray10};
+    border-bottom: 0.005rem solid ${({ theme }) => theme.colors.gray10};
   `,
   CellBox: styled.div`
     width: ${({ $width }) => `${$width}rem`};

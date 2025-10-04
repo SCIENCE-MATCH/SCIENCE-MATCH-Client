@@ -1,16 +1,15 @@
-import React from "react";
 import styled from "styled-components";
 import MonthlyReport from "./RightSide/MonthlyReport";
 import WeeklyStatus from "./LeftSide/WeeklyStatus";
-import useGetQuestionPaperList from "../../../libs/hooks/Student/useGetQuestionPaperList";
+import useGetStudentSummary from "../../../libs/apis/Student/Summary/useGetStudentSummary";
 
 const LearningStatus = () => {
   localStorage.clear();
-  const { data } = useGetQuestionPaperList();
+  const { data } = useGetStudentSummary();
   return (
     <St.Wrapper>
       <WeeklyStatus data={data} />
-      <MonthlyReport />
+      <MonthlyReport data={data} />
     </St.Wrapper>
   );
 };
@@ -27,5 +26,12 @@ const St = {
     margin: 1.9rem 15.5rem;
 
     background-color: ${({ theme }) => theme.colors.headerBg};
+    @media only screen and (max-width: 900px) {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      margin-top: 4rem;
+      padding: 0 5%;
+    }
   `,
 };

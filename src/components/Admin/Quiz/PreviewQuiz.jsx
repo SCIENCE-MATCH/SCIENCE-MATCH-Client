@@ -112,7 +112,7 @@ const PQ = {
     margin-left: 3rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;

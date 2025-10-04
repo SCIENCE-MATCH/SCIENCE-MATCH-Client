@@ -4,26 +4,23 @@ import styled from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 
+import FirstStep from "./CreateQuestionPaper/FirstStep/FirstStep";
 import SecondStep from "./CreateQuestionPaper/SecondStep/SecondStep";
-import SelectQuestionScope from "./CreateQuestionPaper/FirstStep/SelectQeustionScope";
-import DetailOfNormal from "./CreateQuestionPaper/FirstStep/DetailOfNormal";
-import SelectBook from "./CreateQuestionPaper/FirstStep/SelectBook";
-import DetailOfBook from "./CreateQuestionPaper/FirstStep/DetailOfBook";
-import AddMoreQuestions from "./CreateQuestionPaper/SecondStep/AddMoreQuestions";
-import AddConcept from "./CreateQuestionPaper/SecondStep/AddConcept";
-import SelectQuestions from "./CreateQuestionPaper/SecondStep/SelectQeustions";
 import ThirdStep from "./CreateQuestionPaper/ThirdStep/ThirdStep";
 
-import usePostGetQuestions from "../../../../libs/apis/Teacher/Prepare/postGetQuestions";
-import usePostGetConcepts from "../../../../libs/apis/Teacher/Prepare/postGetConcepts";
-import SelectMock from "./CreateQuestionPaper/FirstStep/SelectMock";
-import DetailOfMock from "./CreateQuestionPaper/FirstStep/DetailOfMock";
-import usePostGetQuesByNum from "../../../../libs/apis/Teacher/Prepare/Mock/postGetQuesByNum";
+import usePostGetQuestions from "../../../../libs/apis/Teacher/Question/postGetQuestions";
+import usePostGetConcepts from "../../../../libs/apis/Teacher/Concept/postGetConcepts";
+import usePostGetQuesByNum from "../../../../libs/apis/Teacher/Question/Mock/postGetQuesByNum";
+import usePostGetQuesByChap from "../../../../libs/apis/Teacher/Question/Mock/postGetQuesByChap";
 
 const CreateQuestionPaper = ({ closeModal }) => {
   const { questionData, getQuestions } = usePostGetQuestions(); //챕터로 문제 조회
   const { conceptData, getConcepts } = usePostGetConcepts(); //개념(이미지) 조회
   const { questionsByNum, getQuesByNum } = usePostGetQuesByNum(); //모의고사 번호로 문제 조회
+  const { mockQuestionsByChap, getQuesByChap } = usePostGetQuesByChap(); //모의고사 단원으로 문제 조회
+  useEffect(() => {
+    setSelectedConcepts(conceptData);
+  }, [conceptData]);
 
   const [createStep, setCreateStep] = useState(1);
   const [simpleChapter, setSimpleChapters] = useState([]);
@@ -44,7 +41,8 @@ const CreateQuestionPaper = ({ closeModal }) => {
   const [grade, setGrade] = useState("3");
   const [semester, setSemester] = useState("1");
 
-  const manageCanGoNext = () => {
+  useEffect(() => {
+    if (mockList.length === 0) setSelectedQuestions([]);
     setPreventNextLevel(true);
     switch (createStep) {
       case 1:
@@ -58,8 +56,11 @@ const CreateQuestionPaper = ({ closeModal }) => {
       case 3:
         if ("") setPreventNextLevel(false);
         break;
+      default:
+        break;
     }
-  };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedChapters, mockList]);
 
   const [activeMenu, setActiveMenu] = useState("normal");
   const [questionMenu, setQuestionMenu] = useState("summary");
@@ -81,15 +82,25 @@ const CreateQuestionPaper = ({ closeModal }) => {
     setSelectedQuestions(sortedQuestions);
   }, [questionData]);
 
-  const handleGetQuestionOfMock = async (mock, score) => {
-    setPaperGrade("고1");
-    await getQuesByNum(mock, score);
+  const handleGetQuestionOfMock = async (byChap, mock, score) => {
+    if (byChap)
+      await getQuesByChap(
+        mock.map((m) => m.csatId),
+        selectedChapters.map((c) => c.id),
+        score
+      );
+    else await getQuesByNum(mock, score);
   };
   useEffect(() => {
     if (questionsByNum.length > 0) {
       setSelectedQuestions(questionsByNum);
     }
   }, [questionsByNum]);
+  useEffect(() => {
+    if (mockQuestionsByChap.length > 0) {
+      setSelectedQuestions(mockQuestionsByChap);
+    }
+  }, [mockQuestionsByChap]);
 
   const [quesNum, setQuesNum] = useState(25);
   const [paperDifficulty, setPaperDifficulty] = useState("중");
@@ -104,6 +115,8 @@ const CreateQuestionPaper = ({ closeModal }) => {
         return "학습지 상세 편집";
       case 3:
         return "학습지 설정";
+      default:
+        return "오류";
     }
   };
 
@@ -115,96 +128,42 @@ const CreateQuestionPaper = ({ closeModal }) => {
         setTitle(`${selectedBook.title}_${includedPages[includedPages.length - 1]}p~${includedPages[0]}p`);
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedQuestions]);
   const [selectedBook, setSelectedBook] = useState(null);
   const [localBookChapters, setLocalBookChapters] = useState([]);
   const [addBlank, setAddBlank] = useState(false);
-  const TypeAndScope = () => {
-    switch (activeMenu) {
-      case "normal":
+
+  const [numberOfQuestions, setNumberOfQues] = useState({ 하: 0, 중하: 0, 중: 0, 중상: 0, 상: 0 });
+
+  const RenderSteps = () => {
+    switch (createStep) {
+      case 1:
         return (
-          <CQP.ScopeContainer>
-            <SelectQuestionScope
-              setSchool={setSchool}
-              setSemester={setSemester}
-              setGrade={setGrade}
-              simpleChapter={simpleChapter}
-              setSimpleChapters={setSimpleChapters}
-              setSelectedChapters={setSelectedChapters}
-            />
-          </CQP.ScopeContainer>
-        );
-      case "textbook":
-        return (
-          <CQP.ScopeContainer>
-            <SelectBook
-              selectedBook={selectedBook}
-              setSelectedBook={setSelectedBook}
-              localBookChapters={localBookChapters}
-              setLocalBookChapters={setLocalBookChapters}
-              selectedQuestions={selectedQuestions}
-              setSelectedQuestions={setSelectedQuestions}
-              setSelectedChapters={setSelectedChapters}
-              setPaperGrade={setPaperGrade}
-            />
-          </CQP.ScopeContainer>
-        );
-      case "mock":
-        return (
-          <CQP.ScopeContainer>
-            <SelectMock
-              mockList={mockList}
-              setMockList={setMockList}
-              mockChapters={mockChapters}
-              setMockChapters={setMockChapters}
-            />
-          </CQP.ScopeContainer>
-        );
-      default:
-        return <CQP.ScopeContainer>기본 컨텐츠...</CQP.ScopeContainer>;
-    }
-  };
-
-  const onOnlyConceptClick = async () => {
-    setSelectedConceptIds([]);
-    const selectedConcepts = [];
-    const groupedConcepts = [];
-
-    const traverseChapters = (chapters) => {
-      const result = [];
-
-      chapters.forEach((chapter) => {
-        if (chapter.children.length > 0) {
-          const selectedChildren = traverseChapters(chapter.children);
-
-          if (selectedChildren.length > 0) {
-            groupedConcepts.push({
-              ...chapter,
-              expansion: false,
-              children: selectedChildren,
-            });
-          }
-        } else if (chapter.selected) {
-          result.push({ ...chapter, expansion: false, selected: false });
-          selectedConcepts.push({ ...chapter, expansion: false, selected: false });
-        }
-      });
-      return result;
-    };
-    traverseChapters(simpleChapter);
-    const selectedConceptIds = selectedConcepts.map((concept) => concept.id);
-
-    await getConcepts(selectedConceptIds);
-  };
-  useEffect(() => {
-    setSelectedConcepts(conceptData);
-  }, [conceptData]);
-
-  const DetailOfScope = () => {
-    switch (activeMenu) {
-      case "normal":
-        return (
-          <DetailOfNormal
+          <FirstStep
+            activeMenu={activeMenu}
+            setActiveMenu={setActiveMenu}
+            setSchool={setSchool}
+            setSemester={setSemester}
+            setGrade={setGrade}
+            simpleChapter={simpleChapter}
+            setSimpleChapters={setSimpleChapters}
+            setSelectedChapters={setSelectedChapters}
+            selectedBook={selectedBook}
+            setSelectedBook={setSelectedBook}
+            localBookChapters={localBookChapters}
+            setLocalBookChapters={setLocalBookChapters}
+            selectedQuestions={selectedQuestions}
+            setSelectedQuestions={setSelectedQuestions}
+            setPaperGrade={setPaperGrade}
+            mockList={mockList}
+            setMockList={setMockList}
+            mockChapters={mockChapters}
+            setMockChapters={setMockChapters}
+            setSelectedConceptIds={setSelectedConceptIds}
+            getConcepts={getConcepts}
+            conceptData={conceptData}
+            setSelectedConcepts={setSelectedConcepts}
             quesNum={quesNum}
             setQuesNum={setQuesNum}
             quesTypes={quesTypes}
@@ -216,102 +175,10 @@ const CreateQuestionPaper = ({ closeModal }) => {
             selectedChapters={selectedChapters}
             setCreateStep={setCreateStep}
             preventNext={preventNext}
-            getQuestions={handleGetQuestionByChapter}
-            setIsOnlyConcept={setIsOnlyConcept}
-            onOnlyConceptClick={onOnlyConceptClick}
-          />
-        );
-      case "textbook":
-        return (
-          <DetailOfBook
-            selectedQuestions={selectedQuestions}
-            selectedChapters={selectedChapters}
-            setCreateStep={setCreateStep}
-            preventNext={preventNext}
-            setSimpleChapters={setSimpleChapters}
-          />
-        );
-      case "mock":
-        return (
-          <DetailOfMock
-            selectedQuestions={selectedQuestions}
-            setCreateStep={setCreateStep}
-            preventNext={preventNext}
-            setSimpleChapters={setSimpleChapters}
-            mockList={mockList}
-            mockChapters={mockChapters}
+            handleGetQuestionByChapter={handleGetQuestionByChapter}
             handleGetQuestionOfMock={handleGetQuestionOfMock}
+            setIsOnlyConcept={setIsOnlyConcept}
           />
-        );
-      default:
-        return <React.Fragment>기본 컨텐츠...</React.Fragment>;
-    }
-  };
-  const [numberOfQuestions, setNumberOfQues] = useState({ 하: 0, 중하: 0, 중: 0, 중상: 0, 상: 0 });
-  const QuestionSetModification = () => {
-    switch (questionMenu) {
-      case "summary":
-        return (
-          <SelectQuestions
-            selectedQuestions={selectedQuestions}
-            setSelectedQuestions={setSelectedQuestions}
-            setSortOption={setSortOption}
-            numberOfQuestions={numberOfQuestions}
-            setNumberOfQues={setNumberOfQues}
-          />
-        );
-      case "addNew":
-        return (
-          <AddMoreQuestions
-            selectedQuestions={selectedQuestions}
-            setSelectedQuestions={setSelectedQuestions}
-            selectedChapters={selectedChapters}
-            paperDifficulty={paperDifficulty}
-            quesTypes={quesTypes}
-            mockIncluded={mockIncluded}
-            setSortOption={setSortOption}
-            setQuestionTag={setQuestionTag}
-          />
-        );
-      case "addConcept":
-        return (
-          <AddConcept
-            selectedChapters={selectedChapters}
-            simpleChapter={simpleChapter}
-            setSelectedConcepts={setSelectedConcepts}
-            selectedConceptIds={selectedConceptIds}
-            setSelectedConceptIds={setSelectedConceptIds}
-            addBlank={addBlank}
-            setAddBlank={setAddBlank}
-          />
-        );
-      default:
-        return <div>오류입니다.</div>;
-    }
-  };
-
-  const RenderSteps = () => {
-    switch (createStep) {
-      case 1:
-        return (
-          <CQP.CreationContianer>
-            <CQP.CategorySection>
-              <CQP.CategoryBtn onClick={() => setActiveMenu("normal")} $isSelected={activeMenu == "normal"}>
-                단원·유형별
-                <CQP.UnderBar $isSelected={activeMenu == "normal"} />
-              </CQP.CategoryBtn>
-              <CQP.CategoryBtn onClick={() => setActiveMenu("textbook")} $isSelected={activeMenu == "textbook"}>
-                시중교재
-                <CQP.UnderBar $isSelected={activeMenu == "textbook"} />
-              </CQP.CategoryBtn>
-              <CQP.CategoryBtn onClick={() => setActiveMenu("mock")} $isSelected={activeMenu == "mock"}>
-                수능/모의고사
-                <CQP.UnderBar $isSelected={activeMenu == "mock"} />
-              </CQP.CategoryBtn>
-              {TypeAndScope()}
-            </CQP.CategorySection>
-            {DetailOfScope()}
-          </CQP.CreationContianer>
         );
       case 2:
         return (
@@ -323,10 +190,20 @@ const CreateQuestionPaper = ({ closeModal }) => {
             setCreateStep={setCreateStep}
             sortOption={sortOption}
             setSortOption={setSortOption}
-            QuestionSetModification={QuestionSetModification}
             numberOfQuestions={numberOfQuestions}
+            setNumberOfQues={setNumberOfQues}
             activeMenu={activeMenu}
             selectedChapters={selectedChapters}
+            paperDifficulty={paperDifficulty}
+            quesTypes={quesTypes}
+            mockIncluded={mockIncluded}
+            setQuestionTag={setQuestionTag}
+            simpleChapter={simpleChapter}
+            setSelectedConcepts={setSelectedConcepts}
+            selectedConceptIds={selectedConceptIds}
+            setSelectedConceptIds={setSelectedConceptIds}
+            addBlank={addBlank}
+            setAddBlank={setAddBlank}
           />
         );
       case 3:
@@ -345,7 +222,6 @@ const CreateQuestionPaper = ({ closeModal }) => {
             school={school}
             grade={grade}
             semester={semester}
-            category={quesTypes}
             questionTag={questionTag}
             level={paperDifficulty}
             sortOption={sortOption}
@@ -354,54 +230,38 @@ const CreateQuestionPaper = ({ closeModal }) => {
             isOnlyConcept={isOnlyConcept}
           />
         );
+      default:
+        return <div>오류</div>;
     }
   };
 
   useEffect(() => {
-    setTitle("");
-    switch (activeMenu) {
-      case "normal":
-        setQuestionTag("NORMAL");
-        break;
-      case "textbook":
-        setQuestionTag("TEXT_BOOK");
-        break;
-      case "mock":
-        setQuestionTag("MOCK_EXAM");
-        break;
-      default:
-        setQuestionTag("NORMAL");
-    }
-  }, [activeMenu]);
-  useEffect(() => {
     setSelectedBook(null);
     setSelectedQuestions([]);
     setSelectedChapters([]);
+    setTitle("");
+    if (activeMenu === "textbook") setQuestionTag("TEXT_BOOK");
+    else if (activeMenu === "mock") setQuestionTag("MOCK_EXAM");
+    else setQuestionTag("NORMAL");
   }, [activeMenu]);
 
   useEffect(() => {
-    manageCanGoNext();
-  }, [selectedChapters, mockList]);
-  useEffect(() => {
     const getKoreanGrade = (school, grade, semester) => {
-      if (isNaN(grade)) {
-        return `${grade.slice[(0, 1)]}${semester}`;
-      } else {
-        return `${school} ${grade}-${semester}`;
-      }
+      if (isNaN(grade)) return `${grade.slice[(0, 1)]}${semester}`;
+      else return `${school} ${grade}-${semester}`;
     };
     setPaperGrade(getKoreanGrade(school, grade, semester));
   }, [school, grade, semester]);
   return (
-    <CQP.Modal_Overlay>
+    <CQP.ModalOverlay>
       <CQP.Modal>
         <CQP.NavigationBar>
           <CQP.StepBox>STEP {createStep}</CQP.StepBox>
           <CQP.StepDescipt>{createPaperSequence()}</CQP.StepDescipt>
           <CQP.StepSpotBox>
-            <CQP.StepSpot $isOnStep={createStep == 1}>① 범위 선택</CQP.StepSpot>
-            <CQP.StepSpot $isOnStep={createStep == 2}>② 상세 편집</CQP.StepSpot>
-            <CQP.StepSpot $isOnStep={createStep == 3}>③ 구성 설정</CQP.StepSpot>
+            <CQP.StepSpot $isOnStep={createStep === 1}>① 범위 선택</CQP.StepSpot>
+            <CQP.StepSpot $isOnStep={createStep === 2}>② 상세 편집</CQP.StepSpot>
+            <CQP.StepSpot $isOnStep={createStep === 3}>③ 구성 설정</CQP.StepSpot>
           </CQP.StepSpotBox>
           <CQP.Closebutton onClick={closeModal}>
             <FontAwesomeIcon icon={faXmark} /> 닫기
@@ -409,7 +269,7 @@ const CreateQuestionPaper = ({ closeModal }) => {
         </CQP.NavigationBar>
         {RenderSteps()}
       </CQP.Modal>
-    </CQP.Modal_Overlay>
+    </CQP.ModalOverlay>
   );
 };
 
@@ -417,7 +277,7 @@ export default CreateQuestionPaper;
 
 const modalWidth = 135;
 const CQP = {
-  Modal_Overlay: styled.div`
+  ModalOverlay: styled.div`
     z-index: 10; /* Ensure the dropdown is above other elements */
     position: fixed;
     top: 0;

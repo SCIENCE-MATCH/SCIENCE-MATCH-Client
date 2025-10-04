@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import styled, { css } from "styled-components";
-import usePostChangePw from "../../../libs/apis/Student/postChangePw";
+import usePostChangePw from "../../../libs/apis/Student/Info/postChangePw";
 import useApiClient from "../../../libs/useApiClient";
 
 const ModalForm = ({ setModalOn }) => {
@@ -122,6 +122,9 @@ const St = {
 
     border-radius: 1rem;
     background-color: ${({ theme }) => theme.colors.headerBg};
+    @media only screen and (max-width: 900px) {
+      padding: 3.5rem 2rem;
+    }
   `,
 
   Title: styled.p`
@@ -162,6 +165,9 @@ const St = {
     font-weight: 400;
     font-size: 1.3rem;
     line-height: 1.936rem;
+    @media only screen and (max-width: 900px) {
+      border-radius: 0.8rem;
+    }
   `,
 
   Warning: styled.article`
@@ -171,6 +177,9 @@ const St = {
     border-radius: 0.5rem;
 
     background-color: ${({ theme }) => theme.colors.brightGray};
+    @media only screen and (max-width: 900px) {
+      border-radius: 0.8rem;
+    }
   `,
 
   WarningText: styled.p`
@@ -208,5 +217,8 @@ const St = {
     font-weight: 500;
     font-size: 1.4rem;
     line-height: 1.936rem;
+    @media only screen and (max-width: 900px) {
+      border-radius: 0.8rem;
+    }
   `,
 };

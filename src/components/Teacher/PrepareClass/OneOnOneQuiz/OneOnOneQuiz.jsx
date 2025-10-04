@@ -13,10 +13,10 @@ import "react-datepicker/dist/react-datepicker.css";
 import CreateQuiz from "./CreateQuiz";
 import PreviewQuiz from "./PreviewQuiz";
 import PresentQuiz from "./PresentQuiz";
-import useTeacherGetQuiz from "../../../../libs/apis/Teacher/Prepare/postGetQuizs";
+import useTeacherGetQuiz from "../../../../libs/apis/Teacher/Quiz/postGetQuizs";
 
 const PrepareOneOnOneQuiz = () => {
-  const { originalQuizs, getQuizs } = useTeacherGetQuiz();
+  const { isLoading, originalQuizs, getQuizs } = useTeacherGetQuiz();
   const [isCreating, setIsCreating] = useState(false);
 
   const today = new Date();
@@ -25,7 +25,7 @@ const PrepareOneOnOneQuiz = () => {
   const [receivedQuizs, setReceivedQuizs] = useState([]);
   const [lookMoreIndex, setLookMoreIndex] = useState(-1);
   const onLookMore = (index) => {
-    if (lookMoreIndex == index) setLookMoreIndex(-1);
+    if (lookMoreIndex === index) setLookMoreIndex(-1);
     else setLookMoreIndex(index);
   };
   const [searchName, setSearchName] = useState("");
@@ -94,12 +94,13 @@ const PrepareOneOnOneQuiz = () => {
 
   useEffect(() => {
     getQuizs(school);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [school]);
 
   const [selectedQuizIds, setSelectedQuizIds] = useState([]);
   const selectQuiz = (id) => {
     let tempQuizs = [...receivedQuizs];
-    tempQuizs.map((quiz) => {
+    tempQuizs.forEach((quiz) => {
       if (quiz.id === id) quiz.selected = !quiz.selected;
     });
     setReceivedQuizs(tempQuizs);
@@ -118,7 +119,7 @@ const PrepareOneOnOneQuiz = () => {
   };
   const deselectAll = () => {
     let tempQuizs = [...receivedQuizs];
-    tempQuizs.map((quiz) => {
+    tempQuizs.forEach((quiz) => {
       quiz.selected = false;
     });
     setReceivedQuizs(tempQuizs);
@@ -154,6 +155,7 @@ const PrepareOneOnOneQuiz = () => {
       );
     });
     setQuizsToRender(filteredArr);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [receivedQuizs, school, searchName, semester, grade]);
 
   const attributes = ["선택", "학년", "질문 내용", "출제자", "상세보기", "출제", "더보기"];
@@ -232,66 +234,71 @@ const PrepareOneOnOneQuiz = () => {
             ))}
           </OO.ListHeader>
           <OO.ListContainer $shorten={selectedQuizIds.length > 0}>
-            {quizsToRender.length === 0 && (
+            {isLoading ? (
               <OO.QuestionPaperLine>
-                <OO.CellBox $width={133.5}>조회된 1:1 질문이 없습니다.</OO.CellBox>
+                <OO.CellBox $width={135}>조회중 입니다...</OO.CellBox>
               </OO.QuestionPaperLine>
+            ) : quizsToRender.length === 0 ? (
+              <OO.QuestionPaperLine>
+                <OO.CellBox $width={135}>조회된 1:1 질문이 없습니다.</OO.CellBox>
+              </OO.QuestionPaperLine>
+            ) : (
+              quizsToRender.map((quiz, index) => (
+                <OO.QuestionPaperLine key={index}>
+                  <OO.CellBox
+                    $width={widths[0]}
+                    style={{ height: `6rem`, cursor: `pointer` }}
+                    onClick={() => {
+                      selectQuiz(quiz.id);
+                    }}
+                  >
+                    <OO.CheckBox $isChecked={quiz.selected}>
+                      <FontAwesomeIcon icon={faCheck} />
+                    </OO.CheckBox>
+                  </OO.CellBox>
+                  <OO.CellBox $width={widths[1]}>{quiz.grade}</OO.CellBox>
+                  <OO.CellBox $width={widths[2]} $isTitle={true}>
+                    {cutLongText(quiz.question, 40)}
+                    <OO.DescriptionText>{`${quiz.chapterDescription}`}</OO.DescriptionText>
+                  </OO.CellBox>
+                  <OO.CellBox $width={widths[3]}>{quiz.makerName}</OO.CellBox>
+                  <OO.CellBox $width={widths[4]}>
+                    <OO.InnerBtn
+                      $width={4}
+                      onClick={() => {
+                        openPreview(quiz);
+                      }}
+                    >
+                      <FontAwesomeIcon icon={faSearch} />
+                    </OO.InnerBtn>
+                  </OO.CellBox>
+                  <OO.CellBox $width={widths[5]}>
+                    <OO.InnerBtn
+                      $width={10}
+                      onClick={() => {
+                        openPresent(quiz.question, quiz.id);
+                      }}
+                    >
+                      출제하기
+                    </OO.InnerBtn>
+                  </OO.CellBox>
+                  <OO.CellBox $width={widths[6]}>
+                    <OO.MoreInfoBtn
+                      onClick={() => {
+                        onLookMore(index);
+                      }}
+                    >
+                      <FontAwesomeIcon icon={faEllipsisVertical} />
+                    </OO.MoreInfoBtn>
+                    {index === lookMoreIndex && (
+                      <OO.MoreInfo>
+                        <OO.MoreBtn onClick={async () => {}}>미정</OO.MoreBtn>
+                      </OO.MoreInfo>
+                    )}
+                  </OO.CellBox>
+                </OO.QuestionPaperLine>
+              ))
             )}
-            {quizsToRender.map((quiz, index) => (
-              <OO.QuestionPaperLine key={index}>
-                <OO.CellBox
-                  $width={widths[0]}
-                  style={{ height: `6rem`, cursor: `pointer` }}
-                  onClick={() => {
-                    selectQuiz(quiz.id);
-                  }}
-                >
-                  <OO.CheckBox $isChecked={quiz.selected}>
-                    {1 === 1 ? <FontAwesomeIcon icon={faCheck} /> : ""}
-                  </OO.CheckBox>
-                </OO.CellBox>
-                <OO.CellBox $width={widths[1]}>{quiz.grade}</OO.CellBox>
-                <OO.CellBox $width={widths[2]} $isTitle={true}>
-                  {cutLongText(quiz.question, 40)}
-                  <OO.DescriptionText>{`${quiz.chapterDescription}`}</OO.DescriptionText>
-                </OO.CellBox>
-                <OO.CellBox $width={widths[3]}>{quiz.makerName}</OO.CellBox>
-                <OO.CellBox $width={widths[4]}>
-                  <OO.InnerBtn
-                    $width={4}
-                    onClick={() => {
-                      openPreview(quiz);
-                    }}
-                  >
-                    <FontAwesomeIcon icon={faSearch} />
-                  </OO.InnerBtn>
-                </OO.CellBox>
-                <OO.CellBox $width={widths[5]}>
-                  <OO.InnerBtn
-                    $width={10}
-                    onClick={() => {
-                      openPresent(quiz.question, quiz.id);
-                    }}
-                  >
-                    출제하기
-                  </OO.InnerBtn>
-                </OO.CellBox>
-                <OO.CellBox $width={widths[6]}>
-                  <OO.MoreInfoBtn
-                    onClick={() => {
-                      onLookMore(index);
-                    }}
-                  >
-                    <FontAwesomeIcon icon={faEllipsisVertical} />
-                  </OO.MoreInfoBtn>
-                  {index == lookMoreIndex && (
-                    <OO.MoreInfo>
-                      <OO.MoreBtn onClick={async () => {}}>미정</OO.MoreBtn>
-                    </OO.MoreInfo>
-                  )}
-                </OO.CellBox>
-              </OO.QuestionPaperLine>
-            ))}
           </OO.ListContainer>
 
           {selectedQuizIds.length > 0 ? (
@@ -426,7 +433,7 @@ const OO = {
     height: ${({ $shorten }) => (!$shorten ? `68.5rem` : `60.5rem`)};
     overflow-y: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;
@@ -450,7 +457,7 @@ const OO = {
     display: flex;
     flex-direction: row;
     align-items: center;
-    border-block: 0.005rem solid ${({ theme }) => theme.colors.gray10};
+    border-bottom: 0.005rem solid ${({ theme }) => theme.colors.gray10};
   `,
   CellBox: styled.div`
     width: ${({ $width }) => `${$width}rem`};
@@ -473,7 +480,6 @@ const OO = {
     color: white;
     background-color: ${({ $isChecked, theme }) => ($isChecked ? theme.colors.mainColor : "white")};
     font-size: 2rem;
-    text-align: center;
     cursor: pointer;
     overflow: hidden;
     &:hover {

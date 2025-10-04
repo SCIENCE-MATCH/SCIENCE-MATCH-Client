@@ -1,6 +1,6 @@
 import styled from "styled-components";
 import React, { useState, useEffect } from "react";
-import useGetLogo from "../../../../../../libs/hooks/Teacher/MyPage/useGetLogo";
+import useGetLogo from "../../../../../../libs/apis/Teacher/MyPage/useGetLogo";
 
 const PreviewPaper = ({
   selectedQuestions,
@@ -36,7 +36,7 @@ const PreviewPaper = ({
     });
   };
   useEffect(() => {
-    getLogo();
+    getLogo(); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const [imgWidth, setImgWidth] = useState(0);
@@ -81,7 +81,7 @@ const PreviewPaper = ({
           )}
           <PP.NumAndImg>
             <PP.QuesNum $color={colorTheme}>{String(index).padStart(2, "0")}</PP.QuesNum>
-            <PP.QuesImg src={selectedQuestions[index - 1].imageURL} />
+            <PP.QuesImg src={selectedQuestions[index - 1].imageURL ?? selectedQuestions[index - 1].questionImg} />
           </PP.NumAndImg>
         </PP.FourDivSection>
       );
@@ -107,7 +107,7 @@ const PreviewPaper = ({
           )}
           <PP.NumAndImg>
             <PP.QuesNum $color={colorTheme}>{String(index).padStart(2, "0")}</PP.QuesNum>
-            <PP.QuesImg src={selectedQuestions[index - 1].imageURL} />
+            <PP.QuesImg src={selectedQuestions[index - 1].imageURL ?? selectedQuestions[index - 1].questionImg} />
           </PP.NumAndImg>
         </PP.FourDivInSecond>
       );
@@ -194,7 +194,7 @@ const PP = {
     margin-left: 2rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem; /* 세로 스크롤바의 너비 */

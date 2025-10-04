@@ -2,9 +2,9 @@ import React, { useState, useEffect, useRef } from "react";
 import styled from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleExclamation } from "@fortawesome/free-solid-svg-icons";
-import usePostCreateQuiz from "../../../../libs/apis/Teacher/Prepare/postCreateQuiz";
+import usePostCreateQuiz from "../../../../libs/apis/Teacher/Quiz/postCreateQuiz";
 import ChapterForQuiz from "./ChapterForQuiz";
-import useGetLogo from "../../../../libs/hooks/Teacher/MyPage/useGetLogo";
+import useGetLogo from "../../../../libs/apis/Teacher/MyPage/useGetLogo";
 
 const CreateQuiz = ({ goBack }) => {
   const { postCreateQuiz } = usePostCreateQuiz();
@@ -322,7 +322,7 @@ const RQ = {
     padding-right: 0rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;

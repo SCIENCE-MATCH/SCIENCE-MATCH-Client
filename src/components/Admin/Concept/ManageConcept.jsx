@@ -115,6 +115,7 @@ const ManageConcept = ({ chapToAdd }) => {
       setBlankFile(null);
       getConcept(chapToAdd.id);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chapToAdd]);
 
   return (
@@ -308,7 +309,7 @@ const MC = {
     padding: 1rem 0 1rem 1rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;

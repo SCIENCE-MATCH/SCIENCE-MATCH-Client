@@ -2,75 +2,16 @@ import { useState, useEffect } from "react";
 import styled from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCaretDown, faCaretRight, faSearch, faUser, faXmark } from "@fortawesome/free-solid-svg-icons";
-import useGetTeams from "../../../libs/hooks/Teacher/Class/useGetTeams";
-import useGetStudents from "../../../libs/hooks/Teacher/Class/useGetStudents";
+import useGetTeams from "../../../libs/apis/Teacher/Management/useGetTeams";
+import useGetStudents from "../../../libs/apis/Teacher/Management/useGetStudents";
 
 const StudentsAndTeams = ({ setCurrentStudentId, setStudentInfo }) => {
   const { receivedTeams, getTeams } = useGetTeams();
   const { receivedStudents, getStudents } = useGetStudents();
   const [nameSearchKey, setNameSearchKey] = useState("");
-  const emptyGrades = [
-    {
-      grade: "초1",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "초2",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "초3",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "초4",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "초5",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "초6",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "중1",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "중2",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "중3",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "고1",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "고2",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "고3",
-      students: [],
-      extended: false,
-    },
-  ];
+
+  const gradeArr = ["초1", "초2", "초3", " 초4", "초5", "초6", "중1", "중2", "중3", "고1", "고2", "고3"];
+  const emptyGrades = gradeArr.map((grade) => ({ grade: grade, students: [], extended: false }));
 
   const [grades, setGrades] = useState(emptyGrades.slice());
   const [gradesToRender, setGTR] = useState([]);
@@ -90,13 +31,14 @@ const StudentsAndTeams = ({ setCurrentStudentId, setStudentInfo }) => {
   useEffect(() => {
     getStudents();
     getTeams();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
     if (receivedStudents.length > 0) {
       const tempStudents = receivedStudents.sort((a, b) => (a.name > b.name ? 1 : -1));
 
       const tempGrades = [...emptyGrades];
-      tempStudents.map((stud) => {
+      tempStudents.forEach((stud) => {
         if (stud.deleted === false)
           for (let i = 0; i < 12; i++) {
             if (stud.grade === tempGrades[i].grade) {
@@ -107,6 +49,7 @@ const StudentsAndTeams = ({ setCurrentStudentId, setStudentInfo }) => {
       });
       setGrades(tempGrades);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [receivedStudents]);
   useEffect(() => {
     if (receivedTeams.length > 0) {
@@ -201,13 +144,14 @@ const StudentsAndTeams = ({ setCurrentStudentId, setStudentInfo }) => {
         setGTR(tempGrades);
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [grades, teams, nameSearchKey]);
 
   const [selectedStudent, setSelectedStudent] = useState({ id: null, name: null });
   const selectStud = (stud, grade) => {
     setSelectedStudent(stud);
     setCurrentStudentId(stud.id);
-    setStudentInfo({ name: stud.name, grade: grade.grade });
+    setStudentInfo({ name: stud.name, grade: grade.grade, id: stud.id });
   };
 
   useEffect(() => {
@@ -217,13 +161,13 @@ const StudentsAndTeams = ({ setCurrentStudentId, setStudentInfo }) => {
           extendGrade(grades[i]);
           setSelectedStudent(grades[i].students[0]);
           setCurrentStudentId(grades[i].students[0].id);
-          setStudentInfo({ name: grades[i].students[0].name, grade: grades[i].grade });
+          setStudentInfo({ name: grades[i].students[0].name, grade: grades[i].grade, id: grades[i].students[0].id });
           break;
         }
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [grades, selectedStudent]);
-
   return (
     <StudTeamList.Wrapper>
       <StudTeamList.CurrentStudBox>
@@ -497,7 +441,7 @@ const StudTeamList = {
     flex-direction: row;
     align-items: center;
     background-color: ${({ theme }) => theme.colors.gray05};
-    border-block: 0.05rem solid ${({ theme }) => theme.colors.gray20};
+    border-bottom: 0.05rem solid ${({ theme }) => theme.colors.gray20};
   `,
   ExtendBtn: styled.button`
     height: 5rem;
@@ -546,7 +490,7 @@ const StudTeamList = {
     display: flex;
     flex-direction: row;
     align-items: center;
-    border-block: 0.05rem solid ${({ theme }) => theme.colors.gray05};
+    border-bottom: 0.05rem solid ${({ theme }) => theme.colors.gray05};
     padding-left: 2.5rem;
     background-color: white;
   `,

@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import styled, { css } from "styled-components";
-import useGetQuestionPaperList from "../../../libs/hooks/Student/useGetQuestionPaperList";
+import useGetQuestionPaperList from "../../../libs/apis/Student/QuestionPaper/useGetQuestionPaperList";
 
 const QuestionPaperList = ({
   handleSelectedStatus,
@@ -40,9 +40,17 @@ const QuestionPaperList = ({
         return data.assignStatus === "COMPLETE" || data.assignStatus === "GRADED";
 
       default:
-        return data;
+        return data.assignStatus === "WAITING";
     }
   };
+
+  const listRef = useRef(null);
+
+  useEffect(() => {
+    if (listRef.current) {
+      listRef.current.scrollTop = 0;
+    }
+  }, [status]); // status 바뀔 때마다 실행
   const getKoreanGrade = (school, subject, semester) => {
     // 학교명을 한글로 변환
     const schoolNames = { ELEMENTARY: "초", MIDDLE: "중", HIGH: "고" };
@@ -88,7 +96,7 @@ const QuestionPaperList = ({
   };
 
   return (
-    <St.Wrapper>
+    <St.Wrapper ref={listRef}>
       {data &&
         data
           .filter((v) => filterStatus(v))
@@ -100,20 +108,21 @@ const QuestionPaperList = ({
 
             return (
               <St.ContentsWrapper key={id}>
-                <St.Status id={`status_${id}`} $status={status}>
-                  {status === "WAITING" && "학습대기"}
-                  {status === "SOLVING" && "풀이중"}
-                  {status === "COMPLETE" && "학습완료"}
-                  {status === "GRADED" && "학습완료"}
-                </St.Status>
-                <St.Subject>{getKoreanGrade(it.school ?? "HIGH", it.subject, it.semester ?? "FIRST1")}</St.Subject>
-
+                <St.StatusAndGrade>
+                  <St.Status id={`status_${id}`} $status={status}>
+                    {status === "WAITING" && "학습대기"}
+                    {status === "SOLVING" && "풀이중"}
+                    {status === "COMPLETE" && "학습완료"}
+                    {status === "GRADED" && "학습완료"}
+                  </St.Status>
+                  <St.Grade>{getKoreanGrade(it.school ?? "HIGH", it.subject, it.semester ?? "FIRST1")}</St.Grade>
+                </St.StatusAndGrade>
                 <St.QuestionPaperWrapper>
                   <St.Title>{it.title}</St.Title>
                   <St.QuestionNum>{questionNum}문제</St.QuestionNum>
                 </St.QuestionPaperWrapper>
 
-                <St.GradingWrapper>
+                <St.GradingWrapper status={status}>
                   {status === "COMPLETE" && (
                     <St.Grading $isCorrectNum={false} $status={status}>
                       채점 전
@@ -150,7 +159,7 @@ const St = {
 
     min-height: calc(100vh - 16.6rem);
     height: 40rem;
-    overflow-y: scroll;
+    overflow-y: auto;
     padding: 0 4.4rem;
 
     background-color: ${({ theme }) => theme.colors.headerBg};
@@ -158,8 +167,7 @@ const St = {
       width: 1rem;
     }
     &::-webkit-scrollbar-track {
-      background: #f1f1f1;
-      border-radius: 1rem;
+      background: transparent;
     }
     &::-webkit-scrollbar-thumb {
       background: ${({ theme }) => theme.colors.unselected};
@@ -168,20 +176,40 @@ const St = {
     &::-webkit-scrollbar-thumb:hover {
       background: ${({ theme }) => theme.colors.mainColor};
     }
+
     @media only screen and (max-width: 900px) {
-      padding: 0 1.4rem;
+      margin-top: 5.3rem;
+      padding-top: 2rem;
+      padding-bottom: 7.5rem;
+      padding-inline: 3%;
+      height: calc(100vh - 8rem);
+      &::-webkit-scrollbar {
+        width: 0rem;
+      }
     }
   `,
 
   ContentsWrapper: styled.div`
     display: grid;
-    grid-template-columns: 0.5fr 1.5fr 3.5fr 1.5fr 1.5fr;
+    grid-template-columns: 2fr 3.5fr 1.5fr 1.5fr;
     align-items: center;
 
     padding: 2.4rem 0;
 
     border-bottom: 0.1rem solid #f5f5f5;
     @media only screen and (max-width: 900px) {
+      grid-template-columns: 1fr 3.5fr 1.5fr 1.5fr;
+      padding: 1.6rem 0;
+    }
+  `,
+  StatusAndGrade: styled.div`
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    align-items: center;
+    @media only screen and (max-width: 900px) {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr;
+      justify-items: center;
     }
   `,
 
@@ -190,33 +218,18 @@ const St = {
     padding: 0.3rem 0;
 
     border-radius: 0.8rem;
+    @media only screen and (max-width: 900px) {
+      font-size: 1.4rem;
+      width: 6.5rem;
+      padding: 0;
+    }
 
-    background-color: ${({ $status, theme }) => {
-      switch ($status) {
-        case "WAITING":
-          return css`
-            ${theme.colors.statusWaiting}
-          `;
-
-        case "SOLVING":
-          return css`
-            ${theme.colors.headerPoint}
-          `;
-
-        case "COMPLETE":
-          return css`
-            ${theme.colors.statusComplete}
-          `;
-
-        case "GRADED":
-          return css`
-            ${theme.colors.statusComplete}
-          `;
-
-        default:
-          break;
-      }
-    }};
+    background-color: ${({ $status, theme }) =>
+      $status === "WAITING"
+        ? `${theme.colors.statusWaiting}`
+        : $status === "SOLVING"
+        ? `${theme.colors.headerPoint}`
+        : `${theme.colors.statusComplete}`};
 
     text-align: center;
     color: ${({ theme }) => theme.colors.headerBg};
@@ -225,12 +238,15 @@ const St = {
     line-height: 2.42rem;
   `,
 
-  Subject: styled.p`
+  Grade: styled.p`
     text-align: center;
     color: ${({ theme }) => theme.colors.headerLi};
     font-size: 2rem;
     font-weight: 700;
     line-height: 2.42rem;
+    @media only screen and (max-width: 900px) {
+      font-size: 1.5rem;
+    }
   `,
 
   QuestionPaperWrapper: styled.div`
@@ -238,6 +254,7 @@ const St = {
     flex-direction: column;
 
     gap: 0.5rem;
+    padding-left: 0.5rem;
   `,
 
   Title: styled.p`
@@ -260,6 +277,11 @@ const St = {
     justify-content: center;
 
     gap: 0.7rem;
+    ${({ $status }) =>
+      $status === "WAITING" &&
+      css`
+        display: none;
+      `};
   `,
 
   Grading: styled.p`
@@ -269,11 +291,17 @@ const St = {
             font-size: 2.4rem;
             font-weight: 700;
             line-height: 0.8;
+            @media only screen and (max-width: 900px) {
+              font-size: 2rem;
+            }
           `
         : css`
             color: ${theme.colors.subText};
             font-size: ${$status === "GRADED" ? css`1.6rem` : css`2rem`};
             font-weight: 500;
+            @media only screen and (max-width: 900px) {
+              font-size: 1.6rem;
+            }
           `};
   `,
 
@@ -292,6 +320,7 @@ const St = {
     line-height: 2.42rem;
     @media only screen and (max-width: 900px) {
       font-size: 1.5rem;
+      padding: 1rem 0.6rem;
     }
   `,
 };

@@ -174,14 +174,12 @@ input, textarea,button {
     border-radius: 0;
     -webkit-border-radius: 0;
     -moz-border-radius: 0;
-
 }
 
 .rdp-root {
-    --rdp-cell-size: 40px!important;
-    --rdp-nav_button-width: 40px!important;
+    --rdp-nav_button-width: 4.5rem!important;
     font-family: 'Arial', sans-serif;
-    font-size: 25rem;
+    font-size: 30rem;
     font-weight: bold;
   }
 
@@ -196,12 +194,10 @@ input, textarea,button {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-bottom: 10px;
+    margin-bottom: 1rem;
   }
   .rdp-caption_label {
-    font-size: 1.8rem; /* 년/월 텍스트 크기 */
-    color: #007bff; /* 글자 색상 */
-    font-weight: bold; /* 글자 두께 */
+    font-size: 0rem; /* 년/월 텍스트 크기 */
   }
 
 
@@ -213,6 +209,7 @@ input, textarea,button {
     border: 1px solid ${({ theme }) => theme.colors.unselected || "#ccc"}!important;
     border-radius: 0.6rem!important;
     overflow: hidden;
+    margin-left: -15rem;
   }
 
   .react-datepicker__header {
@@ -246,11 +243,21 @@ input, textarea,button {
     background-color: ${({ theme }) => theme.colors.mainColor}!important;
     color: white !important;
   }
+  .react-datepicker__day--outside-month {
+    visibility: hidden; /* 또는 display: none; */
+  }
 
   .react-datepicker__day--keyboard-selected {
-    background-color:${({ theme }) => theme.colors.brightMain}!important;
-    color: ${({ theme }) => theme.colors.mainColor}!important;
+    background-color: white!important;
   }
+      /* day: 주말 날짜 */
+  .react-datepicker__day:nth-child(1){ 
+      color:red; /* 일요일 날짜*/
+  }
+  .react-datepicker__day:nth-child(7){
+      color: ${({ theme }) => theme.colors.saturday}; /* 토요일 날짜 */
+  }
+
 `;
 
 export default GlobalStyle;

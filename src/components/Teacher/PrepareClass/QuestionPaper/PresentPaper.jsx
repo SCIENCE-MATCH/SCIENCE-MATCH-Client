@@ -9,77 +9,18 @@ import {
   faSearch,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
-import useGetTeams from "../../../../libs/hooks/Teacher/Class/useGetTeams";
-import useGetStudents from "../../../../libs/hooks/Teacher/Class/useGetStudents";
-import usePostPresentPaper from "../../../../libs/apis/Teacher/Class/postPresentPaper";
+import useGetTeams from "../../../../libs/apis/Teacher/Management/useGetTeams";
+import useGetStudents from "../../../../libs/apis/Teacher/Management/useGetStudents";
+import usePostPresentPaper from "../../../../libs/apis/Teacher/QuestionPaper/postPresentPaper";
 
 const PresentPaper = ({ closeModal, paper, paperIds }) => {
   const { receivedTeams, getTeams } = useGetTeams();
   const { receivedStudents, getStudents } = useGetStudents();
   const { postPresentPaper } = usePostPresentPaper();
   const [nameSearchKey, setNameSearchKey] = useState("");
-  const emptyGrades = [
-    {
-      grade: "초1",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "초2",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "초3",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "초4",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "초5",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "초6",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "중1",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "중2",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "중3",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "고1",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "고2",
-      students: [],
-      extended: false,
-    },
-    {
-      grade: "고3",
-      students: [],
-      extended: false,
-    },
-  ];
+
+  const gradeArr = ["초1", "초2", "초3", " 초4", "초5", "초6", "중1", "중2", "중3", "고1", "고2", "고3"];
+  const emptyGrades = gradeArr.map((grade) => ({ grade: grade, students: [], extended: false }));
 
   const [grades, setGrades] = useState(emptyGrades.slice());
   const [gradesToRender, setGTR] = useState([]);
@@ -97,14 +38,14 @@ const PresentPaper = ({ closeModal, paper, paperIds }) => {
 
   useEffect(() => {
     getStudents();
-    getTeams();
+    getTeams(); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
     if (receivedStudents.length > 0) {
       const tempStudents = receivedStudents.sort((a, b) => (a.name > b.name ? 1 : -1));
 
       const tempGrades = [...emptyGrades];
-      tempStudents.map((stud) => {
+      tempStudents.forEach((stud) => {
         if (stud.deleted === false)
           for (let i = 0; i < 12; i++) {
             if (stud.grade === tempGrades[i].grade) {
@@ -114,7 +55,7 @@ const PresentPaper = ({ closeModal, paper, paperIds }) => {
           }
       });
       setGrades(tempGrades);
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [receivedStudents]);
   useEffect(() => {
     if (receivedTeams.length > 0) {
@@ -123,6 +64,8 @@ const PresentPaper = ({ closeModal, paper, paperIds }) => {
   }, [receivedTeams]);
 
   const presentPapers = async () => {
+    console.log("selectedStudIds", selectedStudIds);
+    console.log("paperIds", paperIds);
     await postPresentPaper(selectedStudIds, paperIds);
     closeModal();
   };
@@ -173,20 +116,22 @@ const PresentPaper = ({ closeModal, paper, paperIds }) => {
 
     for (let i = 0; i < tempGrades.length; i++) {
       if (tempGrades[i].grade === grade.grade) {
-        grade.students.forEach((student) => {
+        for (const student of grade.students) {
           tempSelectedGrades[i].students.push(student);
           tempSelectedGrades[i].extended = true;
 
           tempStuds.push(student);
-
           tempStudIds.push(student.id);
-          tempNum = tempNum + 1;
-        });
+
+          tempNum += 1; // ← 여기서 바로 증가
+        }
+
         tempSelectedGrades[i].students.sort((a, b) => (a.name > b.name ? 1 : -1));
-        tempStuds.forEach((student) => {
+
+        for (const student of tempStuds) {
           const index = tempGrades[i].students.indexOf(student);
           tempGrades[i].students.splice(index, 1);
-        });
+        }
         break;
       }
     }
@@ -243,13 +188,13 @@ const PresentPaper = ({ closeModal, paper, paperIds }) => {
     );
     for (let i = 0; i < tempGrades.length; i++) {
       if (tempGrades[i].grade === grade.grade) {
-        grade.students.forEach((student) => {
+        for (const student of grade.students) {
           tempGrades[i].students.push(student);
           tempGrades[i].extended = true;
 
           tempNum = tempNum - 1;
           updatedArray = updatedArray.filter((item) => item !== student.id);
-        });
+        }
         tempGrades[i].students.sort((a, b) => (a.name > b.name ? 1 : -1));
         tempSelectedGrades[i].students = [];
         break;
@@ -374,7 +319,7 @@ const PresentPaper = ({ closeModal, paper, paperIds }) => {
           .filter((grade) => grade !== null);
         setGTR(tempGrades);
       }
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [grades, teams, nameSearchKey]);
 
   return (
@@ -578,7 +523,7 @@ const PresentPaper = ({ closeModal, paper, paperIds }) => {
         <CTEAM.BtnLine>
           <CTEAM.CloseBtn onClick={closeModal}>닫기</CTEAM.CloseBtn>
 
-          <CTEAM.SubmitBtn onClick={presentPapers} disabled={selectedStudIds.length == 0}>
+          <CTEAM.SubmitBtn onClick={presentPapers} disabled={selectedStudIds.length === 0}>
             출제하기
           </CTEAM.SubmitBtn>
         </CTEAM.BtnLine>
@@ -833,7 +778,7 @@ const STUDandTEAMSELECTER = {
     flex-direction: row;
     align-items: center;
     background-color: ${({ theme }) => theme.colors.gray05};
-    border-block: 0.05rem solid ${({ theme }) => theme.colors.gray20};
+    border-bottom: 0.05rem solid ${({ theme }) => theme.colors.gray20};
   `,
   ExtendBtn: styled.button`
     height: 5rem;
@@ -881,7 +826,7 @@ const STUDandTEAMSELECTER = {
     display: flex;
     flex-direction: row;
     align-items: center;
-    border-block: 0.05rem solid ${({ theme }) => theme.colors.gray05};
+    border-bottom: 0.05rem solid ${({ theme }) => theme.colors.gray05};
     padding-left: 2.5rem;
   `,
 

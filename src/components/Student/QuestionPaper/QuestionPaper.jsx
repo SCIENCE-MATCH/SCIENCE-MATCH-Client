@@ -7,7 +7,7 @@ import Grading from "./Grading";
 
 const QuestionPaper = () => {
   const [isBtnClicked, setIsBtnClicked] = useState(false);
-  const [status, setStatus] = useState("전체");
+  const [status, setStatus] = useState("학습대기");
   const [assignStatus, setAssignStatus] = useState("WAITING");
   const [questionPaperId, setQuestionPaperId] = useState(0);
   const [originId, setOriginId] = useState(0);
@@ -62,7 +62,7 @@ const St = {
   Wrapper: styled.section`
     margin: 7rem 15.5rem 0 15.5rem;
     @media only screen and (max-width: 900px) {
-      margin: 12rem 1rem 0 1rem;
+      margin: 0;
     }
   `,
 };

@@ -1,11 +1,26 @@
 import styled, { css } from "styled-components";
-import usePostQuestionPaper from "../../../libs/apis/Student/postQuestionPaper";
+import usePostQuestionPaper from "../../../libs/apis/Student/QuestionPaper/postQuestionPaper";
+import { useEffect } from "react";
 
 const PageLayout = ({ handleClickedCloseBtn, isCompleted, children, id, input, questionNum }) => {
   const { postQuestionPaper } = usePostQuestionPaper();
   const handleClickSubmitBtn = () => {
     postQuestionPaper(input, id, questionNum, handleClickedCloseBtn);
   };
+  useEffect(() => {
+    const handlePopState = (e) => {
+      e.preventDefault();
+      handleClickedCloseBtn(); // 뒤로가기 대신 닫기 실행
+      window.history.pushState(null, "", window.location.href); // 뒤로가기 막고 현재 페이지 유지
+    };
+
+    window.history.pushState(null, "", window.location.href);
+    window.addEventListener("popstate", handlePopState);
+
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+    };
+  }, [handleClickedCloseBtn]);
   return (
     <St.Wrapper $isCompleted={isCompleted}>
       <St.ContentsWrapper $isCompleted={isCompleted}>{children}</St.ContentsWrapper>
@@ -47,6 +62,15 @@ const St = {
     height: calc(100vh - 10.8rem);
 
     background-color: ${({ theme }) => theme.colors.headerBg};
+    border-radius: 1rem;
+    @media only screen and (max-width: 900px) {
+      height: calc(100vh - 7rem);
+      margin: 0rem;
+      border-radius: 0;
+      padding-top: 4rem;
+      padding-inline: 5%;
+      padding-bottom: 8rem;
+    }
   `,
 
   ContentsWrapper: styled.article`
@@ -65,7 +89,12 @@ const St = {
           `};
 
     @media only screen and (max-width: 600px) {
-      grid-template-columns: 1fr;
+      display: flex;
+      grid-template-columns: none;
+      flex-direction: column;
+      margin: 0;
+      gap: 2rem;
+      height: 100%;
     }
   `,
 
@@ -75,17 +104,28 @@ const St = {
     align-items: end;
 
     width: 100%;
+    @media only screen and (max-width: 900px) {
+      position: fixed;
+      bottom: 9rem;
+      width: 90%;
+    }
   `,
 
   CloseBtn: styled.button`
     ${btnStyle}
 
     background-color: ${({ theme }) => theme.colors.warning};
+    @media only screen and (max-width: 900px) {
+      display: none;
+    }
   `,
 
   SubmitBtn: styled.button`
     ${btnStyle}
 
     background-color: ${({ theme }) => theme.colors.mainColor};
+    @media only screen and (max-width: 900px) {
+      margin-inline: auto;
+    }
   `,
 };

@@ -2,14 +2,14 @@ import { useState, useEffect } from "react";
 import styled from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCaretDown, faSearch, faXmark } from "@fortawesome/free-solid-svg-icons";
-import useGetWaiting from "../../../libs/hooks/Admin/useGetWaiting";
-import useGetTeachers from "../../../libs/hooks/Admin/useGetTeachers";
-import usePostApproveTeacher from "../../../libs/apis/Admin/postApproveTeacher";
-import useDeleteTeacher from "../../../libs/hooks/Admin/useDeleteTeacher";
-const ManageTeacher = ({}) => {
+import useGetWaiting from "../../../libs/apis/Admin/Management/useGetWaiting";
+import useGetTeachers from "../../../libs/apis/Admin/Management/useGetTeachers";
+import usePostApproveTeacher from "../../../libs/apis/Admin/Management/postApproveTeacher";
+import useDeleteTeacher from "../../../libs/apis/Admin/Management/useDeleteTeacher";
+const ManageTeacher = () => {
   // 게시판 컴포넌트 구현
-  const { waitings, getWaitng } = useGetWaiting();
-  const { approved, getTeachers } = useGetTeachers();
+  const { loadingWaiting, waitings, getWaitng } = useGetWaiting();
+  const { loadingTeacher, approved, getTeachers } = useGetTeachers();
   const { postApproveTeacher } = usePostApproveTeacher();
   const { deleteTeacher } = useDeleteTeacher();
   const [teachers, setTeachers] = useState([]);
@@ -148,38 +148,48 @@ const ManageTeacher = ({}) => {
         ))}
       </MSTUD.ListHeader>
       <MSTUD.ListContainer>
-        {teachersToRender.map((teacher, index) => (
-          <MSTUD.QuestionPaperLine key={index}>
-            <MSTUD.CellBox $width={widths[0]}>{index + 1}</MSTUD.CellBox>
-            <MSTUD.CellBox $width={widths[1]}>{teacher.name}</MSTUD.CellBox>
-            <MSTUD.CellBox $width={widths[2]}>{teacher.email}</MSTUD.CellBox>
-            <MSTUD.CellBox $width={widths[3]}>{toDashNum(teacher.phoneNum)}</MSTUD.CellBox>
-            <MSTUD.CellBox $width={widths[4]}>{formatDate(teacher.createdAt)}</MSTUD.CellBox>
-            <MSTUD.CellBox $width={widths[5]}>
-              {showStandby && (
-                <MSTUD.MainColorBtn
+        {loadingTeacher || loadingWaiting ? (
+          <MSTUD.QuestionPaperLine style={{ border: "none" }}>
+            <MSTUD.CellBox>조회 중입니다...</MSTUD.CellBox>
+          </MSTUD.QuestionPaperLine>
+        ) : teachersToRender.length === 0 ? (
+          <MSTUD.QuestionPaperLine style={{ border: "none" }}>
+            <MSTUD.CellBox>조회 결과가 없습니다</MSTUD.CellBox>
+          </MSTUD.QuestionPaperLine>
+        ) : (
+          teachersToRender.map((teacher, index) => (
+            <MSTUD.QuestionPaperLine key={index}>
+              <MSTUD.CellBox $width={widths[0]}>{index + 1}</MSTUD.CellBox>
+              <MSTUD.CellBox $width={widths[1]}>{teacher.name}</MSTUD.CellBox>
+              <MSTUD.CellBox $width={widths[2]}>{teacher.email}</MSTUD.CellBox>
+              <MSTUD.CellBox $width={widths[3]}>{toDashNum(teacher.phoneNum)}</MSTUD.CellBox>
+              <MSTUD.CellBox $width={widths[4]}>{formatDate(teacher.createdAt)}</MSTUD.CellBox>
+              <MSTUD.CellBox $width={widths[5]}>
+                {showStandby && (
+                  <MSTUD.MainColorBtn
+                    $width={10}
+                    onClick={() => {
+                      approveTeacher(teacher.teacherId);
+                    }}
+                  >
+                    승인
+                  </MSTUD.MainColorBtn>
+                )}
+              </MSTUD.CellBox>
+              <MSTUD.CellBox $width={widths[6]}>
+                <MSTUD.RedBtn
                   $width={10}
                   onClick={() => {
-                    approveTeacher(teacher.teacherId);
+                    openDeleteModal(true);
+                    setThisTeacherId(teacher.teacherId);
                   }}
                 >
-                  승인
-                </MSTUD.MainColorBtn>
-              )}
-            </MSTUD.CellBox>
-            <MSTUD.CellBox $width={widths[6]}>
-              <MSTUD.RedBtn
-                $width={10}
-                onClick={() => {
-                  openDeleteModal(true);
-                  setThisTeacherId(teacher.teacherId);
-                }}
-              >
-                {showStandby ? `거절` : `삭제`}
-              </MSTUD.RedBtn>
-            </MSTUD.CellBox>
-          </MSTUD.QuestionPaperLine>
-        ))}
+                  {showStandby ? `거절` : `삭제`}
+                </MSTUD.RedBtn>
+              </MSTUD.CellBox>
+            </MSTUD.QuestionPaperLine>
+          ))
+        )}
       </MSTUD.ListContainer>
     </MSTUD.Wrapper>
   );
@@ -274,7 +284,7 @@ const MSTUD = {
   ListContainer: styled.div`
     overflow-y: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     height: 68.5rem;
     &::-webkit-scrollbar {
@@ -299,7 +309,7 @@ const MSTUD = {
     display: flex;
     flex-direction: row;
     align-items: center;
-    border-block: 0.005rem solid ${({ theme }) => theme.colors.gray10};
+    border-bottom: 0.005rem solid ${({ theme }) => theme.colors.gray10};
   `,
   CellBox: styled.div`
     width: ${({ $width }) => `${$width}rem`};

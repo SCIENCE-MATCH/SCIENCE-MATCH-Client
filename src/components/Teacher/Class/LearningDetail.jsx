@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
-//import { useNavigate } from "react-router-dom";
 import styled from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import DatePicker from "react-datepicker";
 import { faArrowRotateLeft, faSliders } from "@fortawesome/free-solid-svg-icons";
 import { ko } from "date-fns/locale/ko";
-import useGetStudentSummary from "../../../libs/apis/Teacher/Class/postGetStudentSummary";
+import useGetStudentSummary from "../../../libs/apis/Teacher/Management/postGetStudentSummary";
 
 const LearningDetail = ({ studentId }) => {
   const { summaryData, getSummary } = useGetStudentSummary();
@@ -61,6 +60,7 @@ const LearningDetail = ({ studentId }) => {
 
     const adjustedDateTo = addOneDay(dateTo);
     getSummary(studentId, dateFrom, adjustedDateTo);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [studentId, dateFrom, dateTo]);
   /**{
         "assignQuestionTotalNum": 3,
@@ -198,18 +198,26 @@ const LearningDetail = ({ studentId }) => {
             ))}
           </LD.ListHeader>
           <LD.ListContainer>
-            {summaryData.solvedAQDto.map((paper, index) => (
-              <LD.QuestionPaperLine key={index}>
-                <LD.CellBox $width={widths[0]} $isTitle={true}>
-                  <LD.PaperTitleLine>
-                    {paper.title}
-                    {paper.category === "MULTIPLE" && <LD.AutoEvaluateBox>자동채점</LD.AutoEvaluateBox>}
-                  </LD.PaperTitleLine>
+            {summaryData.solvedAQDto.length === 0 ? (
+              <LD.EmptyLine>
+                <LD.CellBox $width={68.5}>
+                  <LD.PaperTitleLine>선택 기간에 출제된 풀이 완료 학습지가 없습니다.</LD.PaperTitleLine>
                 </LD.CellBox>
-                <LD.CellBox $width={widths[1]}>{paper.questionNum}문제</LD.CellBox>
-                <LD.CellBox $width={widths[2]}>{paper.correctPercent}점</LD.CellBox>
-              </LD.QuestionPaperLine>
-            ))}
+              </LD.EmptyLine>
+            ) : (
+              summaryData.solvedAQDto.map((paper, index) => (
+                <LD.QuestionPaperLine key={index}>
+                  <LD.CellBox $width={widths[0]} $isTitle={true}>
+                    <LD.PaperTitleLine>
+                      {paper.title}
+                      {paper.category === "MULTIPLE" && <LD.AutoEvaluateBox>자동채점</LD.AutoEvaluateBox>}
+                    </LD.PaperTitleLine>
+                  </LD.CellBox>
+                  <LD.CellBox $width={widths[1]}>{paper.questionNum}문제</LD.CellBox>
+                  <LD.CellBox $width={widths[2]}>{paper.correctPercent}점</LD.CellBox>
+                </LD.QuestionPaperLine>
+              ))
+            )}
           </LD.ListContainer>
         </LD.Completes>
         <LD.NotCompletes>
@@ -218,21 +226,29 @@ const LearningDetail = ({ studentId }) => {
               <LD.Title>미완료 학습지</LD.Title>
             </LD.LinedTitleLine>
             <LD.ListContainer>
-              {summaryData.notSolvedAQDto.map((paper, index) => (
-                <LD.QuestionPaperLine key={index}>
-                  <LD.CellBox $width={32} $isTitle={true}>
-                    <LD.PaperTitleLine>
-                      {cutLongText(paper.title, 14)}
-                      {paper.category === "MULTIPLE" && <LD.AutoEvaluateBox>자동채점</LD.AutoEvaluateBox>}
-                    </LD.PaperTitleLine>
+              {summaryData.notSolvedAQDto.length === 0 ? (
+                <LD.EmptyLine>
+                  <LD.CellBox $width={42}>
+                    <LD.PaperTitleLine>선택 기간에 출제된 미완료 학습지가 없습니다.</LD.PaperTitleLine>
                   </LD.CellBox>
-                  <LD.CellBox $width={10}>
-                    <LD.TagBox $colored={paper.assignStatus === "WAITING"}>
-                      {paper.assignStatus === "WAITING" ? "미제출" : "채점 대기"}
-                    </LD.TagBox>
-                  </LD.CellBox>
-                </LD.QuestionPaperLine>
-              ))}
+                </LD.EmptyLine>
+              ) : (
+                summaryData.notSolvedAQDto.map((paper, index) => (
+                  <LD.QuestionPaperLine key={index}>
+                    <LD.CellBox $width={32} $isTitle={true}>
+                      <LD.PaperTitleLine>
+                        {cutLongText(paper.title, 14)}
+                        {paper.category === "MULTIPLE" && <LD.AutoEvaluateBox>자동채점</LD.AutoEvaluateBox>}
+                      </LD.PaperTitleLine>
+                    </LD.CellBox>
+                    <LD.CellBox $width={10}>
+                      <LD.TagBox $colored={paper.assignStatus === "WAITING"}>
+                        {paper.assignStatus === "WAITING" ? "미제출" : "채점 대기"}
+                      </LD.TagBox>
+                    </LD.CellBox>
+                  </LD.QuestionPaperLine>
+                ))
+              )}
             </LD.ListContainer>
           </LD.Papers>
           <LD.Quizs>
@@ -240,14 +256,22 @@ const LearningDetail = ({ studentId }) => {
               <LD.Title>제출한 1:1질문</LD.Title>
             </LD.LinedTitleLine>
             <LD.ListContainer>
-              {summaryData.solvedPTDto.map((quiz, index) => (
-                <LD.QuestionPaperLine key={index}>
-                  <LD.CellBox $width={32} $isTitle={true}>
-                    <LD.PaperTitleLine>{cutLongText(quiz.question, 20)}</LD.PaperTitleLine>
+              {summaryData.solvedPTDto.length === 0 ? (
+                <LD.EmptyLine>
+                  <LD.CellBox $width={42}>
+                    <LD.PaperTitleLine>선택 기간에 제출된 1:1질문이 없습니다.</LD.PaperTitleLine>
                   </LD.CellBox>
-                  <LD.CellBox $width={10}>제출됨</LD.CellBox>
-                </LD.QuestionPaperLine>
-              ))}
+                </LD.EmptyLine>
+              ) : (
+                summaryData.solvedPTDto.map((quiz, index) => (
+                  <LD.QuestionPaperLine key={index}>
+                    <LD.CellBox $width={32} $isTitle={true}>
+                      <LD.PaperTitleLine>{cutLongText(quiz.question, 20)}</LD.PaperTitleLine>
+                    </LD.CellBox>
+                    <LD.CellBox $width={10}>제출됨</LD.CellBox>
+                  </LD.QuestionPaperLine>
+                ))
+              )}
             </LD.ListContainer>
           </LD.Quizs>
         </LD.NotCompletes>
@@ -427,7 +451,7 @@ const LD = {
     height: 53rem;
     overflow-y: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 0rem;
@@ -446,12 +470,18 @@ const LD = {
       background: ${({ theme }) => theme.colors.mainColor};
     }
   `,
-  QuestionPaperLine: styled.article`
-    height: 7rem;
+  EmptyLine: styled.article`
+    height: 6rem;
     display: flex;
     flex-direction: row;
     align-items: center;
-    border-block: 0.005rem solid ${({ theme }) => theme.colors.gray10};
+  `,
+  QuestionPaperLine: styled.article`
+    height: 6rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    border-bottom: 0.005rem solid ${({ theme }) => theme.colors.gray10};
   `,
   CellBox: styled.div`
     width: ${({ $width }) => `${$width}rem`};
@@ -505,8 +535,8 @@ const DATEFILTER = {
     position: absolute;
 
     z-index: 5; /* Ensure the dropdown is above other elements */
-    margin-left: 32.5rem;
-    margin-top: 6rem;
+    margin-left: 60.5rem;
+    margin-top: 7rem;
     background: white;
     border: 0.02rem solid ${({ theme }) => theme.colors.brightGray};
     border-radius: 0.5rem;
@@ -517,16 +547,16 @@ const DATEFILTER = {
   Title: styled.div`
     display: flex;
     align-items: center;
+    justify-content: center;
     width: 50rem;
-    height: 5rem;
-    padding-left: 2rem;
+    height: 4rem;
     margin-top: 1rem;
     font-size: 1.75rem;
     font-weight: 600;
   `,
   FilterLine: styled.div`
     width: 50rem;
-    height: 6rem;
+    height: 5.5rem;
     display: flex;
     align-items: center;
     font-size: 1.75rem;

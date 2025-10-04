@@ -1,13 +1,16 @@
 import { useState, useEffect } from "react";
 import RegistStudent from "./RegistStudent";
 import UpdateStudent from "./UpdateStudent";
-import { getCookie } from "../../../libs/cookie";
-import Axios from "axios";
 import styled from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBan, faCaretDown, faCheck, faMagnifyingGlass, faUser, faXmark } from "@fortawesome/free-solid-svg-icons";
 
+import useGetStudents from "../../../libs/apis/Teacher/Management/useGetStudents";
+import useDeleteStudent from "../../../libs/apis/Teacher/Management/Student/useDeleteStudent";
+
 const ManageStudent = () => {
+  const { isLoading, receivedStudents, getStudents } = useGetStudents();
+  const { deleteStudent } = useDeleteStudent();
   const [modalOpen, setModalOpen] = useState(false);
   const [updateModalOpen, setUpdateModalOpen] = useState(false);
   const [students, setStudents] = useState([]);
@@ -17,6 +20,24 @@ const ManageStudent = () => {
   const [searchName, setSearchName] = useState("");
   const [selectedStudPhoneNumber, setSelectedStudPhoneNumbers] = useState([]);
 
+  useEffect(() => {
+    getStudents();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (receivedStudents.length > 0) {
+      let sortedStudents = [...receivedStudents];
+      sortedStudents.sort((a, b) => b.id - a.id);
+      sortedStudents = sortedStudents.map((student) => ({
+        ...student,
+        selected: false,
+      }));
+      setStudents(sortedStudents);
+      setSelectedStudPhoneNumbers([]);
+    }
+  }, [receivedStudents]);
+
   const schoolOptions = [`전체`, "초", "중", "고"];
   const changeSchool = (e) => {
     setSearchGrade(e.target.value);
@@ -25,54 +46,22 @@ const ManageStudent = () => {
     setModalOpen(true);
   };
 
-  const closeModal = () => {
+  const closeModal = async () => {
     setModalOpen(false);
-    init();
+    await getStudents();
   };
 
   const openUpdate = () => {
     setUpdateModalOpen(true);
   };
-  const closeUpdate = () => {
+  const closeUpdate = async () => {
     setUpdateModalOpen(false);
-    init();
+    await getStudents();
   };
-
-  const init = async () => {
-    try {
-      const accessToken = getCookie("aToken");
-      const url = "https://www.science-match.p-e.kr/teacher/students";
-
-      const response = await Axios.get(url, {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      });
-      let sortedStudents = [...response.data.data];
-      sortedStudents.sort((a, b) => b.id - a.id);
-      sortedStudents = sortedStudents.map((student) => ({
-        ...student,
-        selected: false,
-      }));
-      setStudents(sortedStudents);
-      setSelectedStudPhoneNumbers([]);
-    } catch (error) {
-      // API 요청이 실패한 경우
-      alert("학생 정보를 불러오지 못했습니다.");
-      console.error("API 요청 실패:", error.response.data.code, error.response.data.message);
-      if (error.response.data.message === "만료된 액세스 토큰입니다.") {
-        alert("다시 로그인 해주세요");
-      }
-    }
-  };
-
-  useEffect(() => {
-    init();
-  }, []);
 
   const selectStud = (phoneNum) => {
     let tempStuds = [...students];
-    tempStuds.map((stud) => {
+    tempStuds.forEach((stud) => {
       if (stud.phoneNum === phoneNum) stud.selected = !stud.selected;
     });
     setStudents(tempStuds);
@@ -127,6 +116,7 @@ const ManageStudent = () => {
         break;
     }
     setStudents(sortedStudents);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sortOption]);
 
   const [studentsToRender, setStudentsToRender] = useState([]);
@@ -143,35 +133,17 @@ const ManageStudent = () => {
   }, [students, searchDeleted, searchGrade, searchName]);
 
   const deleteStd = async (phoneNum) => {
-    try {
-      const accessTokenForD = await getCookie("aToken");
-      const url = `https://www.science-match.p-e.kr/teacher/student/delete?phoneNum=${phoneNum}`;
-
-      await Axios.delete(url, {
-        headers: {
-          Authorization: `Bearer ${accessTokenForD}`,
-        },
-      });
-
-      closeModal();
-    } catch (error) {
-      // API 요청이 실패한 경우
-      console.error("API 요청 실패:", error.response.data.code, error.response.data.message, "|", error.response);
-    }
+    if (await deleteStudent(phoneNum)) closeModal();
   };
 
   const deselectAll = () => {
     let tempStuds = [...students];
-    tempStuds.map((stud) => {
-      stud.selected = false;
-    });
+    tempStuds.forEach((stud) => (stud.selected = false));
     setStudents(tempStuds);
     setSelectedStudPhoneNumbers([]);
   };
   const deleteAll = () => {
-    selectedStudPhoneNumber.map((pNum) => {
-      deleteStd(pNum);
-    });
+    selectedStudPhoneNumber.forEach((pNum) => deleteStd(pNum));
     alert(`학생 ${selectedStudPhoneNumber.length}명이 퇴원처리 되었습니다.`);
     deselectAll();
   };
@@ -298,36 +270,46 @@ const ManageStudent = () => {
           ))}
         </MSTUD.ListHeader>
         <MSTUD.ListContainer $shorten={selectedStudPhoneNumber.length > 0}>
-          {studentsToRender.map((student, index) => (
-            <MSTUD.QuestionPaperLine key={index}>
-              <MSTUD.CellBox
-                $width={widths[0]}
-                onClick={() => {
-                  selectStud(student.phoneNum);
-                }}
-              >
-                <MSTUD.CheckBox $isChecked={student.selected}>
-                  {1 === 1 ? <FontAwesomeIcon icon={faCheck} /> : ""}
-                </MSTUD.CheckBox>
-              </MSTUD.CellBox>
-              <MSTUD.CellBox $width={widths[1]}>{student.grade}</MSTUD.CellBox>
-              <MSTUD.CellBox $width={widths[2]}>{student.deleted ? `퇴원` : `재원`}</MSTUD.CellBox>
-              <MSTUD.CellBox $width={widths[3]}>{student.name}</MSTUD.CellBox>
-              <MSTUD.CellBox $width={widths[4]}>{toDashNum(student.phoneNum)}</MSTUD.CellBox>
-              <MSTUD.CellBox $width={widths[5]}>{toDashNum(student.parentNum)}</MSTUD.CellBox>
-              <MSTUD.CellBox $width={widths[6]}>
-                <MSTUD.InnerBtn
-                  $width={8}
+          {isLoading ? (
+            <MSTUD.QuestionPaperLine style={{ border: "none" }}>
+              <MSTUD.CellBox $width={135}>조회 중입니다...</MSTUD.CellBox>
+            </MSTUD.QuestionPaperLine>
+          ) : studentsToRender.length === 0 ? (
+            <MSTUD.QuestionPaperLine style={{ border: "none" }}>
+              <MSTUD.CellBox $width={135}>조회 결과가 없습니다</MSTUD.CellBox>
+            </MSTUD.QuestionPaperLine>
+          ) : (
+            studentsToRender.map((student, index) => (
+              <MSTUD.QuestionPaperLine key={index}>
+                <MSTUD.CellBox
+                  $width={widths[0]}
                   onClick={() => {
-                    openUpdate();
-                    setThisStd(student);
+                    selectStud(student.phoneNum);
                   }}
                 >
-                  상세
-                </MSTUD.InnerBtn>
-              </MSTUD.CellBox>
-            </MSTUD.QuestionPaperLine>
-          ))}
+                  <MSTUD.CheckBox $isChecked={student.selected}>
+                    <FontAwesomeIcon icon={faCheck} />
+                  </MSTUD.CheckBox>
+                </MSTUD.CellBox>
+                <MSTUD.CellBox $width={widths[1]}>{student.grade}</MSTUD.CellBox>
+                <MSTUD.CellBox $width={widths[2]}>{student.deleted ? `퇴원` : `재원`}</MSTUD.CellBox>
+                <MSTUD.CellBox $width={widths[3]}>{student.name}</MSTUD.CellBox>
+                <MSTUD.CellBox $width={widths[4]}>{toDashNum(student.phoneNum)}</MSTUD.CellBox>
+                <MSTUD.CellBox $width={widths[5]}>{toDashNum(student.parentNum)}</MSTUD.CellBox>
+                <MSTUD.CellBox $width={widths[6]}>
+                  <MSTUD.InnerBtn
+                    $width={8}
+                    onClick={() => {
+                      openUpdate();
+                      setThisStd(student);
+                    }}
+                  >
+                    상세
+                  </MSTUD.InnerBtn>
+                </MSTUD.CellBox>
+              </MSTUD.QuestionPaperLine>
+            ))
+          )}
         </MSTUD.ListContainer>
         {selectedStudPhoneNumber.length > 0 ? (
           <MSTUD.BottomLine>
@@ -433,7 +415,7 @@ const MSTUD = {
   ListContainer: styled.div`
     overflow-y: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     height: ${({ $shorten }) => (!$shorten ? `68.5rem` : `60.5rem`)};
     &::-webkit-scrollbar {
@@ -454,11 +436,11 @@ const MSTUD = {
     }
   `,
   QuestionPaperLine: styled.article`
-    height: 7rem;
+    height: 6rem;
     display: flex;
     flex-direction: row;
     align-items: center;
-    border-block: 0.005rem solid ${({ theme }) => theme.colors.gray10};
+    border-bottom: 0.005rem solid ${({ theme }) => theme.colors.gray10};
   `,
   CellBox: styled.div`
     width: ${({ $width }) => `${$width}rem`};

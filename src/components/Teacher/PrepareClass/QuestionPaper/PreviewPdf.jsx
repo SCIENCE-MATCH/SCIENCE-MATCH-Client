@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import styled, { css } from "styled-components";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
@@ -43,7 +43,7 @@ const PDFViewer = ({ closeModal, paper }) => {
     });
 
     const mergedPdfBytes = await existingPdf.save();
-    const fileTitle = `${paper.title}_문제지`;
+    const fileTitle = `${paper.title}`;
     const blob = new Blob([mergedPdfBytes], { type: "application/pdf" });
     saveAs(blob, `${fileTitle}.pdf`);
   };
@@ -96,7 +96,7 @@ const PDFViewer = ({ closeModal, paper }) => {
                 }
               }}
             />
-            / {numPages}
+            / {numPages || `?`}
           </VIEWPDF.PageInputBox>
           <MODAL.DownloadBtn onClick={handleDownload}>다운로드</MODAL.DownloadBtn>
         </MODAL.BtnLine>
@@ -122,9 +122,8 @@ const MODAL = {
   `,
   Modal: styled.div`
     background: white;
-    border-radius: 5px;
+    border-radius: 0.5rem;
     box-shadow: 0 0 1rem rgba(0, 0, 0, 0.3);
-    position: relative;
     width: 59rem;
     min-height: 20rem;
     height: 89rem;

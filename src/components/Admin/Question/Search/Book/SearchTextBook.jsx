@@ -3,8 +3,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleExclamation } from "@fortawesome/free-solid-svg-icons";
 import SearchBookModal from "./SearchBookModal";
 import { useEffect, useState } from "react";
-import useGetBookQuestion from "../../../../../libs/hooks/Teacher/Management/useGetBookQuestion";
-import useDeleteQuestion from "../../../../../libs/apis/Admin/deleteQuestion";
+import useGetBookQuestion from "../../../../../libs/apis/Teacher/Question/TextBook/useGetBookQuestion";
+import useDeleteQuestion from "../../../../../libs/apis/Admin/Question/Normal/deleteQuestion";
 import WarningModal from "../../../Concept/WarningModal";
 
 const SearchTextBook = ({
@@ -49,6 +49,7 @@ const SearchTextBook = ({
   useEffect(() => {
     if (currentPage === null) setQuesToRender([]);
     else getBookQuestion(selectedBook.bookId, currentPage);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentPage]);
   useEffect(() => {
     if (bookQuestions.length > 0) setQuesToRender(bookQuestions);
@@ -271,7 +272,7 @@ const RQ = {
     padding-right: 0rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;
@@ -320,7 +321,7 @@ const RQ = {
     padding-right: 0rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;

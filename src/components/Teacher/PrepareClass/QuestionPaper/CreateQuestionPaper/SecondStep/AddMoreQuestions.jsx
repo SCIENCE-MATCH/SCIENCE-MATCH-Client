@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import styled from "styled-components";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
-import usePostGetQuestions from "../../../../../../libs/apis/Teacher/Prepare/postGetQuestions";
+import usePostGetQuestions from "../../../../../../libs/apis/Teacher/Question/postGetQuestions";
 
 const AddMoreQuestions = ({
   selectedQuestions,
@@ -26,7 +26,7 @@ const AddMoreQuestions = ({
 
   const addAll = () => {
     const tempArr = [...selectedQuestions];
-    newQuestions.map((ques) => {
+    newQuestions.forEach((ques) => {
       tempArr.push(ques);
     });
     setSelectedQuestions(tempArr);
@@ -43,7 +43,7 @@ const AddMoreQuestions = ({
   };
 
   useEffect(() => {
-    handleGetMoreQuestions();
+    handleGetMoreQuestions(); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -151,7 +151,7 @@ const PQ = {
     padding-left: 1.5rem;
     padding-top: 1.5rem;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem; /* 세로 스크롤바의 너비 */
