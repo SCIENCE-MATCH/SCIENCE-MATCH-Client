@@ -12,6 +12,7 @@ import ManageTeam from "../components/Teacher/Management/ManageTeam.jsx";
 import StudentsAndTeams from "../components/Teacher/Class/StudentsAndTeams.jsx";
 import ClassQuestionPaper from "../components/Teacher/Class/QuesPaper/QuestionPaper.jsx";
 import { useNavigate } from "react-router";
+import { removeCookie } from "../libs/cookie.js";
 
 const Teacher = () => {
   const navigate = useNavigate();
@@ -22,6 +23,9 @@ const Teacher = () => {
   const isMobile = /iPhone|iPod|Android/i.test(navigator.userAgent);
   if (isMobile) {
     alert("이 페이지는 모바일에서 접근할 수 없습니다.");
+    removeCookie("role");
+    removeCookie("aToken");
+    removeCookie("rToken");
     navigate("/"); // 리다이렉트할 페이지 경로
   }
   useEffect(() => {

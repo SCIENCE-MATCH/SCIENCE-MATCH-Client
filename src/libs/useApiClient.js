@@ -1,5 +1,5 @@
 import axios from "axios";
-import { getCookie, setCookie } from "./cookie"; // 쿠키 관리 유틸리티 함수
+import { getCookie, removeCookie, setCookie } from "./cookie"; // 쿠키 관리 유틸리티 함수
 
 const useApiClient = () => {
   const apiClient = axios.create({
@@ -30,6 +30,9 @@ const useApiClient = () => {
       return newAccessToken;
     } catch (error) {
       console.error("Unable to refresh token", error);
+      removeCookie("aToken");
+      removeCookie("rToken");
+      removeCookie("role");
       throw error;
     }
   };

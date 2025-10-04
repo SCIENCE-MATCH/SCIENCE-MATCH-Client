@@ -31,7 +31,13 @@ function LogIn() {
         setCookie("aToken", `${response.data.data.accessToken}`);
         setCookie("rToken", `${response.data.data.refreshToken}`);
 
-        loginId === "hyh12100863@gmail.com" ? navigate("/admin") : navigate("/teacher");
+        if (loginId === "hyh12100863@gmail.com") {
+          setCookie("role", "admin");
+          navigate("/admin");
+        } else {
+          setCookie("role", "teacher");
+          navigate("/teacher");
+        }
       })
       .catch((error) => {
         if (error.code === "ERR_BAD_RESPONSE") {
@@ -57,6 +63,8 @@ function LogIn() {
         setLoginPw("");
         setCookie("aToken", `${response.data.data.accessToken}`);
         setCookie("rToken", `${response.data.data.refreshToken}`);
+
+        setCookie("role", "student");
         navigate("/student");
       })
       .catch((error) => {
@@ -221,7 +229,7 @@ const LI = {
       width: 80%;
       height: 6rem;
       border-radius: 1.5rem;
-      font-size: 2.25rem;
+      font-size: 2rem;
     }
   `,
   SignUpBtn: styled.button`

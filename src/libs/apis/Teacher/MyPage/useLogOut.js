@@ -9,12 +9,17 @@ const useLogOut = () => {
     apiClient
       .post(`/auth/logout`)
       .then(() => {
-        removeCookie("refreshToken");
+        removeCookie("role");
+        removeCookie("aToken");
+        removeCookie("rToken");
         navigate("/");
       })
       .catch((error) => {
         console.error("API 요청 실패:", error.response);
         alert("로그아웃 실패.");
+        removeCookie("role");
+        removeCookie("aToken");
+        removeCookie("rToken");
         navigate("/");
       });
   };

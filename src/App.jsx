@@ -1,6 +1,6 @@
 import { ThemeProvider } from "styled-components";
 import theme from "./style/theme";
-import Router from "./routes/Router";
+import Router from "./Router";
 import GlobalStyle from "./style/GlobalStyle";
 
 function App() {

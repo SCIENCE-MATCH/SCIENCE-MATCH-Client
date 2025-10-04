@@ -8,7 +8,9 @@ const StudMyPage = ({ handleClickChangePW }) => {
 
   const navigate = useNavigate();
   const handleClickLogoutBtn = () => {
+    removeCookie("role");
     removeCookie("aToken");
+    removeCookie("rToken");
     navigate("/");
   };
 
