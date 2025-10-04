@@ -12,9 +12,9 @@ const usePostAddMock = () => {
         subjectNum: subjectNum,
         publisher: publisher,
       })
-      .then((res) => {})
+      .then()
       .catch((err) => {
-        console.log(err);
+        console.error(err);
       });
   };
 

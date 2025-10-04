@@ -12,7 +12,7 @@ const useGetBookChaper = () => {
         const newArr = res.data.data;
         setBookChapters(newArr);
       })
-      .catch((err) => console.log(err));
+      .catch((err) => console.error(err));
   };
 
   return { bookChapters, getBookChapters };

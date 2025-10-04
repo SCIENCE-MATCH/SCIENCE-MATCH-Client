@@ -32,7 +32,6 @@ const WrongByDate = ({ papers, setSelectedConceptList, setSelectedQuestionList, 
       ...new Set(selectedWrongQuestions.flatMap((paper) => paper.questions.map((ques) => ques.chapterId))),
     ].sort((a, b) => a - b);
     setSelectedConceptList(uniqueSortedConceptList);
-    console.log("uniqueSortedConceptList", uniqueSortedConceptList);
 
     const uniqueSortedQuestionList = Array.from(
       new Map(selectedWrongQuestions.flatMap((paper) => paper.questions).map((obj) => [obj.questionId, obj])).values()
@@ -59,7 +58,6 @@ const RangeCalendar = ({ selectedRange, setSelectedRange }) => {
   const thisMonth = new Date(today.getFullYear(), today.getMonth(), 1);
   const lastMonth = new Date(thisMonth.getFullYear(), thisMonth.getMonth() - 1, 1);
 
-  console.log((selectedRange.from === selectedRange.to) & (selectedRange.from !== null));
   const [firstMonth, setFirstMonth] = useState(
     (selectedRange.from === selectedRange.to) & (selectedRange.from !== null)
       ? new Date(selectedRange.to.getFullYear(), selectedRange.to.getMonth() - 1, 1)

@@ -10,7 +10,7 @@ const usePostGetWrong = () => {
       .then((res) => {
         setData(res.data.data);
       })
-      .catch((err) => console.log(err));
+      .catch((err) => console.error(err));
   };
 
   return { wrongQuestions, postGetWrong };

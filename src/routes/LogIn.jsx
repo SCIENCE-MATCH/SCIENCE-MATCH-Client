@@ -74,20 +74,6 @@ function LogIn() {
     setLoginPw("");
   }, []);
 
-  const setStud = () => {
-    setLoginId("01087654321");
-    setLoginPw("01087654321");
-  };
-
-  const setTeacher = () => {
-    //setLoginId("testpark01@gmail.com"); //
-    setLoginId("science@gmail.com");
-    setLoginPw("test1234");
-  };
-  const setAdmin = () => {
-    setLoginId("hyh12100863@gmail.com");
-    setLoginPw("hyh12100863@");
-  };
   return (
     <LI.Wrapper>
       <LI.MainContent onSubmit={onLoginSubmit}>
@@ -128,18 +114,6 @@ function LogIn() {
             Log In
           </LI.RoundBtn>
         </LI.SubmitContainer>
-        {/*이 아래 지우면 됨 */}
-        <LI.OptionContainer>
-          <LI.OptionBtn type="reset" onClick={setStud}>
-            Student
-          </LI.OptionBtn>
-          <LI.OptionBtn type="reset" onClick={setTeacher}>
-            Teacher
-          </LI.OptionBtn>
-          <LI.OptionBtn type="reset" onClick={setAdmin}>
-            Admin
-          </LI.OptionBtn>
-        </LI.OptionContainer>
       </LI.MainContent>
     </LI.Wrapper>
   );

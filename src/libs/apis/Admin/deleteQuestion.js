@@ -6,8 +6,8 @@ const useDeleteQuestion = () => {
   const deleteQuestion = async (id) => {
     await apiClient
       .delete(`/admin/question?questionId=${id}`)
-      .then((res) => {})
-      .catch((err) => console.log(err));
+      .then()
+      .catch((err) => console.error(err));
   };
 
   return { deleteQuestion };

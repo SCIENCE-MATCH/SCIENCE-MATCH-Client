@@ -14,7 +14,6 @@ const SecondStepOfWrong = ({
   selectedChapters,
   quesTypes,
 }) => {
-  console.log("selectedQuestions", selectedQuestions);
   const [questionMenu, setQuestionMenu] = useState("summary");
   const [numberOfQuestions, setNumberOfQues] = useState({ 하: 0, 중하: 0, 중: 0, 중상: 0, 상: 0 });
 

@@ -14,10 +14,9 @@ const usePostQuestionPaper = () => {
         })
         .then((res) => {
           // 데이터 들어오면 확인용으로 남겨둠 -> 확인한 뒤에 지울 예정
-          console.log(res);
           handleClickedCloseBtn();
         })
-        .catch((err) => console.log(err));
+        .catch((err) => console.error(err));
     } else {
       alert("답을 모두 입력해주세요.");
     }

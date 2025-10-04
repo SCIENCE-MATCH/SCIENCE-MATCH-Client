@@ -9,8 +9,8 @@ const usePostGradeQuestion = () => {
         answerId: id,
         rightAnswer: isRight,
       })
-      .then((res) => {})
-      .catch((err) => console.log(err));
+      .then()
+      .catch((err) => console.error(err));
   };
 
   return { postGradeQuestion };

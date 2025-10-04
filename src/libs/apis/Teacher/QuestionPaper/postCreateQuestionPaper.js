@@ -57,7 +57,7 @@ const usePostCreateQuestionPaper = () => {
         return res.data.data;
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
         return null;
       });
     return newPaperId;

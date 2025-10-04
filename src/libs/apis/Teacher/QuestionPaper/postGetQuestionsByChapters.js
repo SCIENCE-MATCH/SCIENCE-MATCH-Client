@@ -19,7 +19,6 @@ const usePostGetQuestionsPerChapter = () => {
     try {
       const res = await apiClient.post(url, {});
       const newArr = res.data.data.sort((a, b) => a.chapterId - b.chapterId);
-      console.log(newArr);
       setQuestions(newArr);
       return newArr;
     } catch (err) {

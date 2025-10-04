@@ -16,7 +16,7 @@ const useGetTeams = () => {
           .sort((a, b) => b.id - a.id);
         setData(newArr);
       })
-      .catch((err) => console.log(err));
+      .catch((err) => console.error(err));
   };
 
   return { receivedTeams, getTeams };

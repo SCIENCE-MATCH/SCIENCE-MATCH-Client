@@ -19,11 +19,10 @@ const usePostLookupMock = () => {
           year: 2024},
           {...}
       */
-        console.log(newArr);
         setData(newArr);
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
       });
   };
 

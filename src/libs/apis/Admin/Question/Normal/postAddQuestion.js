@@ -39,7 +39,7 @@ const usePostAddQuestion = () => {
         alert("문제를 성공적으로 추가했습니다.");
       })
       .catch((error) => {
-        console.log(error);
+        console.error(error);
       });
   };
 

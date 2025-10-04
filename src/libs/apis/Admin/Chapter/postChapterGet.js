@@ -17,7 +17,7 @@ const useGetChapters = () => {
         setChapters(newArr);
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
         setChapters([
           {
             id: null,

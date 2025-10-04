@@ -49,7 +49,7 @@ const usePostGetAllQuizs = () => {
       tempQuizs.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
       setQuizs(tempQuizs);
     } catch (err) {
-      console.log(err);
+      console.error(err);
     }
   };
 

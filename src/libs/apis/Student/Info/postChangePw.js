@@ -10,7 +10,7 @@ const usePostChangePw = () => {
           alert(res.data.message);
           handleModal();
         })
-        .catch((err) => console.log(err));
+        .catch((err) => console.error(err));
     } else {
       newPw !== checkedPw
         ? alert("입력하신 새로운 비밀번호와 비밀번호 확인이 일치하지 않습니다.")

@@ -153,9 +153,7 @@ const ReportPage = ({ studentInfo }) => {
   };
 
   const deselectAll = () => {
-    let tempReports = [...reports].map((report) => ({ ...report, selected: false }));
-    console.log(tempReports);
-    setReports(tempReports);
+    setReports([...reports].map((report) => ({ ...report, selected: false })));
     setSelectedReportIds([]);
   };
 

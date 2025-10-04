@@ -62,7 +62,6 @@ const ByChapter = ({ mockList, setMockList, mockChapters, setMockChapters, setSe
     const updatedChapters = mockChapters.map((chapter) => updateChapterSelection(chapter, thisChap.id, isSelecting));
 
     const selectedChapters = collectSelectedChapters(updatedChapters);
-    console.log("Selected Chapters:", selectedChapters);
     setMockChapters(updatedChapters);
     setSelectedChapters(selectedChapters);
   };

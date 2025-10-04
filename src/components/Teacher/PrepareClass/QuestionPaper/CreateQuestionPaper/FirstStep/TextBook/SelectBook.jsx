@@ -241,7 +241,6 @@ const SelectBook = ({
   const attributes = ["학년", "교재명", "판수", "출판사"];
   const widths = [10, 52, 8, 15];
 
-  console.log(booksToRender);
   if (selectedBook === null)
     return (
       <SELECTBOOK.BookSection>

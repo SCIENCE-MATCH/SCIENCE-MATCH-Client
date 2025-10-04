@@ -15,11 +15,10 @@ const usePostGetMockIds = () => {
       })
       .then((res) => {
         const newArr = res.data.data;
-        console.log(newArr);
         setData(newArr);
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
       });
   };
 

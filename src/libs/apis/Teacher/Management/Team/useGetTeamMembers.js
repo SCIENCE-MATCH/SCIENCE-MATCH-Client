@@ -12,7 +12,7 @@ const useGetTeamMembers = () => {
         const newArr = res.data.data.allStudents;
         setData(newArr);
       })
-      .catch((err) => console.log(err));
+      .catch((err) => console.error(err));
   };
 
   return { receivedTeamMembers, getTeamMembers };

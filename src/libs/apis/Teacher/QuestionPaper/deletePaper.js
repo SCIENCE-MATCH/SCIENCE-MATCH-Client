@@ -6,8 +6,8 @@ const useDeletePaper = () => {
   const deletePaper = async (id) => {
     await apiClient
       .post(`/teacher/question-paper/delete`, [id])
-      .then((res) => {})
-      .catch((err) => console.log(err));
+      .then()
+      .catch((err) => console.error(err));
   };
 
   return { deletePaper };

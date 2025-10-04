@@ -37,7 +37,6 @@ const SearchNormal = ({ chapToSearch }) => {
   const [category, setCategory] = useState(categoryOption[0]);
 
   useEffect(() => {
-    console.log(chapToSearch);
     if (chapToSearch.id !== null) {
       postGetQuestion(chapToSearch.id, selectedDifficulty, category);
     } else setQuestionSet([]);

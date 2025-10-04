@@ -12,7 +12,7 @@ const usePostPresentPaper = () => {
       .then((res) => {
         alert("출제 완료!");
       })
-      .catch((err) => console.log(err));
+      .catch((err) => console.error(err));
   };
 
   return { postPresentPaper };

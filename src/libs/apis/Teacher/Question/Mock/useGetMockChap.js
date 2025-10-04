@@ -12,7 +12,7 @@ const useGetMockChap = () => {
         const newArr = res.data.data;
         setData(newArr);
       })
-      .catch((err) => console.log(err));
+      .catch((err) => console.error(err));
   };
 
   return { recievedChaps, getMockChap };

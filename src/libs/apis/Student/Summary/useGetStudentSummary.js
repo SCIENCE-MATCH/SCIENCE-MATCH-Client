@@ -17,7 +17,7 @@ const useGetStudentSummary = () => {
     await apiClient
       .get("/student/summary")
       .then((res) => setData(res.data.data))
-      .catch((err) => console.log(err));
+      .catch((err) => console.error(err));
   };
 
   useEffect(() => {

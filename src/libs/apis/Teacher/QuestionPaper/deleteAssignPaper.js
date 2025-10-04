@@ -6,8 +6,8 @@ const useDeleteAssignPaper = () => {
   const deleteAssignPaper = async (assignQuestionId) => {
     await apiClient
       .delete(`/teacher/assign-question-paper/${assignQuestionId}`)
-      .then((res) => {})
-      .catch((err) => console.log(err));
+      .then()
+      .catch((err) => console.error(err));
   };
 
   return { deleteAssignPaper };

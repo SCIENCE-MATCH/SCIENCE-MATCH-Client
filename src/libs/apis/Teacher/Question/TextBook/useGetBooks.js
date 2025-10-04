@@ -13,7 +13,7 @@ const useGetBooks = () => {
         newArr.sort((a, b) => (a.id > b.id ? 1 : -1));
         setBooks(newArr);
       })
-      .catch((err) => console.log(err));
+      .catch((err) => console.error(err));
   };
 
   useEffect(() => {

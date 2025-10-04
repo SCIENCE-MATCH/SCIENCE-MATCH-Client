@@ -20,7 +20,7 @@ const usePostGetQuesByNum = () => {
           ]);
           return res.data.data;
         } catch (err) {
-          console.log(err);
+          console.error(err);
           return [];
         }
       });
@@ -38,7 +38,7 @@ const usePostGetQuesByNum = () => {
       });
       setData(tempData);
     } catch (err) {
-      console.log(err);
+      console.error(err);
     }
   };
 

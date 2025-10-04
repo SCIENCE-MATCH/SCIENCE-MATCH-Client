@@ -12,7 +12,7 @@ const useGetLevelRatio = () => {
         const newArr = res.data.data;
         setLevels(newArr);
       })
-      .catch((err) => console.log(err));
+      .catch((err) => console.error(err));
   };
 
   return { originalLevels, getLevelRatio };

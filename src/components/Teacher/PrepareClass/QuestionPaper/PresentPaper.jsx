@@ -64,8 +64,6 @@ const PresentPaper = ({ closeModal, paper, paperIds }) => {
   }, [receivedTeams]);
 
   const presentPapers = async () => {
-    console.log("selectedStudIds", selectedStudIds);
-    console.log("paperIds", paperIds);
     await postPresentPaper(selectedStudIds, paperIds);
     closeModal();
   };

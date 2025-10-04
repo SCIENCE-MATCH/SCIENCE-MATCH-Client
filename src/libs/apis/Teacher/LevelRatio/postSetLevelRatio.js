@@ -5,8 +5,8 @@ const usePostSetRatios = () => {
   const postSetRatios = async (ratios) => {
     await apiClient
       .post(`/teacher/level`, ratios)
-      .then((res) => {})
-      .catch((err) => console.log(err));
+      .then()
+      .catch((err) => console.error(err));
   };
 
   return { postSetRatios };

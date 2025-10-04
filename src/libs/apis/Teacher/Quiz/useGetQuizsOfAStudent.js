@@ -18,7 +18,7 @@ const useGetQuizOfOne = () => {
         setLoadingQuizs(false);
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
       });
   };
 

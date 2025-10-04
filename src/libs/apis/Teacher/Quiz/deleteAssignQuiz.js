@@ -6,8 +6,8 @@ const useDeleteAssignQuiz = () => {
   const deleteAssignQuiz = async (paperTestId) => {
     await apiClient
       .delete(`/teacher/assign-paper-test/${paperTestId}`)
-      .then((res) => {})
-      .catch((err) => console.log(err));
+      .then()
+      .catch((err) => console.error(err));
   };
 
   return { deleteAssignQuiz };

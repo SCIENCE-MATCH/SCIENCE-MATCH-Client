@@ -12,7 +12,7 @@ const useGetBookQuestion = () => {
         const newArr = res.data.data;
         setQuestions(newArr);
       })
-      .catch((err) => console.log(err));
+      .catch((err) => console.error(err));
   };
 
   return { bookQuestions, getBookQuestion };

@@ -14,7 +14,7 @@ const useGetReports = () => {
           .sort((a, b) => b.createdAt - a.createdAt);
         setData(newArr);
       })
-      .catch((err) => console.log(err));
+      .catch((err) => console.error(err));
   };
 
   useEffect(() => {

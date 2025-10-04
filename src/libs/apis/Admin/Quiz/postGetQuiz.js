@@ -31,7 +31,7 @@ const usePostGetQuizs = () => {
         setQuizs(tempQuizs);
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
       });
   };
 

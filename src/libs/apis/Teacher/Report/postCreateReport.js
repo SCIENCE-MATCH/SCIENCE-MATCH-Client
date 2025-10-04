@@ -16,7 +16,7 @@ const usePostCreateReport = () => {
       .post(`/teacher/report`, formData, { headers: { "Content-Type": "multipart/form-data" } })
       .then()
       .catch((err) => {
-        console.log(err);
+        console.error(err);
         return null;
       });
   };

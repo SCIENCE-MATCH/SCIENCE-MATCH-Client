@@ -6,8 +6,8 @@ const useDeleteQuiz = () => {
   const deleteQuiz = async (id) => {
     await apiClient
       .post(`/admin/paper-test/delete`, [id])
-      .then((res) => {})
-      .catch((err) => console.log(err));
+      .then()
+      .catch((err) => console.error(err));
   };
 
   return { deleteQuiz };

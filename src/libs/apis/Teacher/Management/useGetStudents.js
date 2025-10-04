@@ -15,7 +15,7 @@ const useGetStudents = () => {
         setData(newArr);
         setIsLoading(false);
       })
-      .catch((err) => console.log(err));
+      .catch((err) => console.error(err));
   };
 
   return { isLoading, receivedStudents, getStudents };

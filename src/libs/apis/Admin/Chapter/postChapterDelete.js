@@ -6,8 +6,8 @@ const useDeleteChapter = () => {
   const deleteChapter = async (deleteTargetId) => {
     await apiClient
       .delete(`/admin/chapter?chapterId=${deleteTargetId}`)
-      .then((res) => {})
-      .catch((err) => console.log(err));
+      .then()
+      .catch((err) => console.error(err));
   };
 
   return { deleteChapter };

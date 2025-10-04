@@ -5,8 +5,8 @@ const usePostUpdateOrder = () => {
   const postUpdateOrder = async (parentId, targetId, orderedChapterIds) => {
     await apiClient
       .post(`/admin/chapter/order`, { parentId: parentId, targetId: targetId, orderedChapterIds: orderedChapterIds })
-      .then((res) => {})
-      .catch((err) => console.log(err));
+      .then()
+      .catch((err) => console.error(err));
   };
 
   return { postUpdateOrder };

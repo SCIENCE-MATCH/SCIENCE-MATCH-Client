@@ -29,7 +29,7 @@ const useGetTeams = () => {
         setData(overallTeams);
         setIsLoading(false);
       })
-      .catch((err) => console.log(err));
+      .catch((err) => console.error(err));
   };
 
   return { isLoading, receivedTeams, getTeams };

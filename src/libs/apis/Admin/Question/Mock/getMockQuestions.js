@@ -19,12 +19,10 @@ const usePostGetMockQuestions = () => {
           questions[element.pageOrder - 1] = element;
         });
 
-        console.log(newArr);
-        console.log(questions);
         setData(questions);
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
       });
   };
 

@@ -19,7 +19,7 @@ const usePostGetChapters = () => {
         const newArr = res.data.data;
         setChapters(newArr);
       })
-      .catch((err) => console.log(err));
+      .catch((err) => console.error(err));
   };
 
   return { chapterData, getChapters };

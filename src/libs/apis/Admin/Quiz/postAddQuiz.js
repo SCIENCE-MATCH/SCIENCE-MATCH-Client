@@ -17,9 +17,9 @@ const usePostAddQuiz = () => {
 
     await apiClient
       .post(`/admin/paper-test/create`, formData, { headers: { "Content-Type": "multipart/form-data" } })
-      .then((res) => {})
+      .then()
       .catch((error) => {
-        console.log(error);
+        console.error(error);
       });
   };
 

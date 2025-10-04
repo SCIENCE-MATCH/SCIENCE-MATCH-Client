@@ -504,13 +504,7 @@ const ManageQuestionPaper = () => {
                   </MQP.InnerBtn>
                 </MQP.CellBox>
                 <MQP.CellBox $width={widths[7]}>
-                  <MQP.InnerBtn
-                    $width={10}
-                    onClick={() => {
-                      console.log(paper);
-                      openPresent(paper, paper.id);
-                    }}
-                  >
+                  <MQP.InnerBtn $width={10} onClick={() => openPresent(paper, paper.id)}>
                     출제하기
                   </MQP.InnerBtn>
                 </MQP.CellBox>

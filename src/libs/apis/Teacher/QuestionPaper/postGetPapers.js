@@ -24,18 +24,16 @@ const usePostGetPapers = () => {
         start: dateFrom,
         end: oneDayMore(dateTo),
       });
-      console.log("response", response.data.data);
       const tempPapers = response.data.data.map((paper) => ({
         ...paper,
         questionTag: tagsIntoKorean[paper.questionTag],
         selected: false,
       }));
-      console.log("tempPapers", tempPapers);
       tempPapers.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
       setPapers(tempPapers);
       setIsLoading(false);
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   };
 
@@ -79,7 +77,7 @@ const usePostGetPapers = () => {
   //     tempPapers.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
   //     setPapers(tempPapers);
   //   } catch (error) {
-  //     console.log(error);
+  //     console.error(error);
   //   }
   // };
 

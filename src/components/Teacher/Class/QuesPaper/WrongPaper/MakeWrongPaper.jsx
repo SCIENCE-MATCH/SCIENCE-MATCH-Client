@@ -22,7 +22,7 @@ const MakeWrongPaper = ({ closeModal, papers, studentInfo, scoringPaperId = null
   const { getQuestionsPerChapter } = usePostGetQuestionsPerChapter(); //챕터별 일정 문제수 가져오기
   const { postPresentPaper } = usePostPresentPaper(); //출제하기
   const { postCreateQuestionPaper } = usePostCreateQuestionPaper(); //오답 학습지 생성하기
-  console.log(wrongQuestions);
+
   //Step 1
   const [byDate, setByDate] = useState(scoringPaperId === null);
   const configMethods = ["byConcept", "byNumber", "justQuestions"];
@@ -36,7 +36,6 @@ const MakeWrongPaper = ({ closeModal, papers, studentInfo, scoringPaperId = null
   );
   const [selectedQuestionList, setSelectedQuestionList] = useState([...wrongQuestions]);
 
-  console.log("selectedQuestionList", selectedQuestionList);
   const [presentImmediately, setPresentImmediately] = useState(true);
 
   //WrongByPaper에서 사용되는 state
@@ -185,7 +184,7 @@ const MakeWrongPaper = ({ closeModal, papers, studentInfo, scoringPaperId = null
     } else {
       alert("문제를 불러올 수 없습니다.");
     }
-    console.log(questionList);
+
     closeModal(true);
   };
   const createPaperSequence = () => {

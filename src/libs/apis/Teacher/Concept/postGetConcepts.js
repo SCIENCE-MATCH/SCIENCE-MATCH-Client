@@ -12,7 +12,7 @@ const usePostGetConcepts = () => {
         const newArr = res.data.data;
         setConcepts(newArr);
       })
-      .catch((err) => console.log(err));
+      .catch((err) => console.error(err));
   };
 
   return { conceptData, getConcepts };

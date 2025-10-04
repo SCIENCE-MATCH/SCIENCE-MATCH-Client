@@ -6,8 +6,8 @@ const useDeleteConcept = () => {
   const deleteConcept = async (id) => {
     await apiClient
       .delete(`/admin/concept/${id}`)
-      .then((res) => {})
-      .catch((err) => console.log(err));
+      .then()
+      .catch((err) => console.error(err));
   };
 
   return { deleteConcept };

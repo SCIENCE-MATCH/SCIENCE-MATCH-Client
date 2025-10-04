@@ -25,7 +25,7 @@ const useGetQuestionPaperDownload = () => {
       });
       setData(tempData);
     } catch (err) {
-      console.log(err);
+      console.error(err);
     }
   };
 

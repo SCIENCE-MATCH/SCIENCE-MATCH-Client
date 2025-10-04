@@ -17,7 +17,7 @@ const usePostPutConcept = () => {
         alert("저장 완료");
       })
       .catch((error) => {
-        console.log(error);
+        console.error(error);
       });
   };
 

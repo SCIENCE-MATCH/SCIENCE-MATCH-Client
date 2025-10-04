@@ -9,9 +9,9 @@ const usePatchUpdateChapter = () => {
         id: id,
         description: description,
       })
-      .then((res) => {})
+      .then()
       .catch((error) => {
-        console.log(error);
+        console.error(error);
       });
   };
 
