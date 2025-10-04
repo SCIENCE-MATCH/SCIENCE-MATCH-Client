@@ -1,45 +1,29 @@
-import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import ResolvedQuestionGraph from "./ResolvedQuestionGraph";
-
 const WeeklyStatus = ({ data }) => {
-  const [solvedQuestionsNum, setSolvedQuestionsNum] = useState(0);
-  const [correctRatio, setCorrectRatio] = useState(0);
-  useEffect(() => {
-    let questionCnt = 0;
-    let totalScore = 0;
-    let score = 0;
-    if (data) {
-      data.map((paper) => {
-        if (paper.assignStatus !== "WAITING") questionCnt = questionCnt + paper.questionNum;
-        totalScore = totalScore + paper.totalScore;
-        score = score + paper.score;
-      });
-      setSolvedQuestionsNum(questionCnt);
-      setCorrectRatio(Math.floor((score / totalScore) * 100));
-    }
-  }, data);
   return (
     <St.Wrapper>
       <St.WeeklyWrapper>
         <St.Title>이번 주 현황</St.Title>
 
-        <St.WeeklyContentsWrapper>
-          <St.ContentsWrapper>
-            <St.Text>문제 수</St.Text>
-            <St.Text>{solvedQuestionsNum}문제</St.Text>
-          </St.ContentsWrapper>
+        <St.SummaryWrapper>
+          <St.LeftSum>
+            <St.Desc>문제 수</St.Desc>
+            <St.SumText>{data.totalQuestions}문제</St.SumText>
+          </St.LeftSum>
 
-          <St.ContentsWrapper>
-            <St.Text>정답률</St.Text>
-            <St.Text>{correctRatio}%</St.Text>
-          </St.ContentsWrapper>
-        </St.WeeklyContentsWrapper>
+          <St.RightSum>
+            <St.Desc>정답률</St.Desc>
+            <St.SumText>
+              {data.totalQuestions === 0 ? "0%" : `${((data.correctAnswers / data.totalQuestions) * 100).toFixed(1)}%`}
+            </St.SumText>
+          </St.RightSum>
+        </St.SummaryWrapper>
       </St.WeeklyWrapper>
 
       <St.MonthlyQuestionWrapper>
         <St.Title>최근 한달간 푼 문제</St.Title>
-        <ResolvedQuestionGraph />
+        <ResolvedQuestionGraph data={data} />
       </St.MonthlyQuestionWrapper>
     </St.Wrapper>
   );
@@ -54,8 +38,13 @@ const St = {
     justify-content: center;
 
     margin: 4.3rem 0 5.9rem 9rem;
-
     gap: 9.1rem;
+    @media only screen and (max-width: 900px) {
+      width: 100%;
+      margin: 0;
+      justify-content: flex-start;
+      gap: 4rem;
+    }
   `,
 
   WeeklyWrapper: styled.article`
@@ -68,29 +57,59 @@ const St = {
 
   Title: styled.p`
     font-weight: 600;
-    font-size: 3.2rem;
-    line-height: 3.873rem;
+    font-size: 2.5rem;
   `,
 
-  WeeklyContentsWrapper: styled.div`
-    display: flex;
+  SummaryWrapper: styled.div`
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
 
-    gap: 10.9rem;
+    padding: 1rem 0;
+
+    border: 0.2rem solid ${({ theme }) => theme.colors.main20};
+    border-radius: 1.5rem;
+    @media only screen and (max-width: 900px) {
+      padding: 0.75rem 0;
+    }
   `,
 
-  ContentsWrapper: styled.div`
+  LeftSum: styled.div`
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    padding: 1rem 0;
+    gap: 0.5rem;
 
-    gap: 1.8rem;
+    @media only screen and (max-width: 900px) {
+      padding: 0.5rem 0;
+    }
   `,
 
-  Text: styled.p`
-    font-weight: 600;
-    font-size: 3rem;
-    line-height: 3.631rem;
+  RightSum: styled.div`
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem 0;
+    gap: 0.5rem;
+    border-left: 0.2rem solid ${({ theme }) => theme.colors.main20};
+
+    @media only screen and (max-width: 900px) {
+      padding: 0.5rem 0;
+    }
+  `,
+  Desc: styled.p`
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 3.1rem;
+  `,
+
+  SumText: styled.p`
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 3.3rem;
   `,
 
   MonthlyQuestionWrapper: styled.article`

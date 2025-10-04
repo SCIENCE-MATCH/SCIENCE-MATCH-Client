@@ -1,0 +1,396 @@
+import { useState, useEffect } from "react";
+import styled from "styled-components";
+import useUpdateLogo from "../../../libs/apis/Teacher/MyPage/useUpdateLogo";
+
+const ChangeLogo = ({ setModalType, getInfo, newLogoImg, setNewLogoImg }) => {
+  const { updateLogo } = useUpdateLogo();
+  const [newLogoUrl, setNewLogoUrl] = useState("");
+
+  const loadImage = (url) => {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.src = url;
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error(`Failed to load image: ${url}`));
+    });
+  };
+  const handleUpdateLogo = async () => {
+    await updateLogo(newLogoImg);
+    getInfo();
+  };
+
+  const onLogoImgSelected = (event) => {
+    const file = event.target.files[0];
+
+    if (file && file.type.startsWith("image/")) {
+      setNewLogoImg(file);
+      const reader = new FileReader();
+      reader.onload = () => {
+        setNewLogoUrl(URL.createObjectURL(file));
+      };
+      reader.readAsDataURL(file);
+    } else {
+      alert("이미지 파일을 선택해주세요.");
+    }
+  };
+  const [newImgWidth, setNewImgWidth] = useState(0);
+  const [newImgHeight, setNewImgHeight] = useState(0);
+
+  useEffect(() => {
+    if (newLogoUrl) {
+      (async () => {
+        try {
+          const img = await loadImage(newLogoUrl);
+          let tempWidth = img.naturalWidth;
+          let tempHeight = img.naturalHeight;
+          if (tempWidth * 3 > tempHeight * 8) {
+            setNewImgHeight((tempHeight * 40) / tempWidth);
+            setNewImgWidth(40);
+          } else {
+            setNewImgWidth((tempWidth * 15) / tempHeight);
+            setNewImgHeight(15);
+          }
+        } catch (error) {}
+      })();
+    }
+  }, [newLogoUrl]);
+  return (
+    <MODAL.ModalOverlay>
+      <MODAL.PasswordModal>
+        <MODAL.ModalTitle style={{ marginBottom: "2rem" }}>로고 변경</MODAL.ModalTitle>
+        <MP.LogoBox>
+          {newLogoUrl ? (
+            <MP.LogoImg src={newLogoUrl} $minHeight={newImgHeight} $minWidth={newImgWidth} />
+          ) : (
+            <MODAL.NoImgMsg>선택된 이미지가 없습니다.</MODAL.NoImgMsg>
+          )}
+        </MP.LogoBox>
+        <MODAL.BtnContainer>
+          <MODAL.LogoInput htmlFor="fileInput">
+            로고 이미지 업로드
+            <input
+              type="file"
+              id="fileInput"
+              style={{ display: "none" }}
+              accept="image/*"
+              onChange={onLogoImgSelected}
+            />
+          </MODAL.LogoInput>
+          <MODAL.LogoDelete
+            onClick={() => {
+              setNewLogoImg("");
+              setNewLogoUrl("");
+            }}
+          >
+            로고 사용 안함
+          </MODAL.LogoDelete>
+        </MODAL.BtnContainer>
+        <MODAL.BtnContainer>
+          <MODAL.CancelBtn
+            onClick={() => {
+              setModalType(0);
+            }}
+          >
+            취소
+          </MODAL.CancelBtn>
+          <MODAL.ConfirmBtn
+            onClick={() => {
+              handleUpdateLogo();
+              setModalType(0);
+            }}
+          >
+            저장하기
+          </MODAL.ConfirmBtn>
+        </MODAL.BtnContainer>
+      </MODAL.PasswordModal>
+    </MODAL.ModalOverlay>
+  );
+};
+
+export default ChangeLogo;
+
+const MP = {
+  Wrapper: styled.div`
+    background-color: ${({ theme }) => theme.colors.brightGray};
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: auto; /*standard: 1400*/
+    height: 80rem;
+    margin-top: 7rem;
+  `,
+  MyPageSection: styled.div`
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-items: center;
+    background-color: white;
+    width: 135rem;
+    height: 80rem;
+    padding-top: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+  `,
+  InfoContainer: styled.div`
+    display: flex;
+    flex-direction: row;
+    padding: 1.5rem;
+  `,
+  PersonalInfo: styled.div`
+    display: flex;
+    flex-direction: column;
+    width: 65rem;
+    height: 30rem;
+    border-radius: 2rem;
+    border: 0.1rem solid ${({ theme }) => theme.colors.gray20};
+    margin-right: 1.5rem;
+    padding: 2rem;
+  `,
+  PropLine: styled.div`
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 1rem;
+  `,
+  Label: styled.div`
+    display: flex;
+    align-items: center;
+    width: 15rem;
+    height: 5rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+  `,
+  DataSlot: styled.div`
+    display: flex;
+    align-items: center;
+    width: 30rem;
+    height: 5rem;
+    font-size: 1.6rem;
+    font-weight: normal;
+  `,
+  Detail: styled.div`
+    width: 30rem;
+    height: 2rem;
+    font-size: 1.6rem;
+    font-weight: normal;
+    color: ${({ theme }) => theme.colors.gray40};
+  `,
+  AcademyInfo: styled.div`
+    display: flex;
+    flex-direction: column;
+    width: 65rem;
+    height: 30rem;
+    border-radius: 2rem;
+    border: 0.1rem solid ${({ theme }) => theme.colors.gray20};
+    padding: 2rem;
+  `,
+  LabelForLogo: styled.div`
+    display: flex;
+    align-items: center;
+    width: 10rem;
+    height: 5rem;
+    font-size: 1.6rem;
+    font-weight: bold;
+  `,
+  LogoBox: styled.div`
+    width: 40rem;
+    height: 15rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.8rem;
+    //border: 0.1rem solid ${({ theme }) => theme.colors.gray20};
+    margin-right: 0rem;
+    overflow: hidden;
+  `,
+  LogoImg: styled.img`
+    width: ${({ $minWidth }) => `${$minWidth}rem`};
+    height: ${({ $minHeight }) => `${$minHeight}rem`};
+    max-width: 40rem;
+    max-height: 15rem;
+  `,
+  BtnLine: styled.div`
+    width: 100%;
+    padding-inline: 2rem;
+    display: flex;
+    justify-content: space-between;
+  `,
+  InsideLongBtn: styled.button`
+    width: 14rem;
+    height: 4rem;
+    border-radius: 0.5rem;
+    background-color: ${({ theme }) => theme.colors.gray05};
+    border: 0.01rem solid ${({ theme }) => theme.colors.gray15};
+    font-size: 1.5rem;
+    font-weight: normal;
+    &:hover {
+      background-color: ${({ theme }) => theme.colors.lightMain};
+      border: 0.01rem solid ${({ theme }) => theme.colors.mainColor};
+      color: ${({ theme }) => theme.colors.main80};
+    }
+  `,
+  OutsideShortBtn: styled.button`
+    width: 12rem;
+    height: 4rem;
+    border-radius: 0.5rem;
+    background-color: ${({ theme }) => theme.colors.gray05};
+    border: 0.01rem solid ${({ theme }) => theme.colors.gray15};
+    font-size: 1.5rem;
+    font-weight: normal;
+    &:hover {
+      background-color: ${({ theme }) => theme.colors.lightMain};
+      border: 0.01rem solid ${({ theme }) => theme.colors.mainColor};
+      color: ${({ theme }) => theme.colors.main80};
+    }
+  `,
+};
+
+const MODAL = {
+  ModalOverlay: styled.div`
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5); /* 50% 불투명도 설정 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  `,
+  PasswordModal: styled.div`
+    background: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 0 1rem rgba(0, 0, 0, 0.3);
+    width: 47rem;
+    height: 42rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 2rem;
+  `,
+  ModalTitle: styled.div`
+    width: 100%;
+    height: 5rem;
+    font-size: 2rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  `,
+  PwLine: styled.div`
+    height: 6rem;
+    display: flex;
+    align-items: center;
+  `,
+  PwLabel: styled.div`
+    width: 13rem;
+    height: 5rem;
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+  `,
+  PwInput: styled.input`
+    width: 30rem;
+    height: 4rem;
+    border-radius: 0.6rem;
+    border: 0.02rem solid ${({ theme }) => theme.colors.gray30};
+    font-size: 1.5rem;
+    font-weight: normal;
+    padding: 1rem;
+  `,
+  PwTip: styled.div`
+    height: 8rem;
+    border-radius: 0.6rem;
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: ${({ theme }) => theme.colors.gray05};
+  `,
+  TipLine: styled.div`
+    color: ${({ $isNoPro, theme }) => ($isNoPro ? theme.colors.gray70 : theme.colors.warning)};
+    font-size: 1.4rem;
+    font-weight: ${({ $isNoPro, theme }) => ($isNoPro ? "normal" : "bold")};
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+  `,
+  BtnContainer: styled.div`
+    width: 100%;
+    height: 5rem;
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  `,
+  CancelBtn: styled.button`
+    height: 4rem;
+    width: 10rem;
+    border-radius: 0.6rem;
+    background-color: ${({ theme }) => theme.colors.gray10};
+    font-size: 1.25rem;
+    font-weight: bold;
+  `,
+  ConfirmBtn: styled.button`
+    height: 4rem;
+    width: 10rem;
+    border-radius: 0.6rem;
+    background-color: ${({ theme }) => theme.colors.mainColor};
+    color: white;
+    font-size: 1.25rem;
+    font-weight: bold;
+  `,
+  LogoInput: styled.label`
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 16rem;
+    height: 4rem;
+    border-radius: 0.5rem;
+    background-color: ${({ theme }) => theme.colors.gray05};
+    border: 0.01rem solid ${({ theme }) => theme.colors.gray15};
+    font-size: 1.5rem;
+    font-weight: normal;
+    margin-left: 2rem;
+    cursor: pointer;
+    &:hover {
+      background-color: ${({ theme }) => theme.colors.lightMain};
+      border: 0.01rem solid ${({ theme }) => theme.colors.mainColor};
+      color: ${({ theme }) => theme.colors.main80};
+    }
+  `,
+  LogoDelete: styled.button`
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 16rem;
+    height: 4rem;
+    border-radius: 0.5rem;
+    background-color: ${({ theme }) => theme.colors.gray05};
+    border: 0.01rem solid ${({ theme }) => theme.colors.gray15};
+    font-size: 1.5rem;
+    font-weight: normal;
+    margin-inline: 2rem;
+    cursor: pointer;
+    &:hover {
+      background-color: ${({ theme }) => theme.colors.softWarning};
+      border: 0.01rem solid ${({ theme }) => theme.colors.warning};
+      color: ${({ theme }) => theme.colors.warning};
+    }
+  `,
+  NoImgMsg: styled.div`
+    width: 38rem;
+    height: 13rem;
+    border-radius: 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 600;
+    background: ${({ theme }) => theme.colors.gray05};
+    color: ${({ theme }) => theme.colors.gray60};
+  `,
+};

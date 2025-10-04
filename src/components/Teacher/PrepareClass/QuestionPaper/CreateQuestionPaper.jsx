@@ -56,7 +56,10 @@ const CreateQuestionPaper = ({ closeModal }) => {
       case 3:
         if ("") setPreventNextLevel(false);
         break;
+      default:
+        break;
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedChapters, mockList]);
 
   const [activeMenu, setActiveMenu] = useState("normal");
@@ -112,6 +115,8 @@ const CreateQuestionPaper = ({ closeModal }) => {
         return "학습지 상세 편집";
       case 3:
         return "학습지 설정";
+      default:
+        return "오류";
     }
   };
 
@@ -123,6 +128,7 @@ const CreateQuestionPaper = ({ closeModal }) => {
         setTitle(`${selectedBook.title}_${includedPages[includedPages.length - 1]}p~${includedPages[0]}p`);
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedQuestions]);
   const [selectedBook, setSelectedBook] = useState(null);
   const [localBookChapters, setLocalBookChapters] = useState([]);
@@ -216,7 +222,6 @@ const CreateQuestionPaper = ({ closeModal }) => {
             school={school}
             grade={grade}
             semester={semester}
-            category={quesTypes}
             questionTag={questionTag}
             level={paperDifficulty}
             sortOption={sortOption}
@@ -225,6 +230,8 @@ const CreateQuestionPaper = ({ closeModal }) => {
             isOnlyConcept={isOnlyConcept}
           />
         );
+      default:
+        return <div>오류</div>;
     }
   };
 
@@ -246,15 +253,15 @@ const CreateQuestionPaper = ({ closeModal }) => {
     setPaperGrade(getKoreanGrade(school, grade, semester));
   }, [school, grade, semester]);
   return (
-    <CQP.Modal_Overlay>
+    <CQP.ModalOverlay>
       <CQP.Modal>
         <CQP.NavigationBar>
           <CQP.StepBox>STEP {createStep}</CQP.StepBox>
           <CQP.StepDescipt>{createPaperSequence()}</CQP.StepDescipt>
           <CQP.StepSpotBox>
-            <CQP.StepSpot $isOnStep={createStep == 1}>① 범위 선택</CQP.StepSpot>
-            <CQP.StepSpot $isOnStep={createStep == 2}>② 상세 편집</CQP.StepSpot>
-            <CQP.StepSpot $isOnStep={createStep == 3}>③ 구성 설정</CQP.StepSpot>
+            <CQP.StepSpot $isOnStep={createStep === 1}>① 범위 선택</CQP.StepSpot>
+            <CQP.StepSpot $isOnStep={createStep === 2}>② 상세 편집</CQP.StepSpot>
+            <CQP.StepSpot $isOnStep={createStep === 3}>③ 구성 설정</CQP.StepSpot>
           </CQP.StepSpotBox>
           <CQP.Closebutton onClick={closeModal}>
             <FontAwesomeIcon icon={faXmark} /> 닫기
@@ -262,7 +269,7 @@ const CreateQuestionPaper = ({ closeModal }) => {
         </CQP.NavigationBar>
         {RenderSteps()}
       </CQP.Modal>
-    </CQP.Modal_Overlay>
+    </CQP.ModalOverlay>
   );
 };
 
@@ -270,7 +277,7 @@ export default CreateQuestionPaper;
 
 const modalWidth = 135;
 const CQP = {
-  Modal_Overlay: styled.div`
+  ModalOverlay: styled.div`
     z-index: 10; /* Ensure the dropdown is above other elements */
     position: fixed;
     top: 0;

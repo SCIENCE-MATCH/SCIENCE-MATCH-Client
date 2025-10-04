@@ -17,18 +17,14 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { ko } from "date-fns/locale/ko";
 import { saveAs } from "file-saver";
-import jsPDF from "jspdf";
 import JSZip from "jszip";
-import nanum_font from "../../../../style/fonts/nanum/Nanum_Base64";
 import PDFViewer from "../../PrepareClass/QuestionPaper/PreviewPdf";
 
-import usePostCreateReport from "../../../../libs/apis/Teacher/Report/postCreateReport";
 import useGetReports from "../../../../libs/apis/Teacher/Report/useGetReports";
 import useDeleteReport from "../../../../libs/apis/Teacher/Report/deleteReport";
 import ReportModal from "./ReportModal";
 
 const ReportPage = ({ studentInfo }) => {
-  const { postCreateReport } = usePostCreateReport();
   const { getReports, receivedReports } = useGetReports();
   const { deleteReport } = useDeleteReport();
 
@@ -85,7 +81,7 @@ const ReportPage = ({ studentInfo }) => {
 
   const [lookMoreIndex, setLookMoreIndex] = useState(-1);
   const onLookMore = (index) => {
-    if (lookMoreIndex == index) setLookMoreIndex(-1);
+    if (lookMoreIndex === index) setLookMoreIndex(-1);
     else setLookMoreIndex(index);
   };
 
@@ -161,27 +157,6 @@ const ReportPage = ({ studentInfo }) => {
     console.log(tempReports);
     setReports(tempReports);
     setSelectedReportIds([]);
-  };
-
-  const testPdf = async () => {
-    const addTextWithStyle = (pdf, text, x, y, font, weight, size, color) => {
-      pdf.setFont(font, weight);
-      pdf.setFontSize(size);
-      pdf.setTextColor(color);
-      pdf.text(text, x, y);
-    };
-
-    const pdf = new jsPDF();
-    pdf.addFileToVFS("NanumGothic.ttf", nanum_font.normal);
-    pdf.addFont("NanumGothic.ttf", "nanum", "normal");
-    pdf.addFileToVFS("NanumGothicBold.ttf", nanum_font.bold);
-    pdf.addFont("NanumGothicBold.ttf", "nanumBold", "bold");
-    pdf.addFileToVFS("NanumGothicExtraBold.ttf", nanum_font.extraBold);
-    pdf.addFont("NanumGothicExtraBold.ttf", "nanumExtra", "extraBold");
-    let textPosY = 20;
-    addTextWithStyle(pdf, "보고서 예시", 10, textPosY, "nanumExtra", "extraBold", 16, "black");
-
-    await postCreateReport(`테스트용 보고서(${reports.length + 1})`, pdf.output("blob"), 2, "2025.07.01", "2025.07.12");
   };
 
   const attributes = ["선택", "학생 이름", "보고서명", "생성일", "다운로드", "미리보기", "더보기"];
@@ -279,16 +254,12 @@ const ReportPage = ({ studentInfo }) => {
         </MQP.ListHeader>
         <MQP.ListContainer $shorten={selectedReportIds.length > 0}>
           {receivedReports === null ? (
-            <MQP.QuestionReportLine>
-              <MQP.CellBox $width={widths[2]} $isTitle={true}>
-                조회중 입니다...
-              </MQP.CellBox>
+            <MQP.QuestionReportLine style={{ border: "none" }}>
+              <MQP.CellBox $width={113.5}>조회중 입니다...</MQP.CellBox>
             </MQP.QuestionReportLine>
           ) : ReportsToRender.length === 0 ? (
-            <MQP.QuestionReportLine>
-              <MQP.CellBox $width={widths[2]} $isTitle={true}>
-                조회된 보고서가 없습니다.
-              </MQP.CellBox>
+            <MQP.QuestionReportLine style={{ border: "none" }}>
+              <MQP.CellBox $width={113.5}>조회된 보고서가 없습니다.</MQP.CellBox>
             </MQP.QuestionReportLine>
           ) : (
             ReportsToRender.map((report, index) => (
@@ -329,7 +300,7 @@ const ReportPage = ({ studentInfo }) => {
                   <MQP.MoreInfoBtn onClick={() => onLookMore(index)}>
                     <FontAwesomeIcon icon={faEllipsisVertical} />
                   </MQP.MoreInfoBtn>
-                  {index == lookMoreIndex && (
+                  {index === lookMoreIndex && (
                     <MQP.MoreInfo>
                       <MQP.MoreBtn
                         onClick={async () => {
@@ -556,7 +527,7 @@ const MQP = {
     display: flex;
     flex-direction: row;
     align-items: center;
-    border-block: 0.005rem solid ${({ theme }) => theme.colors.gray10};
+    border-bottom: 0.005rem solid ${({ theme }) => theme.colors.gray10};
   `,
   CellBox: styled.div`
     width: ${({ $width }) => `${$width}rem`};

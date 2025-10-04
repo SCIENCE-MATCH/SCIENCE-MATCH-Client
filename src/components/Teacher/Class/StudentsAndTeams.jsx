@@ -31,13 +31,14 @@ const StudentsAndTeams = ({ setCurrentStudentId, setStudentInfo }) => {
   useEffect(() => {
     getStudents();
     getTeams();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
     if (receivedStudents.length > 0) {
       const tempStudents = receivedStudents.sort((a, b) => (a.name > b.name ? 1 : -1));
 
       const tempGrades = [...emptyGrades];
-      tempStudents.map((stud) => {
+      tempStudents.forEach((stud) => {
         if (stud.deleted === false)
           for (let i = 0; i < 12; i++) {
             if (stud.grade === tempGrades[i].grade) {
@@ -48,6 +49,7 @@ const StudentsAndTeams = ({ setCurrentStudentId, setStudentInfo }) => {
       });
       setGrades(tempGrades);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [receivedStudents]);
   useEffect(() => {
     if (receivedTeams.length > 0) {
@@ -142,6 +144,7 @@ const StudentsAndTeams = ({ setCurrentStudentId, setStudentInfo }) => {
         setGTR(tempGrades);
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [grades, teams, nameSearchKey]);
 
   const [selectedStudent, setSelectedStudent] = useState({ id: null, name: null });
@@ -163,6 +166,7 @@ const StudentsAndTeams = ({ setCurrentStudentId, setStudentInfo }) => {
         }
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [grades, selectedStudent]);
   return (
     <StudTeamList.Wrapper>
@@ -437,7 +441,7 @@ const StudTeamList = {
     flex-direction: row;
     align-items: center;
     background-color: ${({ theme }) => theme.colors.gray05};
-    border-block: 0.05rem solid ${({ theme }) => theme.colors.gray20};
+    border-bottom: 0.05rem solid ${({ theme }) => theme.colors.gray20};
   `,
   ExtendBtn: styled.button`
     height: 5rem;
@@ -486,7 +490,7 @@ const StudTeamList = {
     display: flex;
     flex-direction: row;
     align-items: center;
-    border-block: 0.05rem solid ${({ theme }) => theme.colors.gray05};
+    border-bottom: 0.05rem solid ${({ theme }) => theme.colors.gray05};
     padding-left: 2.5rem;
     background-color: white;
   `,

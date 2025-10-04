@@ -34,6 +34,7 @@ const CreateTeam = ({ closeModal }) => {
 
   useEffect(() => {
     getStudents();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
     const tempStudents = receivedStudents.filter((student) => {
@@ -42,7 +43,7 @@ const CreateTeam = ({ closeModal }) => {
     tempStudents.sort((a, b) => (a.name > b.name ? 1 : -1));
 
     const tempGrades = [...emptyGrades];
-    tempStudents.map((stud) => {
+    tempStudents.forEach((stud) => {
       for (let i = 0; i < 12; i++) {
         if (stud.grade === tempGrades[i].grade) {
           tempGrades[i].students.push({ id: stud.id, name: stud.name });
@@ -54,6 +55,7 @@ const CreateTeam = ({ closeModal }) => {
     setSelectedGrades(deepCopiedArray);
     setSelectedNum(0);
     setSelectedStudIds([]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [receivedStudents]);
 
   const registerTeam = async () => {
@@ -91,11 +93,12 @@ const CreateTeam = ({ closeModal }) => {
     const tempGrades = [...grades];
     const tempSelectedGrades = [...selectedGrades];
     const tempStudIds = [...selectedStudIds];
-    let tempNum = selectedNumber;
+    var tempNum = selectedNumber;
     const tempStuds = [];
 
     for (let i = 0; i < tempGrades.length; i++) {
       if (tempGrades[i].grade === grade.grade) {
+        tempNum = tempNum + grade.students.length;
         grade.students.forEach((student) => {
           tempSelectedGrades[i].students.push(student);
           tempSelectedGrades[i].extended = true;
@@ -103,7 +106,6 @@ const CreateTeam = ({ closeModal }) => {
           tempStuds.push(student);
 
           tempStudIds.push(student.id);
-          tempNum = tempNum + 1;
         });
         tempSelectedGrades[i].students.sort((a, b) => (a.name > b.name ? 1 : -1));
         tempStuds.forEach((student) => {
@@ -148,14 +150,17 @@ const CreateTeam = ({ closeModal }) => {
 
     for (let i = 0; i < tempGrades.length; i++) {
       if (tempGrades[i].grade === grade.grade) {
-        grade.students.forEach((student) => {
+        tempNum -= grade.students.length;
+
+        for (const student of grade.students) {
           tempGrades[i].students.push(student);
           tempGrades[i].extended = true;
 
-          tempNum = tempNum - 1;
-          updatedArray = updatedArray.filter((item) => item !== student.id);
-        });
-        tempGrades[i].students.sort((a, b) => (a.name > b.name ? 1 : -1));
+          // updatedArray 재할당 없이 filter 한 번에 처리 가능
+          updatedArray = updatedArray.filter((id) => id !== student.id);
+        }
+
+        tempGrades[i].students.sort((a, b) => a.name.localeCompare(b.name));
         tempSelectedGrades[i].students = [];
         break;
       }
@@ -576,7 +581,7 @@ const STUDENTSELECT = {
     flex-direction: row;
     align-items: center;
     background-color: ${({ theme }) => theme.colors.gray05};
-    border-block: 0.05rem solid ${({ theme }) => theme.colors.gray20};
+    border-bottom: 0.05rem solid ${({ theme }) => theme.colors.gray20};
   `,
   ExtendBtn: styled.button`
     height: 5rem;
@@ -624,7 +629,7 @@ const STUDENTSELECT = {
     display: flex;
     flex-direction: row;
     align-items: center;
-    border-block: 0.05rem solid ${({ theme }) => theme.colors.gray05};
+    border-bottom: 0.05rem solid ${({ theme }) => theme.colors.gray05};
     padding-left: 2.5rem;
   `,
 

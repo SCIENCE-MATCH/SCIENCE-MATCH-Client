@@ -48,6 +48,7 @@ const ChangeParent = ({ movingChapter, setMovingChapter, targetChapter, setTarge
     } else {
       setSimpleChapters([]);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [movingChapter, school, grade, semester]);
 
   /**simplifyChapter*/
@@ -317,7 +318,7 @@ const CHAPTERSCOPE = {
     margin-bottom: 1rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     /* 스크롤바 전체 너비 설정 */
     &::-webkit-scrollbar {
@@ -407,6 +408,11 @@ const CHAPTERSCOPE = {
     text-align: center;
     overflow: hidden;
     cursor: pointer;
+
+    & svg {
+      /* 체크 아이콘 위치 조정 */
+      transform: translateX(0.1rem);
+    }
   `,
   DescriptionBox: styled.div`
     display: flex;

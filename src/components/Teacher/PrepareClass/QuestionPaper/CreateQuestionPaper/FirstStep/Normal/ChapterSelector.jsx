@@ -134,6 +134,7 @@ const ChapterSelector = ({
           : [...prev]
       );
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chapterData]);
 
   const onExpansion = (thisChap) => {

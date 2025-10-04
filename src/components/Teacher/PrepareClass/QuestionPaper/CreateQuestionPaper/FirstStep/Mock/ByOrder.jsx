@@ -88,6 +88,7 @@ const ByOrder = ({ mockList, setMockList }) => {
       else return true;
     });
     setNumList(newNumList);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mockList]);
 
   const renderedHeaders = new Set();
@@ -109,37 +110,55 @@ const ByOrder = ({ mockList, setMockList }) => {
       <MOCKDETAIL.Wrapper>
         <MOCKDETAIL.MockAndQuestion>
           <CHAPTERSCOPE.MockListSection>
-            {mockList.map((mock, index) => {
-              const headerText = `${subjectToKr[mock.subject]}${mock.subjectNum} | ${mock.year}년 ${mock.month}월`;
-              const showHeader = !renderedHeaders.has(headerText);
+            {mockList.length === 0 ? (
+              <CHAPTERSCOPE.ChapterLine style={{ marginTop: "1rem" }}>
+                <CHAPTERSCOPE.DescriptionBox
+                  style={{
+                    color: "black",
+                    marginLeft: "2rem",
+                    fontSize: "1.8rem",
+                    height: "8rem",
+                    lineHeight: "2.2rem",
+                  }}
+                >
+                  불러올 모의고사가 없습니다.
+                  <br />
+                  범위를 다시 설정해주세요.
+                </CHAPTERSCOPE.DescriptionBox>
+              </CHAPTERSCOPE.ChapterLine>
+            ) : (
+              mockList.map((mock, index) => {
+                const headerText = `${subjectToKr[mock.subject]}${mock.subjectNum} | ${mock.year}년 ${mock.month}월`;
+                const showHeader = !renderedHeaders.has(headerText);
 
-              if (showHeader) renderedHeaders.add(headerText);
+                if (showHeader) renderedHeaders.add(headerText);
 
-              return (
-                <React.Fragment key={`month_${index}`}>
-                  {showHeader && (
-                    <CHAPTERSCOPE.ChapterLine $level={0} $isExpanded={true}>
-                      <CHAPTERSCOPE.DescriptionBox>{headerText}</CHAPTERSCOPE.DescriptionBox>
-                    </CHAPTERSCOPE.ChapterLine>
-                  )}
-                  <CHAPTERSCOPE.ChapterLine
-                    key={`mock${index}`}
-                    $level={1}
-                    $isShowing={currentMockIndex === index}
-                    onClick={() => onMockClick(mock, index)}
-                  >
-                    <CHAPTERSCOPE.CheckBox
-                      key={`mockList_${index}`}
-                      onClick={() => onCheckBoxClick(mock)}
-                      $isChecked={mock.selected}
+                return (
+                  <React.Fragment key={`month_${index}`}>
+                    {showHeader && (
+                      <CHAPTERSCOPE.ChapterLine $level={0} $isExpanded={true}>
+                        <CHAPTERSCOPE.DescriptionBox>{headerText}</CHAPTERSCOPE.DescriptionBox>
+                      </CHAPTERSCOPE.ChapterLine>
+                    )}
+                    <CHAPTERSCOPE.ChapterLine
+                      key={`mock${index}`}
+                      $level={1}
+                      $isShowing={currentMockIndex === index}
+                      onClick={() => onMockClick(mock, index)}
                     >
-                      {mock.selected ? <FontAwesomeIcon icon={faCheck} /> : ""}
-                    </CHAPTERSCOPE.CheckBox>
-                    <CHAPTERSCOPE.DescriptionBox>{mock.publisher}</CHAPTERSCOPE.DescriptionBox>
-                  </CHAPTERSCOPE.ChapterLine>
-                </React.Fragment>
-              );
-            })}
+                      <CHAPTERSCOPE.CheckBox
+                        key={`mockList_${index}`}
+                        onClick={() => onCheckBoxClick(mock)}
+                        $isChecked={mock.selected}
+                      >
+                        {mock.selected ? <FontAwesomeIcon icon={faCheck} /> : ""}
+                      </CHAPTERSCOPE.CheckBox>
+                      <CHAPTERSCOPE.DescriptionBox>{mock.publisher}</CHAPTERSCOPE.DescriptionBox>
+                    </CHAPTERSCOPE.ChapterLine>
+                  </React.Fragment>
+                );
+              })
+            )}
           </CHAPTERSCOPE.MockListSection>
           <CHAPTERSCOPE.QuestionListSection>
             <CHAPTERSCOPE.QuesSectionTitle>문제 선택</CHAPTERSCOPE.QuesSectionTitle>

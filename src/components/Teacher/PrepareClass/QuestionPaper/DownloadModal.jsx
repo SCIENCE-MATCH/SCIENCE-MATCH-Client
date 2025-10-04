@@ -22,7 +22,7 @@ const DownloadModal = ({ closeModal, paper, paperIds }) => {
       getPaperToDownload(paperIds.map((paper) => paper.id));
     } else {
       getPaperToDownload([paper.id]);
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -311,7 +311,7 @@ const DownloadModal = ({ closeModal, paper, paperIds }) => {
         size: 15,
       });
       // 답지는 짝수 페이지부터 나오도록 빈 페이지 추가
-      if (pages.length % 2 == 1) existingPdf.addPage();
+      if (pages.length % 2 === 1) existingPdf.addPage();
 
       if (includeFastAnswer || includeSolution) {
         // 새로운 PDF 페이지를 기존 PDF에 추가
@@ -327,7 +327,7 @@ const DownloadModal = ({ closeModal, paper, paperIds }) => {
         });
 
         const mergedPages = existingPdf.getPages();
-        if (mergedPages.length % 2 == 1) existingPdf.addPage();
+        if (mergedPages.length % 2 === 1) existingPdf.addPage();
       }
 
       // 병합된 PDF 다운로드

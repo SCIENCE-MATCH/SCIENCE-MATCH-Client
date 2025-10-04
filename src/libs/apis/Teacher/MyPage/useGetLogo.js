@@ -20,7 +20,7 @@ const useGetLogo = () => {
   };
 
   useEffect(() => {
-    getLogo();
+    getLogo(); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return { getLogo, teacherName, logoUrl };

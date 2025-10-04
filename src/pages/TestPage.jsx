@@ -33,8 +33,10 @@ const TestPage = () => {
       console.log(error);
     }
   };
+
   useEffect(() => {
     tempName(images[0]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const MyComponent = ({ images, lineUpFourDiv }) => (
     <Container>

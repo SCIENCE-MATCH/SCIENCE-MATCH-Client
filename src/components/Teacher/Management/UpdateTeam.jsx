@@ -32,16 +32,19 @@ const UpdateTeam = ({ closeModal, thisTeam }) => {
   // 학생 불러오기
   useEffect(() => {
     getStudents();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     const filtered = receivedStudents.filter((s) => !s.deleted).sort((a, b) => a.name.localeCompare(b.name));
     setStudents(filtered);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [receivedStudents]);
 
   // 팀 멤버 불러오기
   useEffect(() => {
     if (receivedStudents.length > 0) getTeamMembers(thisTeam.teamId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [receivedStudents]);
 
   useEffect(() => {
@@ -434,7 +437,7 @@ const STUDENT = {
     flex-direction: row;
     align-items: center;
     background-color: ${({ theme }) => theme.colors.gray05};
-    border-block: 0.05rem solid ${({ theme }) => theme.colors.gray20};
+    border-bottom: 0.05rem solid ${({ theme }) => theme.colors.gray20};
   `,
   ExtendBtn: styled.button`
     height: 5rem;
@@ -482,7 +485,7 @@ const STUDENT = {
     display: flex;
     flex-direction: row;
     align-items: center;
-    border-block: 0.05rem solid ${({ theme }) => theme.colors.gray05};
+    border-bottom: 0.05rem solid ${({ theme }) => theme.colors.gray05};
     padding-left: 2.5rem;
   `,
 

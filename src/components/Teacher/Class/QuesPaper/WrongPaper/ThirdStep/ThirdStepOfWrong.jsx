@@ -30,18 +30,14 @@ const ThirdStepOfWrong = ({
   const [tamplateNum, setTamplateNum] = useState(1);
 
   let paperGrade = studentInfo.grade;
-  const school = paperGrade.slice(0, 1);
   const numToEng = ["FIRST", "SECOND", "THIRD", "FOURTH", "FIFTH", "SIXTH"];
   const sem = `${numToEng[studentInfo.grade.slice(-1)]}1`;
-  const koToEng = { 물리: "PHYSICS", 화학: "CHEMISTRY", 생명: "BIOLOGY", 지구: "EARTH_SCIENCE" };
   const sub = "SCIENCE";
 
   let today = new Date();
   let formattedDate = `${("0" + today.getHours()).slice(-2)}:${("0" + today.getMinutes()).slice(-2)}`;
 
   const title = `${studentInfo?.name || ""} 오답 ${formattedDate}`;
-
-  const categorys = [];
 
   const [minChapterId, setMinChapterId] = useState(null);
   const [maxChapterId, setMaxChapterId] = useState(null);
@@ -62,11 +58,13 @@ const ThirdStepOfWrong = ({
         description: tempQues[tempQues.length - 1].chapterDescription,
       });
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
     if (makerName === "" && teacherName !== "") {
       setMakerName(teacherName);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [teacherName]);
 
   const onCreateClicked = async () => {
@@ -94,7 +92,6 @@ const ThirdStepOfWrong = ({
       "중", //level
       title,
       makerName ?? "아무개", //makerName
-      categorys, //category
       "WRONG_ANSWER", //questionTag
       selectedQuestions,
       pdfBlob,
@@ -271,7 +268,7 @@ const SET = {
     flex-direction: column;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 0rem; /* 세로 스크롤바의 너비 */
@@ -447,7 +444,7 @@ const SELECT = {
     align-items: center;
     background-color: rgba(0, 0, 0, 0.2);
     width: 10rem;
-    overflow-y: scroll;
+    overflow-y: auto;
     &::-webkit-scrollbar {
       width: 0rem; /* 세로 스크롤바의 너비 */
     }

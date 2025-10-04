@@ -49,6 +49,7 @@ const SearchTextBook = ({
   useEffect(() => {
     if (currentPage === null) setQuesToRender([]);
     else getBookQuestion(selectedBook.bookId, currentPage);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentPage]);
   useEffect(() => {
     if (bookQuestions.length > 0) setQuesToRender(bookQuestions);
@@ -271,7 +272,7 @@ const RQ = {
     padding-right: 0rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;
@@ -320,7 +321,7 @@ const RQ = {
     padding-right: 0rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;

@@ -53,7 +53,7 @@ const PreviewQuestions = ({
       default:
         break;
     }
-    setSelectedQuestions(sortedQuestions);
+    setSelectedQuestions(sortedQuestions); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sortOption]);
   const diffSum = difficultyList
     .map((opt, index) => (numberOfQuestions[opt] > 0 ? opt + numberOfQuestions[opt] + " · " : ""))
@@ -237,7 +237,7 @@ const PQ = {
     border-radius: 0.25rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem; /* 세로 스크롤바의 너비 */

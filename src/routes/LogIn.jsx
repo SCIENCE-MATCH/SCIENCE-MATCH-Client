@@ -161,7 +161,7 @@ const LI = {
     justify-content: center;
     width: 50rem;
     height: 40rem;
-    @media only screen and (max-width: 500px) {
+    @media only screen and (max-width: 900px) {
       width: 40rem;
     }
   `,
@@ -172,7 +172,7 @@ const LI = {
     justify-content: center;
     height: 7rem;
     width: 40rem;
-    @media only screen and (max-width: 500px) {
+    @media only screen and (max-width: 900px) {
       width: 30rem;
     }
   `,
@@ -180,7 +180,7 @@ const LI = {
     font-size: 5rem;
     font-weight: 600;
     color: ${({ theme }) => theme.colors.mainColor};
-    @media only screen and (max-width: 500px) {
+    @media only screen and (max-width: 900px) {
       font-size: 4rem;
     }
   `,
@@ -188,7 +188,7 @@ const LI = {
     font-size: 5rem;
     font-weight: 600;
     color: black;
-    @media only screen and (max-width: 500px) {
+    @media only screen and (max-width: 900px) {
       font-size: 4rem;
     }
   `,
@@ -205,7 +205,7 @@ const LI = {
     display: flex;
     flex-direction: row;
     margin-top: 2rem;
-    @media only screen and (max-width: 500px) {
+    @media only screen and (max-width: 900px) {
       position: absolute;
       top: 60rem;
     }
@@ -216,10 +216,10 @@ const LI = {
     height: 4rem;
     margin: 0rem 1rem;
     border-radius: 1.5rem;
-    @media only screen and (max-width: 500px) {
+    @media only screen and (max-width: 900px) {
       width: 10rem;
       height: 6rem;
-      border-radius: 1rem;
+      border-radius: 2rem;
     }
   `,
   InputLine: styled.div`
@@ -229,8 +229,8 @@ const LI = {
     justify-content: center;
     width: 40rem;
     height: 6.5rem;
-    @media only screen and (max-width: 500px) {
-      height: 9rem;
+    @media only screen and (max-width: 900px) {
+      height: 8rem;
     }
   `,
   InputBox: styled.input`
@@ -241,20 +241,19 @@ const LI = {
     font-weight: 600;
     border: 0.2rem solid ${({ theme }) => theme.colors.gray50};
     border-radius: 5rem;
-    @media only screen and (max-width: 500px) {
+    @media only screen and (max-width: 900px) {
       width: 36rem;
-      height: 7rem;
-      border-radius: 1rem;
+      height: 6rem;
+      border-radius: 1.5rem;
       font-size: 2.25rem;
     }
   `,
   SignUpBtn: styled.button`
     font-size: 2rem;
     font-weight: 600;
-    @media only screen and (max-width: 500px) {
-      width: 15rem;
+    @media only screen and (max-width: 900px) {
+      width: 13rem;
       height: 6rem;
-      border-radius: 1rem;
     }
   `,
   RoundBtn: styled.button`
@@ -271,10 +270,10 @@ const LI = {
       background-color: ${({ theme }) => theme.colors.gray30};
     }
     margin-inline: 1rem;
-    @media only screen and (max-width: 500px) {
-      width: 15rem;
-      height: 6rem;
-      border-radius: 1rem;
+    @media only screen and (max-width: 900px) {
+      width: 13rem;
+      height: 5rem;
+      border-radius: 1.5rem;
     }
   `,
 };

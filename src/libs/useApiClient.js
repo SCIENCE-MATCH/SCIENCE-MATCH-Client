@@ -1,5 +1,5 @@
 import axios from "axios";
-import { getCookie, setCookie, removeCookie } from "./cookie"; // 쿠키 관리 유틸리티 함수
+import { getCookie, setCookie } from "./cookie"; // 쿠키 관리 유틸리티 함수
 
 const useApiClient = () => {
   const apiClient = axios.create({

@@ -41,6 +41,7 @@ const SearchNormal = ({ chapToSearch }) => {
     if (chapToSearch.id !== null) {
       postGetQuestion(chapToSearch.id, selectedDifficulty, category);
     } else setQuestionSet([]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedDifficulty, category, chapToSearch]);
 
   useEffect(() => {
@@ -264,7 +265,7 @@ const SQ = {
     padding-right: 0rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;
@@ -313,7 +314,7 @@ const SQ = {
     padding-right: 0rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;

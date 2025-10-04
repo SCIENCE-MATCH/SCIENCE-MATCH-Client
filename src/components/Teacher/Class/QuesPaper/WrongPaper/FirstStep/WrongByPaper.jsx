@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import styled from "styled-components";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -18,14 +18,14 @@ const WrongByPaper = ({
 }) => {
   const selectPaper = (id) => {
     let tempPapers = [...papersToRender];
-    tempPapers.map((paper) => {
+    tempPapers.forEach((paper) => {
       if (paper.id === id) {
         if (paper.selected) {
           setSelectedWrongQuestions(selectedWrongQuestions.filter((prev) => prev.paperId !== id));
         } else {
           setSelectedWrongQuestions([
             ...selectedWrongQuestions,
-            { paperId: id, questions: paper.answerResponseDtos.filter((ques) => ques.rightAnswer == false) },
+            { paperId: id, questions: paper.answerResponseDtos.filter((ques) => ques.rightAnswer === false) },
           ]);
         }
         paper.selected = !paper.selected;
@@ -43,6 +43,7 @@ const WrongByPaper = ({
   };
   useEffect(() => {
     setSelectedPaperNumber(selectedPaperIds.length);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedPaperIds]);
   useEffect(() => {
     const uniqueSortedConceptList = [
@@ -54,6 +55,7 @@ const WrongByPaper = ({
       new Map(selectedWrongQuestions.flatMap((paper) => paper.questions).map((obj) => [obj.questionId, obj])).values()
     );
     setSelectedQuestionList(uniqueSortedQuestionList.map((ques) => ({ ...ques, id: ques.questionId })));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedWrongQuestions]);
 
   const formatDate = (dateString) => {
@@ -169,7 +171,7 @@ const PAPERLIST = {
     display: flex;
     flex-direction: row;
     align-items: center;
-    border-block: 0.005rem solid ${({ theme }) => theme.colors.gray10};
+    border-bottom: 0.005rem solid ${({ theme }) => theme.colors.gray10};
   `,
   CellBox: styled.div`
     width: ${({ $width }) => `${$width}rem`};

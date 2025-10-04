@@ -17,9 +17,8 @@ const StudMyPage = ({ handleClickChangePW }) => {
     return (
       <St.Wrapper>
         <St.ContentsWrapper>
-          <St.Contents>
-            <St.Category>정보를 불러올 수 없습니다.</St.Category>
-          </St.Contents>
+          <St.Title>내 정보</St.Title>
+          <St.Category>정보를 불러올 수 없습니다.</St.Category>
 
           <St.LogoutBtn type="button" onClick={handleClickLogoutBtn}>
             로그아웃
@@ -38,38 +37,30 @@ const StudMyPage = ({ handleClickChangePW }) => {
     },
     {
       id: 1,
-      category: "학생 ID",
+      category: "학생 ID 및 연락처",
       info: phoneNum,
     },
     {
       id: 2,
-      category: "비밀번호",
-      info: "비밀번호 변경",
+      category: "학부모 연락처",
+      info: parentNum && `${parentNum.slice(0, 3)}-${parentNum.slice(3, 7)}-${parentNum.slice(7, 12)}`,
     },
     {
       id: 3,
-      category: "연락처",
-      info: phoneNum && `${phoneNum.slice(0, 3)}-${phoneNum.slice(3, 7)}-${phoneNum.slice(7, 12)}`,
-    },
-    {
-      id: 4,
-      category: "학부모 연락처",
-      info: parentNum && `${parentNum.slice(0, 3)}-${parentNum.slice(3, 7)}-${parentNum.slice(7, 12)}`,
+      category: "",
+      info: "비밀번호 변경",
     },
   ];
 
   return (
     <St.Wrapper>
       <St.ContentsWrapper>
-        {STUD_INFO.map((student) => (
-          <St.Contents key={student.id}>
-            <St.Category>{student.category}</St.Category>
-            <St.Info
-              $isBold={student.id === 1 || student.id === 2}
-              $addBorder={student.id === 2}
-              onClick={student.id === 2 ? handleClickChangePW : undefined}
-            >
-              {student.info}
+        <St.Title>내 정보</St.Title>
+        {STUD_INFO.map((infoData) => (
+          <St.Contents key={infoData.id}>
+            <St.Category>{infoData.category}</St.Category>
+            <St.Info $isChangePw={infoData.id === 3} onClick={infoData.id === 3 ? handleClickChangePW : undefined}>
+              {infoData.info}
             </St.Info>
           </St.Contents>
         ))}
@@ -90,14 +81,16 @@ const St = {
     min-height: 40rem;
     height: calc(100vh - 10.8rem);
     border-radius: 1rem;
-    margin: 7rem 15%;
-    padding: 7.5rem 0 0 11.3rem;
+    margin: 7rem 10%;
+    padding-top: 7.5rem;
 
     background-color: ${({ theme }) => theme.colors.headerBg};
     @media only screen and (max-width: 900px) {
-      height: calc(100vh - 1rem);
-      margin: 12rem 10%;
-      padding: 4.5rem 0 0 4.5rem;
+      height: calc(100vh);
+      margin: 0rem;
+      border-radius: 0;
+      padding-top: 4rem;
+      padding-inline: 7.5%;
       font-size: 2.5rem;
       gap: 3rem;
     }
@@ -106,66 +99,75 @@ const St = {
   ContentsWrapper: styled.article`
     display: flex;
     flex-direction: column;
-    width: fit-content;
-    //margin-right: 40rem;
+    width: 20rem;
+    margin-left: auto;
+    margin-right: auto;
     gap: 3rem;
+    @media only screen and (max-width: 900px) {
+      width: 100%;
+      margin: 0;
+    }
+  `,
+
+  Title: styled.h2`
+    display: none;
+    @media only screen and (max-width: 900px) {
+      display: flex;
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+    }
   `,
 
   Contents: styled.div`
-    display: grid;
-    grid-template-columns: 1fr 1.5fr;
+    display: flex;
+    flex-direction: column;
     justify-content: center;
-    align-items: center;
   `,
 
   Category: styled.p`
     font-weight: 600;
     font-size: 1.6rem;
-    line-height: 1.936rem;
-    margin-right: 2rem;
+    margin-bottom: 0.8rem;
+    margin-left: 0.6rem;
   `,
 
   Info: styled.p`
-    ${({ $addBorder, theme }) =>
-      $addBorder &&
+    ${({ $isChangePw, theme }) =>
+      $isChangePw &&
       css`
-        margin: -0.7rem 0 -0.7rem;
-        padding: 0.7rem;
         text-align: center;
         width: 14rem;
-        height: 4rem;
         border-radius: 0.5rem;
         background-color: ${theme.colors.gray05};
         border: 0.01rem solid ${theme.colors.gray15};
         font-size: 1.5rem;
         font-weight: normal;
         cursor: pointer;
-        &:hover {
-          background-color: ${theme.colors.lightMain};
-          border: 0.01rem solid ${theme.colors.mainColor};
-          color: ${theme.colors.main80};
+        @media only screen and (max-width: 900px) {
+          width: 100%;
         }
       `};
+    @media only screen and (max-width: 900px) {
+      width: 100%;
+    }
+    background-color: ${({ theme }) => theme.colors.gray00};
+    padding: 1.2rem 1.6rem;
+    border-radius: 1.2rem;
+    width: 20rem;
 
-    font-weight: ${({ $isBold }) => ($isBold ? 600 : 500)};
+    font-weight: 500;
     font-size: 1.6rem;
     line-height: 1.936rem;
   `,
 
   LogoutBtn: styled.button`
-    margin-top: 1rem;
-
-    width: 12rem;
-    height: 4rem;
-    border-radius: 0.5rem;
-    background-color: ${({ theme }) => theme.colors.gray05};
-    border: 0.01rem solid ${({ theme }) => theme.colors.gray15};
+    padding: 1.2rem 1.6rem;
+    border-radius: 1.2rem;
+    background-color: ${({ theme }) => theme.colors.whiteWarning};
+    color: ${({ theme }) => theme.colors.warning};
+    border: 0.01rem solid ${({ theme }) => theme.colors.softWarning};
     font-size: 1.5rem;
-    font-weight: normal;
-    &:hover {
-      background-color: ${({ theme }) => theme.colors.lightMain};
-      border: 0.01rem solid ${({ theme }) => theme.colors.mainColor};
-      color: ${({ theme }) => theme.colors.main80};
-    }
+    font-weight: bold;
+    width: 100%;
   `,
 };

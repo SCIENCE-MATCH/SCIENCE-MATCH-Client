@@ -14,7 +14,7 @@ const SearchBookModal = ({
   setSemester,
   setSelectedBook,
 }) => {
-  const { books, getBooks } = useGetBooks();
+  const { books } = useGetBooks();
   const [booksToRender, setBooksToRender] = useState([]);
 
   const [searchName, setSearchName] = useState("");
@@ -99,6 +99,7 @@ const SearchBookModal = ({
       );
     });
     setBooksToRender(filteredArr);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [books, school, searchName, grade, semester]);
 
   const gradesUponSchool = () => {
@@ -341,7 +342,7 @@ const EQ = {
     overflow-y: hidden;
     background-color: white;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;
@@ -443,89 +444,5 @@ const SCHOOLSEM = {
     border: solid
       ${({ $isSelected, theme }) =>
         $isSelected ? `0.1rem ${theme.colors.mainColor}` : `0rem ${theme.colors.unselected}`};
-  `,
-};
-
-const ADDPART = {
-  Container: styled.div`
-    background-color: white;
-    height: 30rem;
-  `,
-  FilterLine: styled.div`
-    height: 6rem;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    padding-inline: 1.5rem;
-    background-color: white;
-    border-bottom: 0.1rem solid ${({ theme }) => theme.colors.gray20};
-    margin-bottom: 3.5rem;
-  `,
-  CancleBtn: styled.button`
-    width: 17.5rem;
-    height: 4.5rem;
-    border-radius: 0.6rem;
-    background-color: ${({ theme }) => theme.colors.warning};
-    color: white;
-    font-size: 1.8rem;
-    font-weight: 700;
-  `,
-  SubmitBtn: styled.button`
-    width: 17.5rem;
-    height: 4.5rem;
-    border-radius: 0.6rem;
-    background-color: ${({ theme }) => theme.colors.mainColor};
-    color: white;
-    font-size: 1.8rem;
-    font-weight: 700;
-    margin-left: auto;
-    &:disabled {
-      background-color: ${({ theme }) => theme.colors.gray30};
-    }
-  `,
-  InputLine: styled.div`
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    height: 6rem;
-    font-size: 1.6rem;
-    font-weight: 600;
-    color: ${({ theme }) => theme.colors.warning};
-  `,
-  InputLabel: styled.div`
-    width: 15rem;
-    height: 4rem;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    font-size: 1.8rem;
-    font-weight: 600;
-    margin-right: 2rem;
-    color: black;
-  `,
-  ShortLabel: styled.div`
-    width: 6.5rem;
-    height: 4rem;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    font-size: 1.8rem;
-    font-weight: 600;
-    margin-right: 2rem;
-    color: black;
-  `,
-  InputBox: styled.input`
-    width: ${({ $width }) => `${$width}rem`};
-    height: 4rem;
-    border-radius: 0.6rem;
-    padding-left: 1rem;
-    font-size: 1.6rem;
-    font-weight: 600;
-    border: 0.2rem solid ${({ theme }) => theme.colors.gray40};
-    margin-right: 1.5rem;
-    &:focus {
-      outline: none;
-      border: 0.2rem solid ${({ theme }) => theme.colors.mainColor};
-    }
   `,
 };

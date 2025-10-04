@@ -54,6 +54,7 @@ const BookLookupModal = ({
   const [semesterToSend, setSemesterTS] = useState("");
   useEffect(() => {
     setSemesterTS(`${numToEng[grade]}${semester}`);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [grade, semester]);
 
   const schoolGradeSemesterToKorean = (school, grade, semester) => {
@@ -123,6 +124,7 @@ const BookLookupModal = ({
       );
     });
     setBooksToRender(filteredArr);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [books, school, searchName, grade, semester]);
 
   const gradesUponSchool = () => {
@@ -501,7 +503,7 @@ const EQ = {
     overflow-y: hidden;
     background-color: white;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;

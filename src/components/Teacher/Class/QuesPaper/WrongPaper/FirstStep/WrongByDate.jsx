@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import styled from "styled-components";
 import { ko } from "date-fns/locale";
-import { DayPicker, getDefaultClassNames } from "react-day-picker";
+import { DayPicker } from "react-day-picker";
 import "react-day-picker/dist/style.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCaretLeft, faCaretRight } from "@fortawesome/free-solid-svg-icons";
@@ -22,10 +22,10 @@ const WrongByDate = ({ papers, setSelectedConceptList, setSelectedQuestionList, 
       return paperDate >= selectedRange.from && paperDate < midnight;
     });
     let selectedWrongQuestions = [];
-    selectedPapers.map((paper) => {
+    selectedPapers.forEach((paper) => {
       selectedWrongQuestions = [
         ...selectedWrongQuestions,
-        { paperId: paper.id, questions: paper.answerResponseDtos.filter((ques) => ques.rightAnswer == false) },
+        { paperId: paper.id, questions: paper.answerResponseDtos.filter((ques) => ques.rightAnswer === false) },
       ];
     });
     const uniqueSortedConceptList = [
@@ -38,6 +38,7 @@ const WrongByDate = ({ papers, setSelectedConceptList, setSelectedQuestionList, 
       new Map(selectedWrongQuestions.flatMap((paper) => paper.questions).map((obj) => [obj.questionId, obj])).values()
     );
     setSelectedQuestionList(uniqueSortedQuestionList.map((ques) => ({ ...ques, id: ques.questionId })));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedRange]);
 
   return (

@@ -71,6 +71,7 @@ const ChapterForSearchBook = ({
     } else {
       setChapterToRender([]);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedBook]);
   useEffect(() => {
     setChapterToRender(bookChapters.map((chapter) => ({ ...chapter, expansion: false })));
@@ -100,6 +101,7 @@ const ChapterForSearchBook = ({
   useEffect(() => {
     setSelectedBook({ bookId: null, title: null });
     setCurrentPage(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [school, semester, grade]);
   return (
     <SELECTCHAP.Wrapper>
@@ -313,7 +315,7 @@ const CHAPTERSCOPE = {
     margin-bottom: 1rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;

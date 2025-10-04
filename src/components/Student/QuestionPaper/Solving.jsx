@@ -17,20 +17,21 @@ const Solving = ({ handleClickedCloseBtn, id, originId, questionNum }) => {
     if (data) {
       if (!updated) {
         const updatedInput = [...input];
-        data.categories.map((it, idx) => {
+        data.categories.forEach((it, idx) => {
           updatedInput.push({ id: `${idx + 1}`, answer: "" });
         });
         updateInput(updatedInput);
         setUpdated(true);
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data]);
 
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 600);
 
   useEffect(() => {
     const handleResize = () => {
-      setIsMobile(window.innerWidth <= 600);
+      setIsMobile(window.innerWidth <= 900);
     };
 
     // 화면 크기 변경 시 handleResize 호출
@@ -57,7 +58,96 @@ const Solving = ({ handleClickedCloseBtn, id, originId, questionNum }) => {
       )}
 
       <St.AnswerWrapper>
+        <St.Title>문제 풀이</St.Title>
         <St.CodeBox>Code : {originId}</St.CodeBox>
+        {data &&
+          data.categories.map((it, idx) =>
+            it === "MULTIPLE" ? (
+              <St.Answer key={`radio_${idx}`}>
+                <St.Number>{String(idx + 1).padStart(2, "0")}</St.Number>
+                <form>
+                  <St.RadioLine>
+                    {[1, 2, 3, 4, 5].map((multipleV) => (
+                      <St.RadioBox
+                        key={`choice_${idx + 1}_${multipleV}`}
+                        id={idx + 1}
+                        name="multiple"
+                        data-value={multipleV} // value 대신 data-value 사용
+                        onClick={(e) => {
+                          const value = e.currentTarget.getAttribute("data-value"); // data-value 값 읽기
+                          handleChangeInput({ target: { id: e.currentTarget.id, value } }, input, updateInput);
+                        }}
+                      >
+                        <St.RadioCircle>
+                          {input[idx] === undefined ? (
+                            ""
+                          ) : input[idx].answer === String(multipleV) ? (
+                            <FontAwesomeIcon icon={faCircle} />
+                          ) : (
+                            ""
+                          )}
+                        </St.RadioCircle>
+                        <St.RadioLabel htmlFor={idx + 1}>{multipleV}</St.RadioLabel>
+                      </St.RadioBox>
+                    ))}
+                  </St.RadioLine>
+                </form>
+              </St.Answer>
+            ) : (
+              <St.Answer key={`text_${idx}`}>
+                <St.Number>{String(idx + 1).padStart(2, "0")}</St.Number>
+                <AutoResizeTextAreaForStud
+                  id={idx + 1}
+                  value={(input.find((item) => item.id === idx + 1) || {}).answer}
+                  handleChange={(e) => handleChangeInput(e, input, updateInput)}
+                />
+              </St.Answer>
+            )
+          )}
+        {data &&
+          data.categories.map((it, idx) =>
+            it === "MULTIPLE" ? (
+              <St.Answer key={`radio_${idx}`}>
+                <St.Number>{String(idx + 1).padStart(2, "0")}</St.Number>
+                <form>
+                  <St.RadioLine>
+                    {[1, 2, 3, 4, 5].map((multipleV) => (
+                      <St.RadioBox
+                        key={`choice_${idx + 1}_${multipleV}`}
+                        id={idx + 1}
+                        name="multiple"
+                        data-value={multipleV} // value 대신 data-value 사용
+                        onClick={(e) => {
+                          const value = e.currentTarget.getAttribute("data-value"); // data-value 값 읽기
+                          handleChangeInput({ target: { id: e.currentTarget.id, value } }, input, updateInput);
+                        }}
+                      >
+                        <St.RadioCircle>
+                          {input[idx] === undefined ? (
+                            ""
+                          ) : input[idx].answer === String(multipleV) ? (
+                            <FontAwesomeIcon icon={faCircle} />
+                          ) : (
+                            ""
+                          )}
+                        </St.RadioCircle>
+                        <St.RadioLabel htmlFor={idx + 1}>{multipleV}</St.RadioLabel>
+                      </St.RadioBox>
+                    ))}
+                  </St.RadioLine>
+                </form>
+              </St.Answer>
+            ) : (
+              <St.Answer key={`text_${idx}`}>
+                <St.Number>{String(idx + 1).padStart(2, "0")}</St.Number>
+                <AutoResizeTextAreaForStud
+                  id={idx + 1}
+                  value={(input.find((item) => item.id === idx + 1) || {}).answer}
+                  handleChange={(e) => handleChangeInput(e, input, updateInput)}
+                />
+              </St.Answer>
+            )
+          )}
         {data &&
           data.categories.map((it, idx) =>
             it === "MULTIPLE" ? (
@@ -181,6 +271,13 @@ const St = {
     border-radius: 1.5rem;
 
     background-color: ${({ theme }) => theme.colors.brightGray};
+    @media only screen and (max-width: 900px) {
+      height: calc(100vh);
+      margin: 0rem;
+      border-radius: 0;
+      padding-inline: 5%;
+      padding-bottom: 8rem;
+    }
   `,
 
   AnswerWrapper: styled.article`
@@ -193,19 +290,34 @@ const St = {
     padding-bottom: 2.8rem;
 
     gap: 1.1rem;
-    @media only screen and (max-width: 600px) {
+    @media only screen and (max-width: 900px) {
+      height: calc(100vh - 10rem);
       flex-direction: column;
-      margin: 4.3rem 1rem 0 1rem;
+      margin: 3rem 0 0 0;
+      padding: 0;
+      padding-bottom: 18rem;
     }
   `,
-  CodeBox: styled.div`
+  Title: styled.h2`
+    display: none;
+    @media only screen and (max-width: 900px) {
+      display: flex;
+      position: absolute;
+      top: 3rem;
+      font-size: 2.5rem;
+    }
+  `,
+  CodeBox: styled.h2`
     position: absolute;
-    top: 10.5rem;
-    font-size: 3rem;
+    top: 9.5rem;
+    font-size: 2.5rem;
     font-weight: 600;
     align-self: flex-end;
-    margin-right: 1.5rem;
+    margin-right: 1rem;
     color: gray;
+    @media only screen and (max-width: 900px) {
+      top: 3rem;
+    }
   `,
 
   Answer: styled.div`
@@ -218,6 +330,9 @@ const St = {
     border-radius: 1rem;
 
     background-color: ${({ theme }) => theme.colors.lightMain};
+    @media only screen and (max-width: 900px) {
+      background-color: ${({ theme }) => theme.colors.brightMain};
+    }
   `,
 
   Number: styled.p`
@@ -225,6 +340,9 @@ const St = {
     font-weight: 600;
     line-height: 2.4rem;
     margin-bottom: 0.4rem;
+    @media only screen and (max-width: 900px) {
+      margin-right: 1rem;
+    }
   `,
 
   RadioLine: styled.div`

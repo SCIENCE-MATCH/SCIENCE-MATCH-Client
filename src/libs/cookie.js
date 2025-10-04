@@ -7,7 +7,7 @@ export const setCookie = (name, value, option) => {
   const options = {
     path: "/", // 쿠키를 전역적으로 사용하기 위해 경로를 루트로 설정
     //httpOnly: true, // HTTP-only 쿠키 활성화
-    secure: true, // HTTPS를 통해서만 쿠키 전송
+    secure: false, // HTTPS를 통해서만 쿠키 전송
     ...option, // 추가적인 사용자 정의 옵션
   };
   return cookies.set(name, value, options);

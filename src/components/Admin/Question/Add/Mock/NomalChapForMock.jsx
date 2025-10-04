@@ -70,6 +70,7 @@ const NormalChapterForMock = ({ chapToAdd, setChapToAdd, mockGrade, mockSemester
     }
 
     getChapters(schoolToSend[school], sem, sub);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [school, grade, semester]);
 
   /**simplifyChapter*/
@@ -281,7 +282,7 @@ const CHAPTERSCOPE = {
     margin-bottom: 1rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;

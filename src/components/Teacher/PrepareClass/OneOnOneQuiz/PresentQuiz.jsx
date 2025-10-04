@@ -38,28 +38,36 @@ const PresentQuiz = ({ closeModal, questionText, quizId }) => {
   useEffect(() => {
     getStudents();
     getTeams();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
-    if (receivedStudents.length > 0) {
-      const tempStudents = receivedStudents.sort((a, b) => (a.name > b.name ? 1 : -1));
+    if (receivedStudents.length === 0) return;
 
-      const tempGrades = [...emptyGrades];
-      tempStudents.map((stud) => {
-        if (stud.deleted === false)
-          for (let i = 0; i < 12; i++) {
-            if (stud.grade === tempGrades[i].grade) {
-              tempGrades[i].students.push({ id: stud.id, name: stud.name });
-              break;
-            }
-          }
-      });
-      setGrades(tempGrades);
+    // 🔹 1. 불변성 지키며 정렬 (sort는 원본 변경하므로 slice로 복사)
+    const sortedStudents = [...receivedStudents].sort((a, b) => a.name.localeCompare(b.name));
+
+    // 🔹 2. grade 빠른 접근을 위한 Map 생성
+    const gradeMap = new Map(gradeArr.map((grade) => [grade, { grade, students: [], extended: false }]));
+
+    // 🔹 3. 학생 분류
+    for (const stud of sortedStudents) {
+      if (!stud.deleted) {
+        const gradeObj = gradeMap.get(stud.grade);
+        if (gradeObj) {
+          gradeObj.students.push({ id: stud.id, name: stud.name });
+        }
+      }
     }
+
+    // 🔹 4. state 업데이트
+    setGrades(Array.from(gradeMap.values()));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [receivedStudents]);
   useEffect(() => {
     if (receivedTeams.length > 0) {
       setTeams(receivedTeams);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [receivedTeams]);
 
   const presentOneQuiz = async () => {
@@ -113,6 +121,7 @@ const PresentQuiz = ({ closeModal, questionText, quizId }) => {
 
     for (let i = 0; i < tempGrades.length; i++) {
       if (tempGrades[i].grade === grade.grade) {
+        tempNum = tempNum + grade.students.length;
         grade.students.forEach((student) => {
           tempSelectedGrades[i].students.push(student);
           tempSelectedGrades[i].extended = true;
@@ -120,7 +129,6 @@ const PresentQuiz = ({ closeModal, questionText, quizId }) => {
           tempStuds.push(student);
 
           tempStudIds.push(student.id);
-          tempNum = tempNum + 1;
         });
         tempSelectedGrades[i].students.sort((a, b) => (a.name > b.name ? 1 : -1));
         tempStuds.forEach((student) => {
@@ -185,14 +193,17 @@ const PresentQuiz = ({ closeModal, questionText, quizId }) => {
     );
     for (let i = 0; i < tempGrades.length; i++) {
       if (tempGrades[i].grade === grade.grade) {
-        grade.students.forEach((student) => {
+        tempNum = tempNum - grade.students.length;
+
+        for (const student of grade.students) {
           tempGrades[i].students.push(student);
           tempGrades[i].extended = true;
 
-          tempNum = tempNum - 1;
-          updatedArray = updatedArray.filter((item) => item !== student.id);
-        });
-        tempGrades[i].students.sort((a, b) => (a.name > b.name ? 1 : -1));
+          // updatedArray 재할당 없이 filter 한 번에 처리 가능
+          updatedArray = updatedArray.filter((id) => id !== student.id);
+        }
+
+        tempGrades[i].students.sort((a, b) => a.name.localeCompare(b.name));
         tempSelectedGrades[i].students = [];
         break;
       }
@@ -317,6 +328,7 @@ const PresentQuiz = ({ closeModal, questionText, quizId }) => {
         setGTR(tempGrades);
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [grades, teams, nameSearchKey]);
 
   return (
@@ -520,7 +532,7 @@ const PresentQuiz = ({ closeModal, questionText, quizId }) => {
         <CTEAM.BtnLine>
           <CTEAM.CloseBtn onClick={closeModal}>닫기</CTEAM.CloseBtn>
 
-          <CTEAM.SubmitBtn onClick={presentOneQuiz} disabled={selectedStudIds.length == 0}>
+          <CTEAM.SubmitBtn onClick={presentOneQuiz} disabled={selectedStudIds.length === 0}>
             출제하기
           </CTEAM.SubmitBtn>
         </CTEAM.BtnLine>
@@ -775,7 +787,7 @@ const STUDandTEAMSELECTER = {
     flex-direction: row;
     align-items: center;
     background-color: ${({ theme }) => theme.colors.gray05};
-    border-block: 0.05rem solid ${({ theme }) => theme.colors.gray20};
+    border-bottom: 0.05rem solid ${({ theme }) => theme.colors.gray20};
   `,
   ExtendBtn: styled.button`
     height: 5rem;
@@ -823,7 +835,7 @@ const STUDandTEAMSELECTER = {
     display: flex;
     flex-direction: row;
     align-items: center;
-    border-block: 0.05rem solid ${({ theme }) => theme.colors.gray05};
+    border-bottom: 0.05rem solid ${({ theme }) => theme.colors.gray05};
     padding-left: 2.5rem;
   `,
 

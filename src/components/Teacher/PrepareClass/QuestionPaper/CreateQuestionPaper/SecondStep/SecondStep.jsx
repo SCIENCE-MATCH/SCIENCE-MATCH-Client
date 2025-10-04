@@ -29,7 +29,7 @@ const SecondStep = ({
   setAddBlank,
 }) => {
   useEffect(() => {
-    setQuestionMenu("summary");
+    setQuestionMenu("summary"); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const difficultyToSendOption = { 하: "LOW", 중하: "MEDIUM_LOW", 중: "MEDIUM", 중상: "MEDIUM_HARD", 상: "HARD" };
@@ -52,7 +52,7 @@ const SecondStep = ({
   };
 
   useEffect(() => {
-    updateNumOfQues(selectedQuestions);
+    updateNumOfQues(selectedQuestions); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedQuestions.length]);
   const QuestionSetModification = () => {
     switch (questionMenu) {
@@ -96,7 +96,7 @@ const SecondStep = ({
   };
   return (
     <CQP.CreationContianer>
-      <CQP.SecondStep_LeftSection>
+      <CQP.SecondStepLeftSection>
         <CQP.CategoryLine>
           <CQP.CategoryBtn onClick={() => setQuestionMenu("summary")} $isSelected={questionMenu === "summary"}>
             학습지 요약
@@ -117,7 +117,7 @@ const SecondStep = ({
         </CQP.CategoryLine>
         <CQP.TopLine />
         {QuestionSetModification()}
-      </CQP.SecondStep_LeftSection>
+      </CQP.SecondStepLeftSection>
       <PreviewQuestions
         selectedQuestions={selectedQuestions}
         setSelectedQuestions={setSelectedQuestions}
@@ -192,7 +192,7 @@ const CQP = {
     width: 90rem;
     height: 71rem;
   `,
-  SecondStep_LeftSection: styled.div`
+  SecondStepLeftSection: styled.div`
     //background-color: white;
     width: 60rem;
     height: 74rem;

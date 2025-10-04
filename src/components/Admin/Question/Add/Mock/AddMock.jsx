@@ -27,6 +27,7 @@ const AddMock = ({ currentMock }) => {
     if (currentMock.csatId)
       postGetMockQuestions(koToEng[currentMock.grade], currentMock.year, currentMock.month, currentMock.publisher);
     else setNumToAdd(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentMock]);
   const DeleteQuestionImg = () => {
     setQuestionImage(null);
@@ -351,7 +352,7 @@ const QUESLIST = {
     padding-right: 0rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;
@@ -404,7 +405,7 @@ const QUESLIST = {
     padding-right: 0rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;
@@ -675,7 +676,7 @@ const RQ = {
     padding-right: 0rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;

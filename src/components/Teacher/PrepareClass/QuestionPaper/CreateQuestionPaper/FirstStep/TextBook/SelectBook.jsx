@@ -24,7 +24,7 @@ const SelectBook = ({
   setSelectedChapters,
   setPaperGrade,
 }) => {
-  const { books, getBooks } = useGetBooks();
+  const { books } = useGetBooks();
   const { bookChapters, getBookChapters } = useGetBookChaper();
   const { bookQuestions, getBookQuestion } = useGetBookQuestion();
   const [booksToRender, setBooksToRender] = useState([]);
@@ -91,13 +91,13 @@ const SelectBook = ({
 
     const schoolNameKorean = schoolNames[school];
     const gradeNameKorean = semesterNames[semester];
-    if (school === "HIGH") return subjectNames[semester];
+    if ((school === "HIGH") & !semester.includes("FIRST")) return subjectNames[semester];
 
     if (schoolNameKorean && gradeNameKorean) {
       return `${schoolNameKorean}${gradeNameKorean}`;
     }
 
-    return "??";
+    return "-";
   };
 
   useEffect(() => {
@@ -105,7 +105,8 @@ const SelectBook = ({
       if (selectedBook) await getBookChapters(selectedBook.bookId);
       setLocalBookChapters(bookChapters);
     };
-    if (localBookChapters.length == 0) test2();
+    if (localBookChapters.length === 0) test2();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -117,9 +118,11 @@ const SelectBook = ({
       );
     });
     setBooksToRender(filteredArr);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [books, school, searchName, grade]);
   useEffect(() => {
     if (selectedBook !== null) setPaperGrade(getKoreanGrade(selectedBook.school, selectedBook.semester));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedBook]);
 
   const gradesUponSchool = () => {
@@ -152,6 +155,7 @@ const SelectBook = ({
       }));
       setLocalBookChapters(newArr);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bookChapters]);
 
   const onExpansion = (item) => {
@@ -204,6 +208,7 @@ const SelectBook = ({
         .sort((a, b) => (a.id > b.id ? 1 : -1));
       setSelectedChapters(isThisChapterSelected);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedQuestions]);
 
   const [hoveredChapter, setHoveredChapter] = useState(null);
@@ -236,6 +241,7 @@ const SelectBook = ({
   const attributes = ["학년", "교재명", "판수", "출판사"];
   const widths = [10, 52, 8, 15];
 
+  console.log(booksToRender);
   if (selectedBook === null)
     return (
       <SELECTBOOK.BookSection>
@@ -760,7 +766,7 @@ const SELECTPAGE = {
     overflow-y: hidden;
     background-color: white;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;

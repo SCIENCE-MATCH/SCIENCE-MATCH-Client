@@ -21,16 +21,14 @@ const PaperTest = () => {
 
   return (
     <St.Wrapper>
+      <St.Title>1:1 질문</St.Title>
       {data &&
         data.map((v, idx) => (
           <St.ContentsWrapper id="question-answer" key={`PaperTest${idx + 1}`}>
             <St.TempWrapper>
               <St.QuestionLabel>질문</St.QuestionLabel>
               <St.QuestionWrapper $withImage={v.image}>
-                <St.Question>
-                  {v.question +
-                    "가나다라마 바사아자차 카 타 파 하 헷 가나다라마 바사아자차 카 타 파 하 헷 가나다라마 바사아자차 카타파하헷 가나다라마 바사아자차 카타파하헷"}
-                </St.Question>
+                <St.Question>{v.question}</St.Question>
                 {v.image && <St.ImageBox src={v.image} />}
               </St.QuestionWrapper>
             </St.TempWrapper>
@@ -68,34 +66,24 @@ const St = {
     min-height: 40rem;
     height: calc(100vh - 10rem);
     margin: 7rem 15.5rem 0 15.5rem;
-    padding: 1rem 0 2rem 2.5rem;
+    padding: 1rem 0 2rem 2rem;
 
     background-color: ${({ theme }) => theme.colors.headerBg};
     overflow-y: overlay;
     overflow-x: hidden;
-    scrollbar-gutter: stable; /* 스크롤바 공간을 항상 유지 */
+    border-radius: 1rem;
+
     &::-webkit-scrollbar {
-      width: 0.75rem;
+      width: 0rem;
     }
 
-    &::-webkit-scrollbar-thumb {
-      background: ${({ theme }) => theme.colors.unselected};
-      border-radius: 1rem;
-    }
-
-    &::-webkit-scrollbar-thumb:hover {
-      background: ${({ theme }) => theme.colors.mainColor};
-      cursor: grab;
-    }
-
-    &::-webkit-scrollbar-track {
-      background: transparent; /* 트랙을 투명하게 설정 */
-    }
-    @media only screen and (max-width: 1150px) {
-      margin: 7rem 5% 0 5%;
-    }
     @media only screen and (max-width: 900px) {
-      margin: 12rem 0 0 0;
+      height: calc(100vh);
+      margin: 0rem;
+      border-radius: 0;
+      padding-top: 4rem;
+      padding-inline: 5%;
+      padding-bottom: 8rem;
     }
   `,
 
@@ -107,6 +95,17 @@ const St = {
     padding: 1.5rem 0;
 
     gap: 1.5rem;
+    @media only screen and (max-width: 900px) {
+      width: 100%;
+    }
+  `,
+  Title: styled.h2`
+    display: none;
+    @media only screen and (max-width: 900px) {
+      display: flex;
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+    }
   `,
   HorizontalBar: styled.div`
     align-self: center;
@@ -120,7 +119,7 @@ const St = {
     padding: 2.5rem 1.8rem;
 
     border: 0.2rem solid ${({ theme }) => theme.colors.gray40};
-    border-radius: 0.5rem;
+    border-radius: 1.2rem;
     position: relative;
   `,
   QuestionWrapper: styled.div`
@@ -148,7 +147,7 @@ const St = {
     color: ${({ theme }) => theme.colors.gray60};
     background-color: white;
     border: 0.2rem solid ${({ theme }) => theme.colors.gray40};
-    border-radius: 0.4rem;
+    border-radius: 0.8rem;
     width: 7rem;
     height: 3rem;
     display: flex;
@@ -173,6 +172,7 @@ const St = {
     word-break: keep-all;
     width: 100%;
     height: auto;
+    margin-top: 0.5rem;
   `,
 
   TempSecondWrapper: styled.div`
@@ -180,7 +180,7 @@ const St = {
     padding: 0.9rem 1.8rem;
 
     border: 0.2rem solid ${({ theme }) => theme.colors.gray40};
-    border-radius: 0.5rem;
+    border-radius: 1.2rem;
     position: relative;
   `,
   AnswerWrapper: styled.div`
@@ -201,7 +201,7 @@ const St = {
     color: ${({ theme }) => theme.colors.gray60};
     background-color: white;
     border: 0.2rem solid ${({ theme }) => theme.colors.gray40};
-    border-radius: 0.4rem;
+    border-radius: 0.8rem;
     width: 7rem;
     height: 3rem;
     display: flex;
@@ -228,7 +228,7 @@ const St = {
     font-size: 2rem;
     line-height: 2.42rem;
     @media only screen and (max-width: 600px) {
-      font-size: 1.5rem;
+      font-size: 1.6rem;
       width: 20rem;
     }
     &:focus {
@@ -252,5 +252,10 @@ const St = {
     font-size: 2.4rem;
     font-weight: 800;
     line-height: 2.905rem;
+    @media only screen and (max-width: 600px) {
+      font-size: 1.7rem;
+      width: 10rem;
+      font-weight: 600;
+    }
   `,
 };

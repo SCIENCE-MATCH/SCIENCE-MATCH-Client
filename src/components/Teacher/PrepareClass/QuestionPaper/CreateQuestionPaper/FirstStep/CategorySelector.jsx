@@ -4,17 +4,17 @@ import styled from "styled-components";
 const CategorySelector = ({ activeMenu, setActiveMenu }) => {
   return (
     <React.Fragment>
-      <CS.CategoryBtn onClick={() => setActiveMenu("normal")} $isSelected={activeMenu == "normal"}>
+      <CS.CategoryBtn onClick={() => setActiveMenu("normal")} $isSelected={activeMenu === "normal"}>
         단원·유형별
-        <CS.UnderBar $isSelected={activeMenu == "normal"} />
+        <CS.UnderBar $isSelected={activeMenu === "normal"} />
       </CS.CategoryBtn>
-      <CS.CategoryBtn onClick={() => setActiveMenu("textbook")} $isSelected={activeMenu == "textbook"}>
+      <CS.CategoryBtn onClick={() => setActiveMenu("textbook")} $isSelected={activeMenu === "textbook"}>
         시중교재
-        <CS.UnderBar $isSelected={activeMenu == "textbook"} />
+        <CS.UnderBar $isSelected={activeMenu === "textbook"} />
       </CS.CategoryBtn>
-      <CS.CategoryBtn onClick={() => setActiveMenu("mock")} $isSelected={activeMenu == "mock"}>
+      <CS.CategoryBtn onClick={() => setActiveMenu("mock")} $isSelected={activeMenu === "mock"}>
         수능/모의고사
-        <CS.UnderBar $isSelected={activeMenu == "mock"} />
+        <CS.UnderBar $isSelected={activeMenu === "mock"} />
       </CS.CategoryBtn>
     </React.Fragment>
   );

@@ -18,7 +18,7 @@ const useGetReports = () => {
   };
 
   useEffect(() => {
-    getReports();
+    getReports(); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return { receivedReports, getReports };

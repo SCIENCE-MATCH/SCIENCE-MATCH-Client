@@ -11,14 +11,23 @@ import theme from "../../../../style/theme";
 import usePostGradeQuestion from "../../../../libs/apis/Teacher/Question/postGradeQuestion";
 import useGetLogo from "../../../../libs/apis/Teacher/MyPage/useGetLogo";
 import usePostGetWrong from "../../../../libs/apis/Teacher/Question/postGetWrongs";
+import MakeWrongPaper from "./WrongPaper/MakeWrongPaper";
 
-const ScorePaper = ({ closeModal, paper, studentInfo }) => {
+const ScorePaper = ({ closeModal, paper, studentInfo, totalPapers }) => {
   const { postGradeQuestion } = usePostGradeQuestion();
   const { logoUrl } = useGetLogo();
   const { wrongQuestions, postGetWrong } = usePostGetWrong();
   const [selectedQuestion, setSelectedQuestion] = useState("");
 
   const [answers, setAnswers] = useState(paper.answerResponseDtos);
+
+  const [isWrongPaperModalOn, setIsWrongPaperModalOn] = useState(false);
+
+  const [wrongs, setWrongs] = useState([]);
+
+  useEffect(() => {
+    setWrongs(wrongQuestions);
+  }, [wrongQuestions]);
 
   const makeRight = async (target) => {
     await postGradeQuestion(target.id, true);
@@ -45,6 +54,7 @@ const ScorePaper = ({ closeModal, paper, studentInfo }) => {
   };
   useEffect(() => {
     initialize();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const wholeCorrect = () => {
     answers.map((answer) => postGradeQuestion(answer.id, true));
@@ -58,15 +68,21 @@ const ScorePaper = ({ closeModal, paper, studentInfo }) => {
   const [chapterPercent, setChapterPercent] = useState([]);
   const longerGrade = (text) => {
     let result = "";
-    switch (text.slice(0, 1)) {
-      case "초":
-        result = "초등학교";
-        break;
-      case "중":
-        result = "중학교";
-      case "고":
-        result = "고등학교";
-    }
+    const firstChar = text.slice(0, 1);
+    if (firstChar === "초")
+      switch (text.slice(0, 1)) {
+        case "초":
+          result = "초등학교";
+          break;
+        case "중":
+          result = "중학교";
+          break;
+        case "고":
+          result = "고등학교";
+          break;
+        default:
+          result = "초등학교";
+      }
     return result + " " + text.slice(1, 2) + "학년";
   };
 
@@ -148,14 +164,6 @@ const ScorePaper = ({ closeModal, paper, studentInfo }) => {
     pdf.setFontSize(size);
     pdf.setTextColor(color);
     pdf.text(text, x, y);
-  };
-
-  const addPageNum = (pdf, pageNum) => {
-    const pageNumText = `${pageNum}`;
-    pdf.setFont("nanum", "normal");
-    pdf.setFontSize(15);
-    pdf.setTextColor(theme.colors.gray80);
-    pdf.text(pageNumText, 105, 289, "center");
   };
 
   const chartRef = useRef(null);
@@ -342,7 +350,7 @@ const ScorePaper = ({ closeModal, paper, studentInfo }) => {
     pdf.setDrawColor(theme.colors.mainColor);
     pdf.setLineWidth(0.5);
     textPosY += 15;
-    chapterPercent.map((chapter) => {
+    chapterPercent.forEach((chapter) => {
       if (textPosY > 282) {
         pdf.addPage();
         textPosY = 15;
@@ -392,7 +400,7 @@ const ScorePaper = ({ closeModal, paper, studentInfo }) => {
     addTextWithStyle(pdf, `문항별 진단`, 15, textPosY, "nanumBold", "bold", 17, `black`);
     textPosY += 15;
     pdf.setLineWidth(1);
-    paper.answerResponseDtos.map((question, index) => {
+    paper.answerResponseDtos.forEach((question, index) => {
       if (textPosY > 282) {
         pdf.addPage();
         textPosY = 15;
@@ -440,10 +448,20 @@ const ScorePaper = ({ closeModal, paper, studentInfo }) => {
   };
 
   const makeWrongPaper = async () => {
-    await postGetWrong(paper.id);
+    await postGetWrong([paper.id]);
+    setIsWrongPaperModalOn(true);
   };
   return (
     <EQ.ModalOverlay>
+      {isWrongPaperModalOn && (
+        <MakeWrongPaper
+          closeModal={() => setIsWrongPaperModalOn(false)}
+          papers={totalPapers}
+          studentInfo={studentInfo}
+          scoringPaperId={paper.id}
+          wrongQuestions={wrongs}
+        />
+      )}
       <EQ.Modal>
         <canvas ref={chartRef} style={{ display: "none" }} width="2000" height="750"></canvas>
         <EQ.TitleLine>
@@ -652,7 +670,7 @@ const EQ = {
     height: 66rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 0rem;
@@ -733,7 +751,7 @@ const EQ = {
     height: 72rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 0.75rem;

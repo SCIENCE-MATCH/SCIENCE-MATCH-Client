@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import StudentHeader from "../components/Student/StudentHeader";
 import styled from "styled-components";
 import LearningStatus from "../components/Student/LearningStatus/LearningStatus";
@@ -7,7 +7,7 @@ import ChangePwModal from "../components/Student/Modal/ChangePwModal";
 import PaperTest from "../components/Student/PaperTest/PaperTest";
 import QuestionPaper from "../components/Student/QuestionPaper/QuestionPaper";
 
-export const HEADER_DATA = ["학습 현황", "학습지", "1:1 질문지", "내 정보"];
+export const HEADER_DATA = ["학습 현황", "학습지", "1:1 질문", "내 정보"];
 
 const Student = () => {
   const [clickedList, setClickedList] = useState("학습 현황");
@@ -23,13 +23,13 @@ const Student = () => {
 
   const handleReturnCom = (clickedList) => {
     switch (clickedList) {
-      case "학습 현황":
+      case HEADER_DATA[0]:
         return <LearningStatus />;
-      case "학습지":
+      case HEADER_DATA[1]:
         return <QuestionPaper />;
-      case "1:1 질문지":
+      case HEADER_DATA[2]:
         return <PaperTest />;
-      case "내 정보":
+      case HEADER_DATA[3]:
         return <StudMyPage handleClickChangePW={handleClickChangePW} />;
       default:
         break;
@@ -54,6 +54,10 @@ const St = {
     overflow-y: auto;
 
     background-color: ${({ theme }) => theme.colors.brightGray};
+
+    @media only screen and (max-width: 900px) {
+      background-color: transparent;
+    }
   `,
 };
 

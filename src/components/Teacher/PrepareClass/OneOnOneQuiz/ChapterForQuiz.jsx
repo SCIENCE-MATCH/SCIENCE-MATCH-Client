@@ -78,6 +78,7 @@ const ChapterForQuiz = ({
 
     setCurrentChapter({ id: null, description: null, school: school });
     getChapters(schoolToSend[school], sem, sub);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [school, grade, semester]);
 
   /**simplifyChapter*/
@@ -149,11 +150,7 @@ const ChapterForQuiz = ({
         $isExpanded={thisChap.expansion}
         onMouseEnter={() => setHoveredChapter(thisChap.id)}
         onMouseLeave={() => setHoveredChapter(null)}
-        onClick={() => {
-          {
-            level < 3 ? onExpansion(thisChap) : onChapterClick(thisChap);
-          }
-        }}
+        onClick={() => (level < 3 ? onExpansion(thisChap) : onChapterClick(thisChap))}
       >
         <CHAPTERSCOPE.ExpansionSection $isExpanded={thisChap.expansion} $isHovering={hoveredChapter === thisChap.id}>
           {level < 3 ? (
@@ -296,7 +293,7 @@ const CHAPTERSCOPE = {
     margin-bottom: 1rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;

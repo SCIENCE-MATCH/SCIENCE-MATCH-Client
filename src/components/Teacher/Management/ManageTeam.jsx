@@ -9,7 +9,7 @@ import useGetTeams from "../../../libs/apis/Teacher/Management/useGetTeams";
 import useDeleteTeam from "../../../libs/apis/Teacher/Management/Team/useDeleteTeam";
 
 const ManageTeam = () => {
-  const { receivedTeams, getTeams } = useGetTeams();
+  const { isLoading, receivedTeams, getTeams } = useGetTeams();
   const { deleteTeam } = useDeleteTeam();
   const [createModalOpen, setCreateModalOpen] = useState(false);
   const [updateModalOpen, setUpdateModalOpen] = useState(false);
@@ -35,6 +35,7 @@ const ManageTeam = () => {
 
   useEffect(() => {
     getTeams();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -45,7 +46,7 @@ const ManageTeam = () => {
 
   const selectTeam = (teamId) => {
     let tempTeams = [...teams];
-    tempTeams.map((team) => {
+    tempTeams.forEach((team) => {
       if (team.teamId === teamId) team.selected = !team.selected;
     });
     setTeams(tempTeams);
@@ -71,16 +72,12 @@ const ManageTeam = () => {
 
   const deselectAll = () => {
     let tempTeams = [...teams];
-    tempTeams.map((stud) => {
-      stud.selected = false;
-    });
+    tempTeams.forEach((stud) => (stud.selected = false));
     setTeams(tempTeams);
     setSelectedTeams([]);
   };
   const deleteAll = () => {
-    selectedTeams.map((tId) => {
-      deleteTeam(tId);
-    });
+    selectedTeams.forEach((tId) => deleteTeam(tId));
     alert(`반 ${selectedTeams.length}개가 삭제 되었습니다.`);
     getTeams();
   };
@@ -122,39 +119,49 @@ const ManageTeam = () => {
           ))}
         </MSTUD.ListHeader>
         <MSTUD.ListContainer $shorten={selectedTeams.length > 0}>
-          {teamsToRender.map((team, index) => (
-            <MSTUD.QuestionPaperLine key={index}>
-              <MSTUD.CellBox
-                $width={widths[0]}
-                onClick={() => {
-                  selectTeam(team.teamId);
-                }}
-              >
-                <MSTUD.CheckBox $isChecked={team.selected}>
-                  {1 === 1 ? <FontAwesomeIcon icon={faCheck} /> : ""}
-                </MSTUD.CheckBox>
-              </MSTUD.CellBox>
-              <MSTUD.CellBox $width={widths[1]}>{index + 1}</MSTUD.CellBox>
-              <MSTUD.CellBox $width={widths[2]} $isTitle={true}>
-                {team.name}
-              </MSTUD.CellBox>
-              <MSTUD.CellBox $width={widths[3]}>
-                {team.studentNum > 0 ? team.studentNum + "명" : "학생 없음"}
-              </MSTUD.CellBox>
-              <MSTUD.CellBox $width={widths[4]}>{team.teacherName}</MSTUD.CellBox>
-              <MSTUD.CellBox $width={widths[5]}>
-                <MSTUD.InnerBtn
-                  $width={8}
+          {isLoading ? (
+            <MSTUD.QuestionPaperLine style={{ border: "none" }}>
+              <MSTUD.CellBox $width={135}>조회 중입니다...</MSTUD.CellBox>
+            </MSTUD.QuestionPaperLine>
+          ) : teamsToRender.length === 0 ? (
+            <MSTUD.QuestionPaperLine style={{ border: "none" }}>
+              <MSTUD.CellBox $width={135}>조회 결과가 없습니다</MSTUD.CellBox>
+            </MSTUD.QuestionPaperLine>
+          ) : (
+            teamsToRender.map((team, index) => (
+              <MSTUD.QuestionPaperLine key={index}>
+                <MSTUD.CellBox
+                  $width={widths[0]}
                   onClick={() => {
-                    openUpdate();
-                    setThisTeam(team);
+                    selectTeam(team.teamId);
                   }}
                 >
-                  상세
-                </MSTUD.InnerBtn>
-              </MSTUD.CellBox>
-            </MSTUD.QuestionPaperLine>
-          ))}
+                  <MSTUD.CheckBox $isChecked={team.selected}>
+                    <FontAwesomeIcon icon={faCheck} />
+                  </MSTUD.CheckBox>
+                </MSTUD.CellBox>
+                <MSTUD.CellBox $width={widths[1]}>{index + 1}</MSTUD.CellBox>
+                <MSTUD.CellBox $width={widths[2]} $isTitle={true}>
+                  {team.name}
+                </MSTUD.CellBox>
+                <MSTUD.CellBox $width={widths[3]}>
+                  {team.studentNum > 0 ? team.studentNum + "명" : "학생 없음"}
+                </MSTUD.CellBox>
+                <MSTUD.CellBox $width={widths[4]}>{team.teacherName}</MSTUD.CellBox>
+                <MSTUD.CellBox $width={widths[5]}>
+                  <MSTUD.InnerBtn
+                    $width={8}
+                    onClick={() => {
+                      openUpdate();
+                      setThisTeam(team);
+                    }}
+                  >
+                    상세
+                  </MSTUD.InnerBtn>
+                </MSTUD.CellBox>
+              </MSTUD.QuestionPaperLine>
+            ))
+          )}
         </MSTUD.ListContainer>
         {selectedTeams.length > 0 ? (
           <MSTUD.BottomLine>
@@ -261,7 +268,7 @@ const MSTUD = {
     height: ${({ $shorten }) => (!$shorten ? `68.5rem` : `60.5rem`)};
     overflow-y: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;
@@ -281,11 +288,11 @@ const MSTUD = {
     }
   `,
   QuestionPaperLine: styled.article`
-    height: 7rem;
+    height: 6rem;
     display: flex;
     flex-direction: row;
     align-items: center;
-    border-block: 0.005rem solid ${({ theme }) => theme.colors.gray10};
+    border-bottom: 0.005rem solid ${({ theme }) => theme.colors.gray10};
   `,
   CellBox: styled.div`
     width: ${({ $width }) => `${$width}rem`};
@@ -367,114 +374,5 @@ const MSTUD = {
     font-size: 2rem;
     color: white;
     cursor: pointer;
-  `,
-};
-
-const SCHOOLSEM = {
-  SchoolOptionContainer: styled.div`
-    display: flex;
-    flex-direction: row;
-    padding: 0.5rem;
-    height: 4rem;
-    border-right: 0.05rem solid ${({ theme }) => theme.colors.unselected};
-    margin-right: 1rem;
-  `,
-  BtnContainer: styled.div`
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: row;
-  `,
-  DetailBtn: styled.button`
-    width: ${({ $isAll }) => ($isAll ? `6rem` : `4.5rem`)};
-    height: 4.5rem;
-    margin-left: 0.5rem;
-    margin-right: 0.5rem;
-    border-radius: 0.5rem;
-    font-size: 1.5rem;
-    font-weight: ${({ $isSelected }) => ($isSelected ? 700 : 400)};
-    color: ${({ $isSelected, theme }) => ($isSelected ? theme.colors.mainColor : theme.colors.unselected)};
-    background-color: ${({ $isSelected, theme }) => ($isSelected ? theme.colors.brightMain : "white")};
-    border: solid
-      ${({ $isSelected, theme }) =>
-        $isSelected ? `0.2rem ${theme.colors.mainColor}` : `0.05rem ${theme.colors.unselected}`};
-  `,
-  SemsterOptionContainer: styled.div`
-    display: flex;
-    flex-direction: row;
-    padding: 1rem;
-  `,
-  SemesterBtn: styled.button`
-    flex: 1;
-    width: 5.5rem;
-    height: 4rem;
-    border-radius: 2rem;
-    margin-left: 1rem;
-    font-size: 1.5rem;
-    color: ${({ $isSelected, theme }) => ($isSelected ? theme.colors.mainColor : theme.colors.deepDark)};
-    background-color: ${({ $isSelected, theme }) => ($isSelected ? theme.colors.brightMain : "white")};
-    border: 0.05rem solid
-      ${({ $isSelected, theme }) => ($isSelected ? theme.colors.mainColor : theme.colors.unselected)};
-  `,
-};
-
-const DROPDOWN = {
-  Container: styled.div`
-    height: 4.5rem;
-    width: ${({ $width }) => `${$width + 1.5}rem`};
-    border-radius: 0.6rem;
-    justify-items: right;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    border: 0.02rem solid ${({ theme }) => theme.colors.gray30};
-    padding-left: 1.5rem;
-  `,
-  Label: styled.div`
-    width: ${({ $width }) => `${$width}rem`};
-    height: 4.5rem;
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: ${({ theme }) => theme.colors.gray70};
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    text-align: center;
-    cursor: pointer;
-  `,
-  Btn: styled.button`
-    height: 4.5rem;
-    min-width: 3rem;
-    font-size: 1.6rem;
-    font-weight: 400;
-    margin-left: auto;
-  `,
-  OptionWrapper: styled.div`
-    position: relative;
-    width: ${({ $width }) => `${$width + 1}rem`};
-    z-index: 1000; /* Ensure the dropdown is above other elements */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    border-radius: 0.6rem;
-    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
-    background-color: ${({ theme }) => theme.colors.background};
-    margin-left: -1.5rem;
-    padding-bottom: 0.5rem;
-  `,
-  Option: styled.button`
-    width: ${({ $width }) => `${$width}rem`};
-    height: 3.25rem;
-    font-weight: 600;
-    font-size: 1.6rem;
-    background-color: white;
-    color: ${({ theme }) => theme.colors.gray70};
-    border-radius: 0.4rem;
-    margin-top: 0.5rem;
-
-    &:hover {
-      background-color: ${({ theme }) => theme.colors.brightMain};
-      color: ${({ theme }) => theme.colors.mainColor};
-    }
   `,
 };

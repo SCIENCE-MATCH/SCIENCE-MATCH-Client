@@ -59,7 +59,7 @@ const SetLevelRatio = ({ closeModal }) => {
   const [ratios, setRatios] = useState([...emptyRatio]);
   const [sumArr, setSumArr] = useState([100, 100, 100, 100, 100]);
   useEffect(() => {
-    getLevelRatio();
+    getLevelRatio(); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
     if (originalLevels.length > 0) {
@@ -73,7 +73,7 @@ const SetLevelRatio = ({ closeModal }) => {
       setEmptyRatio(tempRatios);
       setRatios(originalLevels);
       setReadyToSend(true);
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [originalLevels]);
 
   const onRatioChange = (e, level, key) => {
@@ -114,7 +114,7 @@ const SetLevelRatio = ({ closeModal }) => {
   const levelToKor = { HARD: "상", MEDIUM_HARD: "중상", MEDIUM: "중", MEDIUM_LOW: "중하", LOW: "하" };
 
   return (
-    <MODAL.Modal_Overlay>
+    <MODAL.ModalOverlay>
       <MODAL.SettingModal>
         <MODAL.TitleLine>
           <MODAL.ModalTitle>난이도 비율 변경</MODAL.ModalTitle>
@@ -178,14 +178,14 @@ const SetLevelRatio = ({ closeModal }) => {
           </MODAL.ConfirmBtn>
         </MODAL.BtnContainer>
       </MODAL.SettingModal>
-    </MODAL.Modal_Overlay>
+    </MODAL.ModalOverlay>
   );
 };
 
 export default SetLevelRatio;
 
 const MODAL = {
-  Modal_Overlay: styled.div`
+  ModalOverlay: styled.div`
     z-index: 15; /* Ensure the dropdown is above other elements */
     position: fixed;
     top: 0;

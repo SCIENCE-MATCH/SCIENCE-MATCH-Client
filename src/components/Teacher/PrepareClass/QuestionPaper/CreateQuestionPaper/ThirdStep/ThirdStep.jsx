@@ -23,7 +23,6 @@ const ThirdStep = ({
   school,
   grade,
   semester,
-  category,
   questionTag,
   level,
   sortOption,
@@ -58,12 +57,12 @@ const ThirdStep = ({
     if (isOnlyConcept && selectedConcepts.length > 0) {
       setMinChapterId({ id: selectedConcepts[0].chapterId });
       setMaxChapterId({ id: selectedConcepts[selectedConcepts.length - 1].chapterId });
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedConcepts]);
   useEffect(() => {
     if (makerName === "" && teacherName !== "") {
       setMakerName(teacherName);
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [teacherName]);
 
   const onCreateClicked = async () => {
@@ -112,7 +111,6 @@ const ThirdStep = ({
       level,
       titleText,
       makerName,
-      category,
       questionTag,
       selectedQuestions,
       pdfBlob,
@@ -355,7 +353,7 @@ const SET = {
     flex-direction: column;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 0rem; /* 세로 스크롤바의 너비 */
@@ -531,7 +529,7 @@ const SELECT = {
     align-items: center;
     background-color: rgba(0, 0, 0, 0.2);
     width: 10rem;
-    overflow-y: scroll;
+    overflow-y: auto;
     &::-webkit-scrollbar {
       width: 0rem; /* 세로 스크롤바의 너비 */
     }

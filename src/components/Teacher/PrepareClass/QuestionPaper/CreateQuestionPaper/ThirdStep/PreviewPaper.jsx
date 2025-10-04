@@ -36,7 +36,7 @@ const PreviewPaper = ({
     });
   };
   useEffect(() => {
-    getLogo();
+    getLogo(); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const [imgWidth, setImgWidth] = useState(0);
@@ -194,7 +194,7 @@ const PP = {
     margin-left: 2rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem; /* 세로 스크롤바의 너비 */

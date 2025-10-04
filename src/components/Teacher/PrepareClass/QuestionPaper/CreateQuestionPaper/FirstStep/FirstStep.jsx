@@ -77,6 +77,7 @@ const FirstStep = ({
 
   React.useEffect(() => {
     setSelectedConcepts(conceptData);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [conceptData]);
 
   const handleRenderContent = () => {

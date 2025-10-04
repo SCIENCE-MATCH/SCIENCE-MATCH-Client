@@ -4,6 +4,7 @@ import { useState } from "react";
 const usePostGetPapers = () => {
   const apiClient = useApiClient();
   const [paperData, setPapers] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   const oneDayMore = (date) => {
     const nextDate = new Date(date);
@@ -17,6 +18,7 @@ const usePostGetPapers = () => {
     WRONG_ANSWER: "오답",
   };
   const getPapers = async (dateFrom, dateTo) => {
+    setIsLoading(true);
     try {
       const response = await apiClient.post(`/teacher/question-paper`, {
         start: dateFrom,
@@ -31,6 +33,7 @@ const usePostGetPapers = () => {
       console.log("tempPapers", tempPapers);
       tempPapers.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
       setPapers(tempPapers);
+      setIsLoading(false);
     } catch (error) {
       console.log(error);
     }
@@ -80,7 +83,7 @@ const usePostGetPapers = () => {
   //   }
   // };
 
-  return { paperData, getPapers };
+  return { isLoading, paperData, getPapers };
 };
 
 export default usePostGetPapers;

@@ -93,21 +93,9 @@ const AddTextBook = ({
   };
 
   const difficultyOption = ["하", "중하", "중", "중상", "상"];
-  const difficultyToSendOption = {
-    하: "LOW",
-    중하: "MEDIUM_LOW",
-    중: "MEDIUM",
-    중상: "MEDIUM_HARD",
-    상: "HARD",
-  };
   const [difficulty, setDifficulty] = useState("중");
 
   const categoryOption = ["선택형", "단답형", "서술형"];
-  const categoryToSendOption = {
-    선택형: "MULTIPLE",
-    단답형: "SUBJECTIVE",
-    서술형: "DESCRIPTIVE",
-  };
   const [category, setCategory] = useState(categoryOption[0]);
 
   const answerOption = [1, 2, 3, 4, 5];
@@ -577,7 +565,7 @@ const RQ = {
     padding-right: 0rem;
     overflow: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;

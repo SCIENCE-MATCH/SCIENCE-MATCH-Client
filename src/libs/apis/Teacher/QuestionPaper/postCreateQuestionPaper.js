@@ -9,7 +9,6 @@ const usePostCreateQuestionPaper = () => {
     level,
     title,
     makerName,
-    category,
     questionTag,
     selectedQuestions,
     pdfUrl,
@@ -37,7 +36,11 @@ const usePostCreateQuestionPaper = () => {
     formData.append("makerName", makerName);
     formData.append(
       "category",
-      category.includes("DESCRIPTIVE") ? "DESCRIPTIVE" : category.includes("SUBJECTIVE") ? "SUBJECTIVE" : "MULTIPLE"
+      selectedQuestions.some((q) => q.category === "DESCRIPTIVE")
+        ? "DESCRIPTIVE"
+        : selectedQuestions.some((q) => q.category === "SUBJECTIVE")
+        ? "SUBJECTIVE"
+        : "MULTIPLE"
     );
     formData.append("questionTag", questionTag);
     formData.append("questionIds", idsString);

@@ -134,7 +134,7 @@ const generatePapar = async (
   // 개념 및 문제 이미지 삽입 부분
   if (isOnlyConcept) {
     /** 개념만 삽입하기*/
-    for (const [index, concept] of selectedConcepts.entries()) {
+    for (const [, concept] of selectedConcepts.entries()) {
       try {
         const url = addBlank ? concept.blankImage : concept.image;
         const img = await loadImage(url);
@@ -172,7 +172,7 @@ const generatePapar = async (
   } else {
     if (conceptAtFront) {
       /** 개념 전방 배치*/
-      for (const [index, concept] of selectedConcepts.entries()) {
+      for (const [, concept] of selectedConcepts.entries()) {
         try {
           const url = addBlank ? concept.blankImage : concept.image;
           const img = await loadImage(url);
@@ -289,7 +289,7 @@ const generatePapar = async (
         } catch (error) {
           console.error(error);
         }
-        for (const [index, ques] of chapter.questions.entries()) {
+        for (const [, ques] of chapter.questions.entries()) {
           try {
             const img = await loadImage(ques.imageUrl); // imageURL을 imageUrl로 변경
             const imgWidth = img.naturalWidth;

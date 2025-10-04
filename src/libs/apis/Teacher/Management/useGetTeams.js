@@ -4,6 +4,7 @@ import { useState } from "react";
 const useGetTeams = () => {
   const apiClient = useApiClient();
   const [receivedTeams, setData] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   const getDetail = async (id) => {
     try {
@@ -16,6 +17,7 @@ const useGetTeams = () => {
   };
 
   const getTeams = async () => {
+    setIsLoading(true);
     await apiClient
       .get(`/teacher/team`)
       .then(async (res) => {
@@ -25,11 +27,12 @@ const useGetTeams = () => {
           })
         );
         setData(overallTeams);
+        setIsLoading(false);
       })
       .catch((err) => console.log(err));
   };
 
-  return { receivedTeams, getTeams };
+  return { isLoading, receivedTeams, getTeams };
 };
 
 export default useGetTeams;

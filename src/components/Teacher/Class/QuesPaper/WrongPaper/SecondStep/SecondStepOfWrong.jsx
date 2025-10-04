@@ -39,6 +39,7 @@ const SecondStepOfWrong = ({
 
   useEffect(() => {
     updateNumOfQues(selectedQuestions);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedQuestions.length]);
 
   const QuestionSetModification = () => {
@@ -71,7 +72,7 @@ const SecondStepOfWrong = ({
   };
   return (
     <CQP.CreationContianer>
-      <CQP.SecondStep_LeftSection>
+      <CQP.SecondStepLeftSection>
         <CQP.CategoryLine>
           <CQP.CategoryBtn onClick={() => setQuestionMenu("summary")} $isSelected={questionMenu === "summary"}>
             학습지 요약
@@ -84,7 +85,7 @@ const SecondStepOfWrong = ({
         </CQP.CategoryLine>
         <CQP.TopLine />
         {QuestionSetModification()}
-      </CQP.SecondStep_LeftSection>
+      </CQP.SecondStepLeftSection>
       <PreviewQuestions
         selectedQuestions={selectedQuestions}
         setSelectedQuestions={setSelectedQuestions}
@@ -159,7 +160,7 @@ const CQP = {
     width: 90rem;
     height: 71rem;
   `,
-  SecondStep_LeftSection: styled.div`
+  SecondStepLeftSection: styled.div`
     //background-color: white;
     width: 60rem;
     height: 74rem;

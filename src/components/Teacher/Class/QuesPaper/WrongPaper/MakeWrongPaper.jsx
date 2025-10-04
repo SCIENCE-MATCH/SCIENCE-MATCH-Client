@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import styled from "styled-components";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -16,33 +16,39 @@ import FirstStepOfWrong from "./FirstStep/FirstStepOfWrong";
 import SecondStepOfWrong from "./SecondStep/SecondStepOfWrong";
 import ThirdStepOfWrong from "./ThirdStep/ThirdStepOfWrong";
 
-const MakeWrongPaper = ({ closeModal, papers, studentInfo }) => {
+const MakeWrongPaper = ({ closeModal, papers, studentInfo, scoringPaperId = null, wrongQuestions = [] }) => {
   const { logoUrl, teacherName } = useGetLogo();
   const { getQuestions } = usePostGetQuestions(); //챕터로 문제 조회
   const { getQuestionsPerChapter } = usePostGetQuestionsPerChapter(); //챕터별 일정 문제수 가져오기
   const { postPresentPaper } = usePostPresentPaper(); //출제하기
   const { postCreateQuestionPaper } = usePostCreateQuestionPaper(); //오답 학습지 생성하기
-
+  console.log(wrongQuestions);
   //Step 1
-  const [byDate, setByDate] = useState(true);
+  const [byDate, setByDate] = useState(scoringPaperId === null);
   const configMethods = ["byConcept", "byNumber", "justQuestions"];
   const [configMethod, setConfigMethod] = useState("byConcept");
   const [quesTypes, setQuesTypes] = useState(["MULTIPLE", "SUBJECTIVE", "DESCRIPTIVE"]);
 
-  const [selectedPaperNumber, setSelectedPaperNumber] = useState(0);
+  const [selectedPaperNumber, setSelectedPaperNumber] = useState(wrongQuestions.length > 0 ? 1 : 0);
 
-  const [selectedConceptList, setSelectedConceptList] = useState([]);
-  const [selectedQuestionList, setSelectedQuestionList] = useState([]);
+  const [selectedConceptList, setSelectedConceptList] = useState(
+    [...new Set(wrongQuestions.map((ques) => ques.chapterId))].sort((a, b) => a - b)
+  );
+  const [selectedQuestionList, setSelectedQuestionList] = useState([...wrongQuestions]);
 
+  console.log("selectedQuestionList", selectedQuestionList);
   const [presentImmediately, setPresentImmediately] = useState(true);
 
   //WrongByPaper에서 사용되는 state
-  console.log(papers);
   const [papersToRender, setPapersToRender] = useState(
-    [...papers].filter((paper) => paper.assignStatus === "GRADED").map((paper) => ({ ...paper, selected: false }))
+    [...papers]
+      .filter((paper) => paper.assignStatus === "GRADED")
+      .map((paper) => ({ ...paper, selected: paper.id === scoringPaperId }))
   );
-  const [selectedPaperIds, setSelectedPaperIds] = useState([]);
-  const [selectedWrongQuestions, setSelectedWrongQuestions] = useState([]);
+  const [selectedPaperIds, setSelectedPaperIds] = useState(scoringPaperId === null ? [] : [scoringPaperId]);
+  const [selectedWrongQuestions, setSelectedWrongQuestions] = useState(
+    scoringPaperId === null ? [] : [{ paperId: scoringPaperId, questions: [...wrongQuestions] }]
+  );
 
   const today = new Date();
   const lastWeek = today;
@@ -52,7 +58,6 @@ const MakeWrongPaper = ({ closeModal, papers, studentInfo }) => {
   const [makerName, setMakerName] = useState(teacherName);
   const [createStep, setCreateStep] = useState(1);
   const handleNextStep = () => setCreateStep((prev) => prev < 3 && prev + 1);
-  const handlePrevStep = () => setCreateStep((prev) => prev > 1 && prev - 1);
 
   const [changingTaplate, setChangingTemplate] = useState(false);
   const [selectedColor, setSelectedColor] = useState("#00E000"); //기본 색상
@@ -166,7 +171,6 @@ const MakeWrongPaper = ({ closeModal, papers, studentInfo }) => {
         "중", //level
         title,
         teacherName ?? "아무개", //makerName
-        categorys.length > 0 ? categorys : quesTypes, //category
         "WRONG_ANSWER", //questionTag
         questionList,
         pdfBlob,
@@ -192,10 +196,12 @@ const MakeWrongPaper = ({ closeModal, papers, studentInfo }) => {
         return "학습지 상세 편집";
       case 3:
         return "학습지 설정";
+      default:
+        return "오답 학습지 제작";
     }
   };
   return (
-    <WP.Modal_Overlay>
+    <WP.ModalOverlay>
       {changingTaplate && (
         <TemplateModal
           closeModal={closeTemplateModal}
@@ -210,9 +216,9 @@ const MakeWrongPaper = ({ closeModal, papers, studentInfo }) => {
           <WP.StepBox>STEP {createStep}</WP.StepBox>
           <WP.StepDescipt>{createPaperSequence()}</WP.StepDescipt>
           <WP.StepSpotBox>
-            <WP.StepSpot $isOnStep={createStep == 1}>① 범위 선택</WP.StepSpot>
-            <WP.StepSpot $isOnStep={createStep == 2}>② 상세 편집</WP.StepSpot>
-            <WP.StepSpot $isOnStep={createStep == 3}>③ 구성 설정</WP.StepSpot>
+            <WP.StepSpot $isOnStep={createStep === 1}>① 범위 선택</WP.StepSpot>
+            <WP.StepSpot $isOnStep={createStep === 2}>② 상세 편집</WP.StepSpot>
+            <WP.StepSpot $isOnStep={createStep === 3}>③ 구성 설정</WP.StepSpot>
           </WP.StepSpotBox>
           <WP.Closebutton onClick={() => closeModal(false)}>
             <FontAwesomeIcon icon={faXmark} /> 닫기
@@ -272,14 +278,14 @@ const MakeWrongPaper = ({ closeModal, papers, studentInfo }) => {
           />
         ) : null}
       </WP.Modal>
-    </WP.Modal_Overlay>
+    </WP.ModalOverlay>
   );
 };
 
 export default MakeWrongPaper;
 const modalWidth = 135;
 const WP = {
-  Modal_Overlay: styled.div`
+  ModalOverlay: styled.div`
     z-index: 10; /* Ensure the dropdown is above other elements */
     position: fixed;
     top: 0;

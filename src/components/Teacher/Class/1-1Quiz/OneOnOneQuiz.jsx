@@ -25,11 +25,13 @@ const OneOnOneQuiz = ({ studentId }) => {
 
   useEffect(() => {
     if (studentId) getQuizsOfOne(studentId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [studentId]);
 
   useEffect(() => {
     setLookMoreIndex(-1);
     getCompleteQuiz(originalQuizs);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [originalQuizs]);
   useEffect(() => setQuizsWithAnswer(completeQuizs), [completeQuizs]);
 
@@ -54,7 +56,7 @@ const OneOnOneQuiz = ({ studentId }) => {
   const [quizsWithAnswer, setQuizsWithAnswer] = useState([]);
   const [lookMoreIndex, setLookMoreIndex] = useState(-1);
   const onLookMore = (index) => {
-    if (lookMoreIndex == index) setLookMoreIndex(-1);
+    if (lookMoreIndex === index) setLookMoreIndex(-1);
     else setLookMoreIndex(index);
   };
   const [searchName, setSearchName] = useState("");
@@ -103,7 +105,7 @@ const OneOnOneQuiz = ({ studentId }) => {
   const [selectedQuizIds, setSelectedQuizIds] = useState([]);
   const selectQuiz = (id) => {
     let tempQuizs = [...quizsWithAnswer];
-    tempQuizs.map((quiz) => {
+    tempQuizs.forEach((quiz) => {
       if (quiz.id === id) quiz.selected = !quiz.selected;
     });
     setQuizsWithAnswer(tempQuizs);
@@ -122,7 +124,7 @@ const OneOnOneQuiz = ({ studentId }) => {
   };
   const deselectAll = () => {
     let tempQuizs = [...quizsWithAnswer];
-    tempQuizs.map((quiz) => {
+    tempQuizs.forEach((quiz) => {
       quiz.selected = false;
     });
     setQuizsWithAnswer(tempQuizs);
@@ -321,16 +323,12 @@ const OneOnOneQuiz = ({ studentId }) => {
       </OO.ListHeader>
       <OO.ListContainer $shorten={selectedQuizIds.length > 0}>
         {loadingCompleteQuizs | loadingQuizs ? (
-          <OO.QuestionPaperLine key={`placeholder`}>
-            <OO.CellBox $width={16} $isTitle={false}>
-              조회중 입니다...
-            </OO.CellBox>
+          <OO.QuestionPaperLine style={{ border: "none" }}>
+            <OO.CellBox $width={113.5}>조회중 입니다...</OO.CellBox>
           </OO.QuestionPaperLine>
         ) : quizsToRender.length === 0 ? (
-          <OO.QuestionPaperLine key={`placeholder`}>
-            <OO.CellBox $width={20.5} $isTitle={false}>
-              조회된 질문이 없습니다.
-            </OO.CellBox>
+          <OO.QuestionPaperLine style={{ border: "none" }}>
+            <OO.CellBox $width={113.5}>조회된 질문이 없습니다.</OO.CellBox>
           </OO.QuestionPaperLine>
         ) : (
           quizsToRender.map((quiz, index) => (
@@ -343,7 +341,7 @@ const OneOnOneQuiz = ({ studentId }) => {
                 }}
               >
                 <OO.CheckBox $isChecked={quiz.selected}>
-                  {1 === 1 ? <FontAwesomeIcon icon={faCheck} /> : ""}
+                  <FontAwesomeIcon icon={faCheck} />
                 </OO.CheckBox>
               </OO.CellBox>
               <OO.CellBox $width={widths[1]} $isTitle={true}>
@@ -383,7 +381,7 @@ const OneOnOneQuiz = ({ studentId }) => {
                 >
                   <FontAwesomeIcon icon={faEllipsisVertical} />
                 </OO.MoreInfoBtn>
-                {index == lookMoreIndex && (
+                {index === lookMoreIndex && (
                   <OO.MoreInfo>
                     <OO.MoreBtn
                       onClick={async () => {
@@ -520,7 +518,7 @@ const OO = {
     height: ${({ $shorten }) => (!$shorten ? `68.5rem` : `60.5rem`)};
     overflow-y: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;
@@ -544,7 +542,7 @@ const OO = {
     display: flex;
     flex-direction: row;
     align-items: center;
-    border-block: 0.005rem solid ${({ theme }) => theme.colors.gray10};
+    border-bottom: 0.005rem solid ${({ theme }) => theme.colors.gray10};
   `,
   CellBox: styled.div`
     width: ${({ $width }) => `${$width}rem`};

@@ -32,7 +32,9 @@ const ReportModal = () => {
     "학습 내역",
     "영역별 분석 (내용 영역·행동 영역)",
   ];
+  // eslint-disable-next-line no-unused-vars
   const records = tags1.map((tag) => ({ tag: tag, checked: true }));
+  // eslint-disable-next-line no-unused-vars
   const analysis = tags2.map((tag) => ({ tag: tag, checked: true }));
 
   const handleBonusChange = (delta) => {
@@ -40,7 +42,7 @@ const ReportModal = () => {
   };
 
   return (
-    <Modal_Overlay>
+    <ModalOverlay>
       <Wrapper>
         <Title>가나다 학생 보고서 만들기</Title>
 
@@ -99,7 +101,7 @@ const ReportModal = () => {
 
         <NextButton>다음 단계 →</NextButton>
       </Wrapper>
-    </Modal_Overlay>
+    </ModalOverlay>
   );
 };
 
@@ -107,7 +109,7 @@ export default ReportModal;
 
 // styled-components
 
-const Modal_Overlay = styled.div`
+const ModalOverlay = styled.div`
   z-index: 10; /* Ensure the dropdown is above other elements */
   position: fixed;
   top: 0;

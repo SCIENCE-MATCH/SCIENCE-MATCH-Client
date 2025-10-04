@@ -49,7 +49,7 @@ const ClassQuestionPaper = ({ studentId, studentInfo }) => {
   const [papersWithAnswer, setPaperWithAnswer] = useState([]);
   const [lookMoreIndex, setLookMoreIndex] = useState(-1);
   const onLookMore = (index) => {
-    if (lookMoreIndex == index) setLookMoreIndex(-1);
+    if (lookMoreIndex === index) setLookMoreIndex(-1);
     else setLookMoreIndex(index);
   };
   const [searchName, setSearchName] = useState("");
@@ -74,6 +74,7 @@ const ClassQuestionPaper = ({ studentId, studentInfo }) => {
 
   useEffect(() => {
     if (studentId) getPaperAndAnswers(studentId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [studentId]);
   useEffect(() => {
     setPaperWithAnswer(receivedPapers);
@@ -86,7 +87,7 @@ const ClassQuestionPaper = ({ studentId, studentInfo }) => {
   const [selectedPaperIds, setSelectedPaperIds] = useState([]);
   const selectPaper = (id) => {
     let tempPapers = [...papersWithAnswer];
-    tempPapers.map((quiz) => {
+    tempPapers.forEach((quiz) => {
       if (quiz.id === id) quiz.selected = !quiz.selected;
     });
     setPaperWithAnswer(tempPapers);
@@ -101,7 +102,7 @@ const ClassQuestionPaper = ({ studentId, studentInfo }) => {
   };
   const deselectAll = () => {
     let tempPapers = [...papersWithAnswer];
-    tempPapers.map((paper) => {
+    tempPapers.forEach((paper) => {
       paper.selected = false;
     });
     setPaperWithAnswer(tempPapers);
@@ -109,7 +110,7 @@ const ClassQuestionPaper = ({ studentId, studentInfo }) => {
     setPapersToRender([]);
   };
   const deleteAll = async () => {
-    selectedPaperIds.map(async (qId) => {
+    selectedPaperIds.forEach(async (qId) => {
       await deleteQuetionPaper(qId);
     });
     alert(`학습지 ${selectedPaperIds.length}개가 삭제 되었습니다.`);
@@ -232,7 +233,14 @@ const ClassQuestionPaper = ({ studentId, studentInfo }) => {
         />
       )}
       {previewPaper && <PDFViewer closeModal={() => setPreviewPaper(null)} paper={previewPaper} />}
-      {scoringPaper && <ScorePaper closeModal={closeScoring} paper={scoringPaper} studentInfo={studentInfo} />}
+      {scoringPaper && (
+        <ScorePaper
+          closeModal={closeScoring}
+          paper={scoringPaper}
+          studentInfo={studentInfo}
+          totalPapers={papersToRender}
+        />
+      )}
       <MQP.FilterLine>
         <STATUSFILTER.FilterContainer>
           <STATUSFILTER.BtnContainer>
@@ -354,16 +362,12 @@ const ClassQuestionPaper = ({ studentId, studentInfo }) => {
       </MQP.ListHeader>
       <MQP.ListContainer $shorten={selectedPaperIds.length > 0}>
         {loadingPapers ? (
-          <MQP.QuestionPaperLine>
-            <MQP.CellBox $width={widths[2]} $isTitle={true}>
-              조회중 입니다...
-            </MQP.CellBox>
+          <MQP.QuestionPaperLine style={{ border: "none" }}>
+            <MQP.CellBox $width={113.5}>조회중 입니다...</MQP.CellBox>
           </MQP.QuestionPaperLine>
         ) : papersToRender.length === 0 ? (
-          <MQP.QuestionPaperLine>
-            <MQP.CellBox $width={widths[2]} $isTitle={true}>
-              조회된 학습지가 없습니다.
-            </MQP.CellBox>
+          <MQP.QuestionPaperLine style={{ border: "none" }}>
+            <MQP.CellBox $width={113.5}>조회된 학습지가 없습니다.</MQP.CellBox>
           </MQP.QuestionPaperLine>
         ) : (
           papersToRender.map((paper, index) => (
@@ -376,7 +380,7 @@ const ClassQuestionPaper = ({ studentId, studentInfo }) => {
                 }}
               >
                 <MQP.CheckBox $isChecked={paper.selected}>
-                  {1 === 1 ? <FontAwesomeIcon icon={faCheck} /> : ""}
+                  <FontAwesomeIcon icon={faCheck} />
                 </MQP.CheckBox>
               </MQP.CellBox>
               <MQP.CellBox $width={widths[1]}>
@@ -432,7 +436,7 @@ const ClassQuestionPaper = ({ studentId, studentInfo }) => {
                 >
                   <FontAwesomeIcon icon={faEllipsisVertical} />
                 </MQP.MoreInfoBtn>
-                {index == lookMoreIndex && (
+                {index === lookMoreIndex && (
                   <MQP.MoreInfo>
                     <MQP.MoreBtn
                       onClick={async () => {
@@ -586,7 +590,7 @@ const MQP = {
     height: ${({ $shorten }) => (!$shorten ? `68.5rem` : `60.5rem`)};
     overflow-y: hidden;
     &:hover {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
     &::-webkit-scrollbar {
       width: 1rem;
@@ -610,7 +614,7 @@ const MQP = {
     display: flex;
     flex-direction: row;
     align-items: center;
-    border-block: 0.005rem solid ${({ theme }) => theme.colors.gray10};
+    border-bottom: 0.005rem solid ${({ theme }) => theme.colors.gray10};
   `,
   CellBox: styled.div`
     width: ${({ $width }) => `${$width}rem`};
