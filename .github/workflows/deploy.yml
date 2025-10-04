@@ -31,5 +31,5 @@ jobs:
           region: ap-northeast-2
           source-dir: build
         env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_ACCESS_KEY_ID: AKIARDMKEWV7CBOVIZNL
+          AWS_SECRET_ACCESS_KEY: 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
