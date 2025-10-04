@@ -161,7 +161,7 @@ function SignUp() {
             $isValid={password === "" || validPw}
           ></SUP.InputBox>
         </SUP.InputLine>
-        {password === "" || validPw ? null : <SUP.WarningLine>영문, 숫자 8~16자리</SUP.WarningLine>}
+        {password === "" || validPw ? null : <SUP.WarningLine>영문, 숫자 조합 8~16자리</SUP.WarningLine>}
 
         <SUP.InputLine>
           <SUP.InputBox
@@ -193,6 +193,10 @@ const SUP = {
     align-items: center;
     justify-content: center;
     height: 87rem;
+    @media only screen and (max-width: 900px) {
+      width: 100%;
+      height: 100vh;
+    }
   `,
   SignUpSection: styled.div`
     display: flex;
@@ -206,7 +210,8 @@ const SUP = {
     height: 6rem;
     width: 40rem;
     cursor: pointer;
-    @media only screen and (max-width: 500px) {
+    @media only screen and (max-width: 900px) {
+      width: 100%;
       height: 8rem;
     }
   `,
@@ -214,7 +219,7 @@ const SUP = {
     font-size: 5rem;
     font-weight: 600;
     color: ${({ theme }) => theme.colors.mainColor};
-    @media only screen and (max-width: 500px) {
+    @media only screen and (max-width: 900px) {
       font-size: 4.5rem;
     }
   `,
@@ -222,7 +227,7 @@ const SUP = {
     font-size: 5rem;
     font-weight: 600;
     color: black;
-    @media only screen and (max-width: 500px) {
+    @media only screen and (max-width: 900px) {
       font-size: 4.5rem;
     }
   `,
@@ -233,6 +238,9 @@ const SUP = {
     justify-content: center;
     width: 40rem;
     height: 7.5rem;
+    @media only screen and (max-width: 900px) {
+      width: 100%;
+    }
   `,
   InputBox: styled.input`
     width: 40rem;
@@ -245,10 +253,10 @@ const SUP = {
     &:focus {
       outline: none;
     }
-    @media only screen and (max-width: 500px) {
-      width: 37rem;
-      height: 6.5rem;
-      border-radius: 1rem;
+    @media only screen and (max-width: 900px) {
+      width: 80%;
+      height: 6rem;
+      border-radius: 1.5rem;
     }
   `,
   WarningLine: styled.div`
@@ -262,6 +270,10 @@ const SUP = {
     font-weight: 600;
     color: ${({ theme }) => theme.colors.warning};
     margin-bottom: -1rem;
+    @media only screen and (max-width: 900px) {
+      margin-top: -0.5rem;
+      margin-bottom: 0;
+    }
   `,
   RoundBtn: styled.button`
     color: white;
@@ -277,10 +289,10 @@ const SUP = {
       background-color: ${({ theme }) => theme.colors.gray30};
     }
     margin-inline: 1rem;
-    @media only screen and (max-width: 500px) {
-      width: 37rem;
-      height: 6.5rem;
-      border-radius: 1rem;
+    @media only screen and (max-width: 900px) {
+      width: 80%;
+      height: 6rem;
+      border-radius: 1.5rem;
       margin-top: -1.5rem;
     }
   `,

@@ -136,7 +136,8 @@ const LI = {
     width: 50rem;
     height: 40rem;
     @media only screen and (max-width: 900px) {
-      width: 40rem;
+      width: 100%;
+      height: 100vh;
     }
   `,
   TitleLine: styled.div`
@@ -147,7 +148,7 @@ const LI = {
     height: 7rem;
     width: 40rem;
     @media only screen and (max-width: 900px) {
-      width: 30rem;
+      width: 100%;
     }
   `,
   TitleColor: styled.div`
@@ -204,6 +205,7 @@ const LI = {
     width: 40rem;
     height: 6.5rem;
     @media only screen and (max-width: 900px) {
+      width: 100%;
       height: 8rem;
     }
   `,
@@ -216,7 +218,7 @@ const LI = {
     border: 0.2rem solid ${({ theme }) => theme.colors.gray50};
     border-radius: 5rem;
     @media only screen and (max-width: 900px) {
-      width: 36rem;
+      width: 80%;
       height: 6rem;
       border-radius: 1.5rem;
       font-size: 2.25rem;
