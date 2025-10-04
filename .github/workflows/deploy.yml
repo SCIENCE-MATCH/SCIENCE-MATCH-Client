@@ -36,3 +36,10 @@ jobs:
       # S3로 업로드
       - name: Deploy to S3
         run: aws s3 sync build/ s3://science-match-frontend --delete
+
+      # 배포 직후 캐시 무효화
+      - name: Invalidate CloudFront Cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id E7QT3HYJ7UZGB \
+            --paths "/*"
