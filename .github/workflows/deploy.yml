@@ -3,7 +3,7 @@ name: Deploy React App to S3
 on:
   push:
     branches:
-      - main # main 브랜치에 push될 때마다 자동 배포
+      - main # main 브랜치에 push될 때마다 실행
 
 jobs:
   deploy:
@@ -24,12 +24,14 @@ jobs:
       - name: Build project
         run: npm run build
 
-      - name: Sync build files to S3
+      # ✅ AWS 자격증명 설정 (로그인)
+      - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          bucket: science-match-frontend # 네 버킷 이름
-          region: ap-northeast-2
-          source-dir: build
-        env:
-          AWS_ACCESS_KEY_ID: AKIARDMKEWV7CBOVIZNL
-          AWS_SECRET_ACCESS_KEY: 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
+          aws-access-key-id: AKIARDMKEWV7CBOVIZNL
+          aws-secret-access-key: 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
+          aws-region: ap-northeast-2
+
+      # ✅ S3로 업로드 (여기서 실제 배포)
+      - name: Deploy to S3
+        run: aws s3 sync build/ s3://science-match-frontend --delete
