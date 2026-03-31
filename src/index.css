@@ -66,3 +66,8 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
+
+@theme {
+  --color-main-500: #00E000;
+  --color-main-200: #DEFFDD;
+}
