@@ -1,207 +1,210 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 :root {
-  /* ---------- Font Family ---------- */
-  --font-pretendard: "Pretendard", system-ui, sans-serif;
+	/* ---------- Font Family ---------- */
+	--font-pretendard: 'Pretendard', system-ui, sans-serif;
 
-  /* ---------- Font Size ---------- */
-  --text-headline-l: 2rem; /* 32px */
-  --text-headline-m: 1.75rem; /* 28px */
-  --text-headline-s: 1.5rem; /* 24px */
-  --text-title-l: 1.375rem; /* 22px */
-  --text-title-m: 1.25rem; /* 20px */
-  --text-title-s: 1.125rem; /* 18px */
-  --text-caption-l: 0.8125rem; /* 13px */
-  --text-caption-m: 0.75rem; /* 12px */
-  --text-caption-s: 0.6875rem; /* 11px */
-  --text-body-l: 1rem; /* 16px */
-  --text-body-m: 0.9375rem; /* 15px */
-  --text-body-s: 0.875rem; /* 14px */
+	/* ---------- Font Size ---------- */
+	--text-headline-l: 2rem; /* 32px */
+	--text-headline-m: 1.75rem; /* 28px */
+	--text-headline-s: 1.5rem; /* 24px */
+	--text-title-l: 1.375rem; /* 22px */
+	--text-title-m: 1.25rem; /* 20px */
+	--text-title-s: 1.125rem; /* 18px */
+	--text-caption-l: 0.8125rem; /* 13px */
+	--text-caption-m: 0.75rem; /* 12px */
+	--text-caption-s: 0.6875rem; /* 11px */
+	--text-body-l: 1rem; /* 16px */
+	--text-body-m: 0.9375rem; /* 15px */
+	--text-body-s: 0.875rem; /* 14px */
 
-  /* ---------- Line Height ---------- */
-  --leading-headline: 1.4;
+	/* ---------- Line Height ---------- */
+	--leading-headline: 1.4;
 
-  /* ---------- Letter Spacing ---------- */
-  --tracking-tight: -0.03em;
+	/* ---------- Letter Spacing ---------- */
+	--tracking-tight: -0.03em;
 
-  --color-brick-red-50: #faeaea;
-  --color-brick-red-100: #f5d6d6;
-  --color-brick-red-200: #ecacac;
-  --color-brick-red-300: #e28383;
-  --color-brick-red-400: #d85a5a;
-  --color-brick-red-500: #cf3030;
-  --color-brick-red-600: #a52727;
-  --color-brick-red-700: #7c1d1d;
-  --color-brick-red-800: #531313;
-  --color-brick-red-900: #290a0a;
-  --color-brick-red-950: #1d0707;
+	--color-brick-red-50: #faeaea;
+	--color-brick-red-100: #f5d6d6;
+	--color-brick-red-200: #ecacac;
+	--color-brick-red-300: #e28383;
+	--color-brick-red-400: #d85a5a;
+	--color-brick-red-500: #cf3030;
+	--color-brick-red-600: #a52727;
+	--color-brick-red-700: #7c1d1d;
+	--color-brick-red-800: #531313;
+	--color-brick-red-900: #290a0a;
+	--color-brick-red-950: #1d0707;
 
-  --color-atomic-tangerine-50: #fdefe7;
-  --color-atomic-tangerine-100: #fbe0d0;
-  --color-atomic-tangerine-200: #f7c0a1;
-  --color-atomic-tangerine-300: #f4a171;
-  --color-atomic-tangerine-400: #f08242;
-  --color-atomic-tangerine-500: #ec6313;
-  --color-atomic-tangerine-600: #bd4f0f;
-  --color-atomic-tangerine-700: #8e3b0b;
-  --color-atomic-tangerine-800: #5e2708;
-  --color-atomic-tangerine-900: #2f1404;
-  --color-atomic-tangerine-950: #210e03;
+	--color-atomic-tangerine-50: #fdefe7;
+	--color-atomic-tangerine-100: #fbe0d0;
+	--color-atomic-tangerine-200: #f7c0a1;
+	--color-atomic-tangerine-300: #f4a171;
+	--color-atomic-tangerine-400: #f08242;
+	--color-atomic-tangerine-500: #ec6313;
+	--color-atomic-tangerine-600: #bd4f0f;
+	--color-atomic-tangerine-700: #8e3b0b;
+	--color-atomic-tangerine-800: #5e2708;
+	--color-atomic-tangerine-900: #2f1404;
+	--color-atomic-tangerine-950: #210e03;
 
-  --color-radioactive-grass-50: #e5ffe5;
-  --color-radioactive-grass-100: #ccffcc;
-  --color-radioactive-grass-200: #99ff99;
-  --color-radioactive-grass-300: #66ff66;
-  --color-radioactive-grass-400: #33ff33;
-  --color-radioactive-grass-500: #00ff00;
-  --color-radioactive-grass-600: #00cc00;
-  --color-radioactive-grass-700: #009900;
-  --color-radioactive-grass-800: #006600;
-  --color-radioactive-grass-900: #003300;
-  --color-radioactive-grass-950: #002400;
+	--color-radioactive-grass-50: #e5ffe5;
+	--color-radioactive-grass-100: #ccffcc;
+	--color-radioactive-grass-200: #99ff99;
+	--color-radioactive-grass-300: #66ff66;
+	--color-radioactive-grass-400: #33ff33;
+	--color-radioactive-grass-500: #00ff00;
+	--color-radioactive-grass-600: #00cc00;
+	--color-radioactive-grass-700: #009900;
+	--color-radioactive-grass-800: #006600;
+	--color-radioactive-grass-900: #003300;
+	--color-radioactive-grass-950: #002400;
 
-  --color-purple-50: #f7e5ff;
-  --color-purple-100: #eeccff;
-  --color-purple-200: #dd99ff;
-  --color-purple-300: #cc66ff;
-  --color-purple-400: #bb33ff;
-  --color-purple-500: #aa00ff;
-  --color-purple-600: #8800cc;
-  --color-purple-700: #660099;
-  --color-purple-800: #440066;
-  --color-purple-900: #220033;
-  --color-purple-950: #180024;
+	--color-purple-50: #f7e5ff;
+	--color-purple-100: #eeccff;
+	--color-purple-200: #dd99ff;
+	--color-purple-300: #cc66ff;
+	--color-purple-400: #bb33ff;
+	--color-purple-500: #aa00ff;
+	--color-purple-600: #8800cc;
+	--color-purple-700: #660099;
+	--color-purple-800: #440066;
+	--color-purple-900: #220033;
+	--color-purple-950: #180024;
 
-  --color-canary-yellow-50: #fdfde7;
-  --color-canary-yellow-100: #fafbd0;
-  --color-canary-yellow-200: #f6f7a1;
-  --color-canary-yellow-300: #f1f471;
-  --color-canary-yellow-400: #edf042;
-  --color-canary-yellow-500: #e8ec13;
-  --color-canary-yellow-600: #babd0f;
-  --color-canary-yellow-700: #8b8e0b;
-  --color-canary-yellow-800: #5d5e08;
-  --color-canary-yellow-900: #2e2f04;
-  --color-canary-yellow-950: #212103;
+	--color-canary-yellow-50: #fdfde7;
+	--color-canary-yellow-100: #fafbd0;
+	--color-canary-yellow-200: #f6f7a1;
+	--color-canary-yellow-300: #f1f471;
+	--color-canary-yellow-400: #edf042;
+	--color-canary-yellow-500: #e8ec13;
+	--color-canary-yellow-600: #babd0f;
+	--color-canary-yellow-700: #8b8e0b;
+	--color-canary-yellow-800: #5d5e08;
+	--color-canary-yellow-900: #2e2f04;
+	--color-canary-yellow-950: #212103;
 
-  /* ---------- Cyan ---------- */
-  --cyan-50: #e6f9f9;
-  --cyan-100: #b0edeb;
-  --cyan-200: #8ae4e2;
-  --cyan-300: #54d7d5;
-  --cyan-400: #33d0cd;
-  --cyan-500: #00c4c0;
-  --cyan-600: #00b2af;
-  --cyan-700: #008b88;
-  --cyan-800: #006c6a;
-  --cyan-900: #005251;
-  --cyan-1000: #003939;
+	/* ---------- Cyan ---------- */
+	--cyan-50: #e6f9f9;
+	--cyan-100: #b0edeb;
+	--cyan-200: #8ae4e2;
+	--cyan-300: #54d7d5;
+	--cyan-400: #33d0cd;
+	--cyan-500: #00c4c0;
+	--cyan-600: #00b2af;
+	--cyan-700: #008b88;
+	--cyan-800: #006c6a;
+	--cyan-900: #005251;
+	--cyan-1000: #003939;
 
-  /* ---------- Violet ---------- */
-  --violet-25: #f4f3ff;
-  --violet-50-transpar: rgba(218, 214, 255, 0.4);
-  --violet-50: #dad6ff;
-  --violet-100: #c5bdff;
-  --violet-200: #a699ff;
-  --violet-300: #8d7eed;
-  --violet-400: #6958de;
-  --violet-500: #4132a9;
-  --violet-600: #3b2e9a;
-  --violet-700: #2e2478;
-  --violet-800: #241c5d;
-  --violet-900: #1b1547;
-  --violet-1000: #120f30;
+	/* ---------- Violet ---------- */
+	--violet-25: #f4f3ff;
+	--violet-50-transpar: rgba(218, 214, 255, 0.4);
+	--violet-50: #dad6ff;
+	--violet-100: #c5bdff;
+	--violet-200: #a699ff;
+	--violet-300: #8d7eed;
+	--violet-400: #6958de;
+	--violet-500: #4132a9;
+	--violet-600: #3b2e9a;
+	--violet-700: #2e2478;
+	--violet-800: #241c5d;
+	--violet-900: #1b1547;
+	--violet-1000: #120f30;
 
-  /* ---------- Gray ---------- */
-  --gray-0: #ffffff;
-  --gray-30: #f9f9fa;
-  --gray-50: #f5f6f7;
-  --gray-100: #eeeff1;
-  --gray-150: #dcdee1;
-  --gray-200: #cbcdd2;
-  --gray-300: #b1b5bc;
-  --gray-400: #8e949e;
-  --gray-500: #787f8b;
-  --gray-600: #565f6e;
-  --gray-700: #4e5664;
-  --gray-800: #2f343d;
-  --gray-900: #24282e;
-  --gray-1000: #23242f;
+	/* ---------- Gray ---------- */
+	--gray-0: #ffffff;
+	--gray-30: #f9f9fa;
+	--gray-50: #f5f6f7;
+	--gray-100: #eeeff1;
+	--gray-150: #dcdee1;
+	--gray-200: #cbcdd2;
+	--gray-300: #b1b5bc;
+	--gray-400: #8e949e;
+	--gray-500: #787f8b;
+	--gray-600: #565f6e;
+	--gray-700: #4e5664;
+	--gray-800: #2f343d;
+	--gray-900: #24282e;
+	--gray-1000: #23242f;
 
-  /* ---------- Status ---------- */
-  --status-warning: #f32929;
-  --status-success: #00d539;
+	/* ---------- Status ---------- */
+	--status-warning: #f32929;
+	--status-success: #00d539;
 
-  /* ---------- Radius ---------- */
-  --radius-100: 2px;
-  --radius-200: 4px;
-  --radius-250: 6px;
-  --radius-300: 8px;
-  --radius-600: 16px;
-  --radius-400: 10px;
-  --radius-500: 12px;
-  --radius-700: 20px;
+	/* ---------- Radius ---------- */
+	--radius-100: 2px;
+	--radius-200: 4px;
+	--radius-250: 6px;
+	--radius-300: 8px;
+	--radius-600: 16px;
+	--radius-400: 10px;
+	--radius-500: 12px;
+	--radius-700: 20px;
 
-  /* ---------- Spacing ---------- */
-  --spacing-0: 0px;
-  --spacing-100: 2px;
-  --spacing-200: 4px;
-  --spacing-300: 8px;
-  --spacing-400: 12px;
-  --spacing-500: 16px;
-  --spacing-600: 20px;
-  --spacing-700: 24px;
-  --spacing-800: 28px;
-  --spacing-900: 32px;
-  --spacing-1000: 36px;
-  --spacing-1100: 40px;
-  --spacing-1150: 52px;
-  --spacing-1200: 60px;
-  --spacing-1300: 72px;
+	/* ---------- Spacing ---------- */
+	--spacing-0: 0px;
+	--spacing-100: 2px;
+	--spacing-200: 4px;
+	--spacing-300: 8px;
+	--spacing-400: 12px;
+	--spacing-500: 16px;
+	--spacing-600: 20px;
+	--spacing-700: 24px;
+	--spacing-800: 28px;
+	--spacing-900: 32px;
+	--spacing-1000: 36px;
+	--spacing-1100: 40px;
+	--spacing-1150: 52px;
+	--spacing-1200: 60px;
+	--spacing-1300: 72px;
 
-  /* ---------- Background ---------- */
-  --background-default: var(--gray-0);
-  --background-sub: var(--gray-50);
+	/* ---------- Background ---------- */
+	--background-default: var(--gray-0);
+	--background-sub: var(--gray-50);
 
-  /* ---------- Border ---------- */
-  --border-heavy: var(--gray-300);
-  --border-light: var(--gray-100);
-  --border-normal: var(--gray-200);
+	/* ---------- Shadow ---------- */
+	--shadow-default: rgba(0, 0, 0, 0.1);
 
-  /* ---------- Main ---------- */
-  --main: var(--color-radioactive-grass-500);
-  --main-disabled: var(--color-radioactive-grass-200);
-  --main-hover: var(--color-radioactive-grass-600);
-  --main-pressed: var(--color-radioactive-grass-700);
+	/* ---------- Border ---------- */
+	--border-heavy: var(--gray-300);
+	--border-light: var(--gray-100);
+	--border-normal: var(--gray-200);
 
-  /* ---------- Warning ---------- */
-  --warning: var(--color-atomic-tangerine-500);
-  --warning-disabled: var(--color-atomic-tangerine-200);
-  --warning-hover: var(--color-atomic-tangerine-600);
-  --warning-pressed: var(--color-atomic-tangerine-700);
+	/* ---------- Main ---------- */
+	--main: var(--color-radioactive-grass-500);
+	--main-disabled: var(--color-radioactive-grass-200);
+	--main-hover: var(--color-radioactive-grass-200);
+	--main-pressed: var(--color-radioactive-grass-700);
 
-  /* ---------- Wrong ---------- */
-  --wrong: var(--color-brick-red-500);
-  --wrong-disabled: var(--color-brick-red-200);
-  --wrong-hover: var(--color-brick-red-600);
-  --wrong-pressed: var(--color-brick-red-700);
+	/* ---------- Warning ---------- */
+	--warning: var(--color-atomic-tangerine-500);
+	--warning-disabled: var(--color-atomic-tangerine-200);
+	--warning-hover: var(--color-atomic-tangerine-600);
+	--warning-pressed: var(--color-atomic-tangerine-700);
 
-  /* ---------- Purple ---------- */
-  --violet: var(--violet-500);
-  --violet-disabled: var(--violet-200);
-  --violet-hover: var(--violet-600);
-  --violet-pressed: var(--violet-700);
+	/* ---------- Wrong ---------- */
+	--wrong: var(--color-brick-red-500);
+	--wrong-disabled: var(--color-brick-red-200);
+	--wrong-hover: var(--color-brick-red-600);
+	--wrong-pressed: var(--color-brick-red-700);
 
-  --stepLabel: #00c9a9;
+	/* ---------- Purple ---------- */
+	--violet: var(--violet-500);
+	--violet-disabled: var(--violet-200);
+	--violet-hover: var(--violet-600);
+	--violet-pressed: var(--violet-700);
 
-  /* ---------- Level --------- */
-  --level-high: #ff0000;
-  --level-mhigh: #ffa200;
-  --level-medium: #00de5c;
-  --level-mlow: #008ade;
-  --level-low: #4a4a4a;
+	--stepLabel: #00c9a9;
 
-  /* ---------- Text Color ---------- */
-  --text-base: var(--gray-800);
-  --text-inverse: var(--gray-50);
-  --text-sub: var(--gray-300);
+	/* ---------- Level --------- */
+	--level-high: #ff0000;
+	--level-mhigh: #ffa200;
+	--level-medium: #00de5c;
+	--level-mlow: #008ade;
+	--level-low: #4a4a4a;
+
+	/* ---------- Text Color ---------- */
+	--text-base: var(--gray-800);
+	--text-inverse: var(--gray-50);
+	--text-sub: var(--gray-300);
 }
