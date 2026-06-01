@@ -223,7 +223,7 @@ const HistoryPage = () => {
 	const widths = ['w-117.5', 'w-25', 'w-25'];
 
 	return (
-		<section className="relative flex h-full w-283.75 flex-col">
+		<section className="relative flex h-full min-h-0 w-283.75 flex-1 flex-col">
 			{isFilterModalOn && (
 				<div className="absolute top-17.5 left-151.25 z-10 w-125 rounded-lg border border-gray-200 bg-white p-4 shadow-[0_1rem_2rem_rgba(0,0,0,0.2)]">
 					<h3 className="mb-3 text-center text-[1.125rem] font-semibold text-gray-800">
@@ -304,7 +304,7 @@ const HistoryPage = () => {
 				</div>
 			)}
 
-			<div className="mb-3.75 flex h-12.5 items-center justify-between rounded-lg bg-white px-7.5 shadow-[0_0.3125rem_0.625rem_var(--shadow-default)]">
+			<div className="mb-3.75 flex h-12.5 shrink-0 items-center justify-between rounded-lg bg-white px-7.5 shadow-[0_0.2rem_1rem_var(--shadow-default)]">
 				<div className="w-20" />
 				<h2 className="text-[0.9375rem] font-semibold text-gray-700">
 					요약 대상 기간 : {formatDate(dateFrom)} ~ {formatDate(dateTo)}
@@ -318,8 +318,8 @@ const HistoryPage = () => {
 				</button>
 			</div>
 
-			<div className="flex gap-3.75">
-				<div className="h-175 w-171.25 overflow-hidden rounded-lg bg-white shadow-[0_0.3125rem_0.625rem_var(--shadow-default)]">
+			<div className="flex min-h-0 flex-1 gap-3.75">
+				<div className="flex h-full min-h-104 w-171.25 flex-2 flex-col overflow-hidden rounded-lg bg-white shadow-[0_0.2rem_1rem_var(--shadow-default)]">
 					<div className="flex h-15 items-center px-7.5">
 						<h3 className="text-[1rem] font-semibold text-gray-800">
 							풀이 결과
@@ -391,7 +391,7 @@ const HistoryPage = () => {
 						))}
 					</div>
 
-					<div className="h-132.5 overflow-hidden hover:overflow-y-auto">
+					<div className="min-h-0 flex-1 overflow-y-auto">
 						{isLoading ? (
 							<div className="space-y-2 p-3.75">
 								<SkeletonLine className="h-6 w-full" />
@@ -429,14 +429,14 @@ const HistoryPage = () => {
 					</div>
 				</div>
 
-				<div className="flex flex-col gap-3.75">
-					<div className="h-85 w-107.5 overflow-hidden rounded-lg bg-white shadow-[0_0.3125rem_0.625rem_var(--shadow-default)]">
+				<div className="flex min-h-104 w-107.5 flex-1 flex-col gap-3.75">
+					<div className="flex min-h-48 flex-1 flex-col overflow-hidden rounded-lg bg-white shadow-[0_0.2rem_1rem_var(--shadow-default)]">
 						<div className="flex h-15 items-center border-b border-gray-200 px-7.5">
 							<h3 className="text-[1rem] font-semibold text-gray-800">
 								미완료 학습지
 							</h3>
 						</div>
-						<div className="h-70 overflow-hidden hover:overflow-y-auto">
+						<div className="min-h-0 flex-1 overflow-y-auto">
 							{isLoading ? (
 								<div className="space-y-2 p-3.75">
 									<SkeletonLine className="h-6 w-full" />
@@ -476,13 +476,13 @@ const HistoryPage = () => {
 						</div>
 					</div>
 
-					<div className="h-85 w-107.5 overflow-hidden rounded-lg bg-white shadow-[0_0.3125rem_0.625rem_var(--shadow-default)]">
+					<div className="flex min-h-48 flex-1 flex-col overflow-hidden rounded-lg bg-white shadow-[0_0.2rem_1rem_var(--shadow-default)]">
 						<div className="flex h-15 items-center border-b border-gray-200 px-7.5">
 							<h3 className="text-[1rem] font-semibold text-gray-800">
 								제출한 1:1질문
 							</h3>
 						</div>
-						<div className="h-70 overflow-hidden hover:overflow-y-auto">
+						<div className="min-h-0 flex-1 overflow-y-auto">
 							{isLoading ? (
 								<div className="space-y-2 p-3.75">
 									<SkeletonLine className="h-6 w-full" />

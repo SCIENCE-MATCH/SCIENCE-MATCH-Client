@@ -46,15 +46,16 @@
 body {
 	margin: 0;
 	display: flex;
-	place-items: center;
+	justify-items: center;
 	min-width: 320px;
-	min-height: 100vh;
+	min-height: 98vh;
 	color: var(--text-base);
 	background-color: var(--background-default);
 }
 
 button:hover {
-	border-color: #646cff;
+	opacity: 0.6;
+	cursor: pointer;
 }
 button:focus {
 	outline: none;
@@ -62,6 +63,25 @@ button:focus {
 button:focus-visible {
 	outline: 2px solid var(--main);
 	outline-offset: 2px;
+}
+button:disabled {
+	cursor: not-allowed;
+}
+div{
+	&::-webkit-scrollbar-track {
+		background-color: transparent;
+	}
+	&::-webkit-scrollbar {
+		width: 4px; /* 세로 스크롤바 두께 */
+		height: 3px; /* 가로 스크롤바 두께 */
+	}
+	&::-webkit-scrollbar-thumb {
+		background-color: #cbcdd2;
+		border-radius: 10px;
+	}
+	&::-webkit-scrollbar-thumb {
+		background-color: #a0a2a7;
+	}
 }
 
 @media (prefers-color-scheme: dark) {

@@ -83,7 +83,7 @@ const TeacherHeader = () => {
 
 	return (
 		<header
-			className={`absolute left-0 top-0 min-w-380 w-full bg-background-default flex flex-col items-center
+			className={`absolute left-0 top-0 min-w-340 w-full bg-background-default flex flex-col items-center
         shadow-[0_0.5rem_1rem_var(--shadow-default)]
         ${activeTab === 'MyPage' ? 'h-12.5' : 'h-25'}`}
 		>

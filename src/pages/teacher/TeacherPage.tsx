@@ -6,9 +6,10 @@ const TeacherPage = () => {
 		<>
 			<TeacherHeader />
 			<div
-				className="mt-26 w-337.5 overflow-y-auto overflow-x-hidden
-                scrolltrack-hide"
-				style={{ height: 'calc(100vh - 130px)' }}
+				className="pt-29 w-337.5 min-h-100 
+				align-self-start
+				scrolltrack-hide"
+				style={{ height: 'calc(100vh - 50px)' }}
 			>
 				<Outlet />
 			</div>

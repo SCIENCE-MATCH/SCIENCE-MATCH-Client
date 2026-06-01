@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router-dom';
-import StudentsAndClass from '../StudentAndClass';
 import { useState } from 'react';
+import ClassWidget from './ClassWidget/ClassWidget';
 
 const ClassPage = () => {
 	const [studentInfo, setStudentInfo] = useState<{
@@ -22,8 +22,8 @@ const ClassPage = () => {
 	};
 
 	return (
-		<div className="flex flex-row gap-4">
-			<StudentsAndClass
+		<div className="flex flex-row h-full gap-4">
+			<ClassWidget
 				setCurrentStudentId={setCurrentStudentId}
 				setStudentInfo={handleSetStudentInfo}
 			/>
